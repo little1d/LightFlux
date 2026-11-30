@@ -1,3 +1,4 @@
+import { isTauri } from '@tauri-apps/api/core';
 import { Platform } from 'react-native';
 import { useSyncExternalStore } from 'react';
 
@@ -85,10 +86,29 @@ const readAppearance = (): Appearance => {
   }
 };
 
+/**
+ * True in the macOS desktop app, whose window is transparent with the native
+ * sidebar material behind the web view (see `src-tauri/tauri.macos.conf.json`).
+ */
+export const nativeGlass =
+  isWeb && isTauri() && /Macintosh|Mac OS X/.test(navigator.userAgent);
+
+/** Height kept clear for the traffic lights over the hidden title bar. */
+export const TITLEBAR_INSET = nativeGlass ? 28 : 0;
+
 const applyAppearance = (value: Appearance) => {
   if (!isWeb) return;
   if (value === 'system') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = value;
+  if (nativeGlass) {
+    // AppKit draws the glass from the window's own appearance, so keep it in
+    // step with the in-app choice; null hands it back to the system.
+    void import('@tauri-apps/api/window')
+      .then(({ getCurrentWindow }) =>
+        getCurrentWindow().setTheme(value === 'system' ? null : value),
+      )
+      .catch(() => undefined);
+  }
 };
 
 let appearance: Appearance = readAppearance();
@@ -146,5 +166,6 @@ export const installTheme = () => {
   style.setAttribute('data-lightflux-theme', '');
   style.textContent = themeCss();
   document.head.prepend(style);
+  if (nativeGlass) document.documentElement.dataset.vibrancy = '';
   applyAppearance(appearance);
 };

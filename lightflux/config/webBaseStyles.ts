@@ -15,7 +15,7 @@ const FONT_STACK =
   'Arial, "Noto Sans CJK SC", sans-serif';
 
 const BASE_CSS = `
-html, body, #root { background: var(--lf-bg-canvas-gradient) fixed, var(--lf-bg-canvas); color: var(--lf-text-primary); }
+html, body, #root { background: var(--lf-bg-canvas-gradient) fixed, var(--lf-bg-window); color: var(--lf-text-primary); }
 html, body, #root {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

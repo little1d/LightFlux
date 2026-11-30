@@ -10,6 +10,7 @@
     "frontendDist": "../desktop-dist"
   },
   "app": {
+    "macOSPrivateApi": true,
     "windows": [
       {
         "title": "LightFlux",

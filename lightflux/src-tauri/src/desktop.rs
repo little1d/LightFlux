@@ -399,6 +399,16 @@ fn refresh_tray(state: &DesktopState) -> Result<(), String> {
 pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let state = DesktopState::default();
 
+    // The window list lives only in the base and per-platform configs (a
+    // config overlay would replace it wholesale and drop the macOS glass
+    // window), so the dev build takes its title from the product name.
+    if let (Some(window), Some(name)) = (
+        app.get_webview_window("main"),
+        app.config().product_name.clone(),
+    ) {
+        let _ = window.set_title(&name);
+    }
+
     #[cfg(target_os = "macos")]
     {
         let initial_status = state.status.lock().unwrap().clone();

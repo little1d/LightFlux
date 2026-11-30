@@ -16,6 +16,7 @@ import { chatStyles } from './chatStyles';
 import { useConfirmation } from './ui/ConfirmationProvider';
 import MenuItem from './ui/MenuItem';
 import MenuSurface, { MenuSurfacePosition } from './ui/MenuSurface';
+import { color } from '../theme';
 
 type ConversationControlSource = 'header' | 'history';
 type RenameState = { conversationId: string; source: ConversationControlSource };
@@ -404,7 +405,7 @@ export default function ChatScreen() {
             : configOpen ? <ChatModelConfig />
             : !conversation?.messages.length ? (
               <div className="lf-chat-welcome">
-                <div className="lf-welcome-symbol"><Ionicons name="sparkles-outline" size={32} color="#6759E8" /></div>
+                <div className="lf-welcome-symbol"><Ionicons name="sparkles-outline" size={32} color={color.accentText} /></div>
                 <h2>{t.welcome}</h2>
                 <p>{t.welcomeHint}</p>
                 {store.hasKey ? (
@@ -467,11 +468,11 @@ export default function ChatScreen() {
           onClose={closeConversationMenu} position={conversationMenu.position} width={CONVERSATION_MENU_WIDTH}>
           <div ref={menuContent} onKeyDown={handleMenuKeyDown}>
             <MenuItem disabled={blocked}
-              icon={<Icon name="create-outline" size={17} color="#666778" />}
+              icon={<Icon name="create-outline" size={17} color={color.textSecondary} />}
               label={t.rename}
               onPress={() => beginRename(menuConversation.id, conversationMenu.source)} />
             <MenuItem danger disabled={blocked || store.busyId === menuConversation.id}
-              icon={<Icon name="trash-outline" size={17} color="#B44758" />}
+              icon={<Icon name="trash-outline" size={17} color={color.dangerText} />}
               label={t.delete}
               onPress={() => remove(menuConversation.id)} />
           </div>

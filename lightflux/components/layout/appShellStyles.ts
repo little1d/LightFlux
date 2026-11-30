@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../theme';
 
 /**
  * Layout styles that belong to the shell frame itself. Everything else that
@@ -7,7 +8,7 @@ import { StyleSheet } from 'react-native';
  */
 const styles = StyleSheet.create({
   appBackground: {
-    backgroundColor: '#F5F5FA',
+    backgroundColor: color.bgCanvas,
     flex: 1,
     maxWidth: '100%',
     minWidth: 0,
@@ -15,7 +16,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   appShell: {
-    backgroundColor: '#F5F5FA',
+    backgroundColor: color.bgCanvas,
     flex: 1,
     flexDirection: 'row',
     maxWidth: '100%',
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   detailsPane: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceSolid,
     flex: 1,
   },
 });

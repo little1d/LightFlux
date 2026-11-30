@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import Tooltip, { TooltipPosition } from './Tooltip';
+import { color, shadow } from '../../theme';
 
 interface IconButtonProps {
   disabled?: boolean;
@@ -34,10 +35,10 @@ const IconButton = ({
   const [focused, setFocused] = useState(false);
   const iconColor =
     variant === 'solid'
-      ? '#FFFFFF'
+      ? color.textOnAccent
       : variant === 'primary'
-        ? '#6759E8'
-        : '#666778';
+        ? color.accentText
+        : color.textSecondary;
 
   return (
     <View style={styles.wrapper}>
@@ -120,35 +121,32 @@ const styles = StyleSheet.create({
     width: 40,
   },
   neutral: {
-    backgroundColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
   },
   neutralHovered: {
-    backgroundColor: '#E9E7F0',
+    backgroundColor: color.accentSoftHover,
   },
   primary: {
-    backgroundColor: '#F0EEFF',
+    backgroundColor: color.accentSoft,
   },
   primaryHovered: {
-    backgroundColor: '#E4E0FF',
+    backgroundColor: color.accentSoftHover,
   },
   transparent: {
     backgroundColor: 'transparent',
   },
   transparentHovered: {
-    backgroundColor: '#EFEDF5',
+    backgroundColor: color.accentSoft,
   },
   solid: {
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
   },
   solidHovered: {
-    backgroundColor: '#594CCD',
+    backgroundColor: color.accentHover,
   },
   focused: {
-    borderColor: '#AFA6F5',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   pressed: {
     opacity: 0.76,

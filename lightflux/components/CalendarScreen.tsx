@@ -24,6 +24,7 @@ import CalendarTask from './calendar/CalendarTask';
 import CircleNavButton from './calendar/CircleNavButton';
 import MobileQuickAddButton from './tasks/MobileQuickAddButton';
 import { OpenTaskMenu } from './tasks/useTaskContextMenu';
+import { color, shadow } from '../theme';
 
 const CalendarScreen = ({
   onAddTask,
@@ -300,7 +301,7 @@ const CalendarScreen = ({
             onPress={() => onAddTask(selectedDate)}
             style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
           >
-            <Ionicons color="#FFFFFF" name="add" size={28} />
+            <Ionicons color={color.textOnAccent} name="add" size={28} />
           </Pressable>
         )}
       </SafeAreaView>
@@ -310,7 +311,7 @@ const CalendarScreen = ({
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: '#F3F3F6',
+    backgroundColor: color.surfaceSunken,
     flex: 1,
   },
   safeArea: {
@@ -341,21 +342,18 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   calendarBorder: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E5E4EC',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.accentBorder,
     borderRadius: 22,
     borderWidth: 1,
     overflow: 'hidden',
   },
   calendarShadow: {
-    shadowColor: '#4B4963',
-    shadowOffset: { height: 7, width: 0 },
-    shadowOpacity: 0.06,
-    shadowRadius: 16,
+    ...shadow.card,
   },
   calendarHeader: {
     alignItems: 'center',
-    borderBottomColor: '#ECEBF1',
+    borderBottomColor: color.borderDefault,
     borderBottomWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -367,13 +365,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   monthTitleBig: {
-    color: '#2B2C3E',
+    color: color.textPrimary,
     fontSize: 23,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   monthYear: {
-    color: '#A8A9B5',
+    color: color.textQuaternary,
     fontSize: 12,
     fontWeight: '500',
     marginLeft: 8,
@@ -383,17 +381,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   todayPill: {
-    backgroundColor: '#F1EEFE',
+    backgroundColor: color.accentSoft,
     borderRadius: 9,
     marginRight: 10,
     paddingHorizontal: 11,
     paddingVertical: 6,
   },
   todayPillPressed: {
-    backgroundColor: '#E7E3FC',
+    backgroundColor: color.accentSoftHover,
   },
   todayPillText: {
-    color: '#6759E8',
+    color: color.accentText,
     fontSize: 11,
     fontWeight: '600',
   },
@@ -401,7 +399,7 @@ const styles = StyleSheet.create({
     width: 4,
   },
   weekdayHeader: {
-    borderBottomColor: '#F0EFF4',
+    borderBottomColor: color.borderSubtle,
     borderBottomWidth: 1,
     flexDirection: 'row',
   },
@@ -410,12 +408,12 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
   },
   weekdayText: {
-    color: '#9597A5',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '600',
   },
   weekdayTextWeekend: {
-    color: '#B2B3BE',
+    color: color.textQuaternary,
   },
   daysGrid: {
     flexDirection: 'column',
@@ -431,13 +429,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   agendaHeaderTitle: {
-    color: '#3A3B4D',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '600',
     letterSpacing: 0.1,
   },
   agendaHeaderCount: {
-    color: '#A0A1AC',
+    color: color.textTertiary,
     fontSize: 11,
     fontWeight: '500',
   },
@@ -450,23 +448,19 @@ const styles = StyleSheet.create({
   },
   fab: {
     alignItems: 'center',
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
     borderRadius: 28,
     bottom: 24,
-    elevation: 8,
     height: 56,
     justifyContent: 'center',
     position: 'absolute',
     right: 24,
-    shadowColor: '#4B3FC4',
-    shadowOffset: { height: 6, width: 0 },
-    shadowOpacity: 0.28,
-    shadowRadius: 14,
+    ...shadow.accent,
     width: 56,
     zIndex: 60,
   },
   fabPressed: {
-    backgroundColor: '#594CCD',
+    backgroundColor: color.accentHover,
     transform: [{ scale: 0.94 }],
   },
 });

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import Tooltip from '../ui/Tooltip';
+import { color, shadow } from '../../theme';
 
 interface DesktopNavigationButtonProps {
   icon: ComponentProps<typeof Ionicons>['name'];
@@ -42,7 +43,7 @@ const DesktopNavigationButton = ({
         ]}
       >
         <Ionicons
-          color={isActive ? '#6759E8' : hovered ? '#666778' : '#92939F'}
+          color={isActive ? color.accentText : hovered ? color.textSecondary : color.textTertiary}
           name={icon}
           size={22}
         />
@@ -71,18 +72,15 @@ const styles = StyleSheet.create({
     width: 48,
   },
   navigationButtonActive: {
-    backgroundColor: '#E8E5FF',
+    backgroundColor: color.accentSoftHover,
   },
   navigationButtonHovered: {
-    backgroundColor: '#EFEDF5',
+    backgroundColor: color.accentSoft,
     transform: [{ translateY: -1 }],
   },
   navigationButtonFocused: {
-    borderColor: '#AFA6F5',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.18,
-    shadowRadius: 6,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   navigationButtonPressed: {
     opacity: 0.72,

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { NavigationView } from '../navigation/navigationConfig';
+import { color } from '../../theme';
 
 interface NavigationItem {
   id: NavigationView;
@@ -47,7 +48,7 @@ const MobileNavigationBar = ({
             ]}
           >
             <Ionicons
-              color={isActive ? '#6759E8' : '#A3A3AF'}
+              color={isActive ? color.accentText : color.textTertiary}
               name={item.icon}
               size={compact ? 19 : 21}
             />
@@ -69,8 +70,8 @@ const MobileNavigationBar = ({
 
 const styles = StyleSheet.create({
   mobileNavigationSafeArea: {
-    backgroundColor: '#F5F5FA',
-    borderTopColor: '#E4E3EA',
+    backgroundColor: color.bgCanvas,
+    borderTopColor: color.borderDefault,
     borderTopWidth: 1,
   },
   mobileNavigationBar: {
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
     opacity: 0.68,
   },
   mobileNavigationLabel: {
-    color: '#9596A3',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '600',
     marginTop: 4,
@@ -107,7 +108,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   mobileNavigationLabelActive: {
-    color: '#6759E8',
+    color: color.accentText,
   },
 });
 

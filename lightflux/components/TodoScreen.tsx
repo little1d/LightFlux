@@ -50,6 +50,7 @@ import {
 import { ToastVariant } from './ui/ToastProvider';
 import DailyPoemCard from './today/DailyPoemCard';
 import TaskComposer from './today/TaskComposer';
+import { color, shadow } from '../theme';
 
 interface TodayMilestoneRowProps {
   labels: Translation['milestones'];
@@ -75,8 +76,11 @@ const TodayMilestoneRow = ({
 
   return (
     <View
-      className="mb-1.5 min-h-[52px] flex-row items-center overflow-hidden rounded-[14px] border border-[#E8E5EF] bg-white px-2.5"
-      style={styles.todayMilestoneShadow}
+      className="mb-1.5 min-h-[52px] flex-row items-center overflow-hidden rounded-[14px] border px-2.5"
+      style={[
+        { backgroundColor: color.surfaceSolid, borderColor: color.borderSubtle },
+        styles.todayMilestoneShadow,
+      ]}
     >
       <Pressable
         accessibilityLabel={`${labels.openMilestones}: ${milestone.title}`}
@@ -99,12 +103,12 @@ const TodayMilestoneRow = ({
         </View>
         <View className="ml-2.5 flex-1">
           <Text
-            className="text-[13px] font-semibold text-[#343548]"
+            className="text-[13px] font-semibold" style={{ color: color.textPrimary }}
             numberOfLines={1}
           >
             {milestone.title}
           </Text>
-          <Text className="mt-0.5 text-[10px] font-medium text-[#898A99]">
+          <Text className="mt-0.5 text-[10px] font-medium" style={{ color: color.textTertiary }}>
             {labels.templates[milestone.type]}
             {sequence ? ` · ${sequence}` : ''}
             {milestone.dateRule.calendar === 'lunar'
@@ -127,11 +131,13 @@ const TodayMilestoneRow = ({
       <Pressable
         accessibilityLabel={`${labels.createTask}: ${milestone.title}`}
         accessibilityRole="button"
-        className="h-8 w-8 items-center justify-center rounded-[10px] bg-[#F0EEFF]"
         onPress={() => onCreateTask(milestone)}
-        style={({ pressed }) => pressed && styles.addButtonPressed}
+        style={({ pressed }) => [
+          { alignItems: 'center', justifyContent: 'center', backgroundColor: color.accentSoft, borderRadius: 10, height: 32, width: 32 },
+          pressed && styles.addButtonPressed,
+        ]}
       >
-        <Ionicons color="#6759E8" name="checkbox-outline" size={16} />
+        <Ionicons color={color.accentText} name="checkbox-outline" size={16} />
       </Pressable>
     </View>
   );
@@ -168,16 +174,16 @@ const TodoRow = React.memo(({
   return (
     <View
       accessibilityState={{ selected }}
-      className={`${nested ? 'ml-6 min-h-[34px]' : 'min-h-[40px]'} flex-row items-center rounded-[10px] border-b px-2 ${
-        selected
-          ? 'border-transparent bg-[#F2F1FC]'
-          : todo.completed
-            ? 'border-[#ECEBF1] bg-[#FAFAFC]'
-            : 'border-[#ECEBF1] bg-transparent'
-      }`}
+      className={`${nested ? 'ml-6 min-h-[34px]' : 'min-h-[40px]'} flex-row items-center rounded-[10px] border-b px-2`}
       nativeID={`today-task-${todo.id}`}
       ref={targetRef}
       style={[
+        selected
+          ? { backgroundColor: color.accentSoft, borderColor: 'transparent' }
+          : {
+              backgroundColor: todo.completed ? color.surfaceSunken : 'transparent',
+              borderColor: color.borderSubtle,
+            },
         !selected &&
           !todo.completed &&
           todo.priority !== 'none' && {
@@ -420,10 +426,10 @@ const TodoScreen = ({
               style={[styles.brandMark, styles.brandMarkShadow]}
             />
             <View>
-              <Text className="text-[21px] font-semibold tracking-[-0.4px] text-ink">
+              <Text className="text-[21px] font-semibold tracking-[-0.4px]" style={{ color: color.textPrimary }}>
                 {labels.appName}
               </Text>
-              <Text className="mt-0.5 text-xs text-[#777B8D]">
+              <Text className="mt-0.5 text-xs" style={{ color: color.textTertiary }}>
                 {labels.tagline}
               </Text>
             </View>
@@ -442,10 +448,10 @@ const TodoScreen = ({
             onPress={onOpenMilestones}
             style={({ pressed }) => pressed && styles.buttonPressed}
           >
-            <Text className="text-[12px] font-semibold text-[#515264]">
+            <Text className="text-[12px] font-semibold" style={{ color: color.textSecondary }}>
               {labels.milestones.todaySection}
             </Text>
-            <Ionicons color="#898A99" name="chevron-forward" size={15} />
+            <Ionicons color={color.textTertiary} name="chevron-forward" size={15} />
           </Pressable>
           {todayMilestones.map(({ milestone, sequenceNumber }) => (
             <TodayMilestoneRow
@@ -472,7 +478,7 @@ const TodoScreen = ({
   );
 
   return (
-    <View className="flex-1 overflow-hidden bg-canvas">
+    <View className="flex-1 overflow-hidden" style={{ backgroundColor: color.bgCanvas }}>
       <ExpoStatusBar style="dark" />
       <SafeAreaView className="flex-1" style={styles.safeAreaInset}>
         <KeyboardAvoidingView
@@ -487,15 +493,15 @@ const TodoScreen = ({
             ListEmptyComponent={
               <View className="w-full">
               <View className="min-h-[235px] w-full items-center justify-center px-[30px] py-9">
-                <View className="mb-4 h-[60px] w-[60px] -rotate-[5deg] items-center justify-center rounded-[30px] bg-[#E9E6FF]">
-                  <Text className="text-[28px] font-semibold text-[#7265E8]">
+                <View className="mb-4 h-[60px] w-[60px] -rotate-[5deg] items-center justify-center rounded-[30px]" style={{ backgroundColor: color.accentSoftHover }}>
+                  <Text className="text-[28px] font-semibold" style={{ color: color.accentText }}>
                     ✓
                   </Text>
                 </View>
-                <Text className="mb-[7px] text-center text-[17px] font-semibold text-[#3B3B50]">
+                <Text className="mb-[7px] text-center text-[17px] font-semibold" style={{ color: color.textPrimary }}>
                   {labels.emptyTitle.active}
                 </Text>
-                <Text className="max-w-[310px] text-center text-[13px] leading-5 text-[#898B9A]">
+                <Text className="max-w-[310px] text-center text-[13px] leading-5" style={{ color: color.textTertiary }}>
                   {labels.emptyDescription.active}
                 </Text>
               </View>
@@ -559,10 +565,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   brandMarkShadow: {
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 6, width: 0 },
-    shadowOpacity: 0.24,
-    shadowRadius: 10,
+    ...shadow.accent,
   },
   brandMark: {
     height: 44,
@@ -570,13 +573,10 @@ const styles = StyleSheet.create({
     width: 44,
   },
   todayMilestoneShadow: {
-    shadowColor: '#45435F',
-    shadowOffset: { height: 3, width: 0 },
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
+    ...shadow.card,
   },
   addButtonPressed: {
-    backgroundColor: '#574ACD',
+    backgroundColor: color.accentHover,
     transform: [{ scale: 0.98 }],
   },
   buttonPressed: {

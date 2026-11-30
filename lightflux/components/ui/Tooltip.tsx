@@ -1,5 +1,6 @@
 import React from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
+import { color, shadow } from '../../theme';
 
 export type TooltipPosition = 'top' | 'right' | 'bottom' | 'left';
 
@@ -42,38 +43,32 @@ const Tooltip = ({
 
 const styles = StyleSheet.create({
   tooltip: {
-    backgroundColor: '#292837',
-    borderColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: color.surfaceInverse,
+    borderColor: color.borderInverse,
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 9,
     paddingVertical: 6,
     pointerEvents: 'none',
     position: 'absolute',
-    shadowColor: '#1D1B2A',
-    shadowOffset: { height: 5, width: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
+    ...shadow.float,
     zIndex: 5000,
   },
   tooltipLight: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E1E0E7',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
     borderRadius: 8,
     paddingHorizontal: 11,
     paddingVertical: 7,
-    shadowColor: '#272533',
-    shadowOffset: { height: 3, width: 0 },
-    shadowOpacity: 0.14,
-    shadowRadius: 8,
+    ...shadow.float,
   },
   label: {
-    color: '#FFFFFF',
+    color: color.textOnAccent,
     fontSize: 10,
     fontWeight: '600',
   },
   labelLight: {
-    color: '#3A3B48',
+    color: color.textPrimary,
     fontSize: 12,
     fontWeight: '400',
   },

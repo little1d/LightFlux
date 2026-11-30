@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import IconButton from '../ui/IconButton';
 import Tooltip from '../ui/Tooltip';
+import { color, shadow } from '../../theme';
 
 interface AccountTriggerProps {
   active: boolean;
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   accountAvatarButton: {
-    backgroundColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
     borderColor: 'transparent',
     borderRadius: 10,
     borderWidth: 2,
@@ -82,15 +83,12 @@ const styles = StyleSheet.create({
     width: 40,
   },
   accountAvatarButtonActive: {
-    backgroundColor: '#F0EEFF',
-    borderColor: '#AFA6F5',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
   },
   accountAvatarButtonFocused: {
-    borderColor: '#AFA6F5',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   accountAvatarButtonPressed: {
     opacity: 0.72,

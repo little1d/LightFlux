@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COMPACT_MOBILE_HEIGHT_BREAKPOINT } from '../../config/layout';
+import { color, shadow } from '../../theme';
 
 const FLOATING_GAP = 12;
 const NAVIGATION_DIVIDER_WIDTH = 1;
@@ -41,7 +42,7 @@ const MobileQuickAddButton = ({
           pressed && styles.buttonPressed,
         ]}
       >
-        <Ionicons color="#FFFFFF" name="add" size={27} />
+        <Ionicons color={color.textOnAccent} name="add" size={27} />
       </Pressable>
     </View>
   );
@@ -55,18 +56,15 @@ const styles = StyleSheet.create({
   },
   button: {
     alignItems: 'center',
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
     borderRadius: 26,
     height: 52,
     justifyContent: 'center',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 7, width: 0 },
-    shadowOpacity: 0.22,
-    shadowRadius: 12,
+    ...shadow.accent,
     width: 52,
   },
   buttonPressed: {
-    backgroundColor: '#594CCD',
+    backgroundColor: color.accentHover,
     transform: [{ scale: 0.94 }],
   },
 });

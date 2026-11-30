@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
+import { color, shadow } from '../../theme';
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: '#F6F5F8',
+    backgroundColor: color.surfaceSunken,
     flex: 1,
   },
   safeArea: {
@@ -35,7 +36,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: '#28293A',
+    color: color.textPrimary,
     fontSize: 22,
     fontWeight: '600',
   },
@@ -50,7 +51,7 @@ const styles = StyleSheet.create({
     marginBottom: 13,
   },
   sectionTitle: {
-    color: '#303143',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '600',
     marginBottom: 6,
@@ -63,8 +64,8 @@ const styles = StyleSheet.create({
     marginLeft: 1,
   },
   sectionCard: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E3E2E9',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
     borderRadius: 8,
     borderWidth: 1,
     overflow: 'hidden',
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
   },
   settingRow: {
     alignItems: 'center',
-    borderBottomColor: '#EBEAF0',
+    borderBottomColor: color.borderDefault,
     borderBottomWidth: 1,
     flexDirection: 'row',
     minHeight: 66,
@@ -97,8 +98,8 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   settingRowFocused: {
-    backgroundColor: '#F4F2FF',
-    borderLeftColor: '#6759E8',
+    backgroundColor: color.accentSoft,
+    borderLeftColor: color.accent,
     borderLeftWidth: 3,
     paddingLeft: 11,
   },
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
     marginRight: 0,
   },
   settingTitle: {
-    color: '#303143',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '500',
   },
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   settingDescription: {
-    color: '#81828F',
+    color: color.textTertiary,
     fontSize: 11,
     lineHeight: 17,
     marginTop: 6,
@@ -140,8 +141,8 @@ const styles = StyleSheet.create({
   },
   select: {
     alignItems: 'center',
-    backgroundColor: '#F3F3F6',
-    borderColor: '#DEDEE6',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: 'row',
@@ -155,19 +156,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   selectHovered: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#C9C6DB',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderStrong,
   },
   selectOpen: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#9E95E9',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.12,
-    shadowRadius: 6,
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   selectText: {
-    color: '#4F5060',
+    color: color.textSecondary,
     flex: 1,
     fontSize: 13,
     fontWeight: '400',
@@ -182,8 +180,8 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.98 }],
   },
   toggle: {
-    backgroundColor: '#D8D7DF',
-    borderColor: '#CBCAD4',
+    backgroundColor: color.textQuaternary,
+    borderColor: color.borderStrong,
     borderRadius: 12,
     borderWidth: 1,
     height: 24,
@@ -192,8 +190,8 @@ const styles = StyleSheet.create({
     width: 44,
   },
   toggleActive: {
-    backgroundColor: '#6759E8',
-    borderColor: '#6759E8',
+    backgroundColor: color.accent,
+    borderColor: color.accent,
   },
   toggleCompact: {
     borderRadius: 11,
@@ -201,13 +199,10 @@ const styles = StyleSheet.create({
     width: 40,
   },
   toggleThumb: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceSolid,
     borderRadius: 9,
     height: 18,
-    shadowColor: '#2E2C40',
-    shadowOffset: { height: 1, width: 0 },
-    shadowOpacity: 0.14,
-    shadowRadius: 2,
+    ...shadow.card,
     width: 18,
   },
   toggleThumbActive: {
@@ -232,14 +227,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   linkRowHovered: {
-    backgroundColor: '#F8F7FB',
+    backgroundColor: color.surfaceHover,
   },
   linkRowPressed: {
-    backgroundColor: '#EEEBFF',
+    backgroundColor: color.accentSoftHover,
   },
   linkIcon: {
     alignItems: 'center',
-    backgroundColor: '#EDE9FF',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 8,
     height: 32,
     justifyContent: 'center',
@@ -271,11 +266,11 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   cliCodeInput: {
-    backgroundColor: '#F3F3F6',
-    borderColor: '#DEDEE6',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 8,
     borderWidth: 1,
-    color: '#303143',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '600',
     height: 34,
@@ -288,7 +283,7 @@ const styles = StyleSheet.create({
   },
   activityRow: {
     alignItems: 'center',
-    borderBottomColor: '#EBEAF0',
+    borderBottomColor: color.borderDefault,
     borderBottomWidth: 1,
     flexDirection: 'row',
     minHeight: 48,
@@ -299,20 +294,20 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   activityAction: {
-    color: '#404151',
+    color: color.textPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
   activityMeta: {
-    color: '#8A8B97',
+    color: color.textTertiary,
     fontSize: 10,
     marginTop: 3,
   },
   updateNotice: {
     alignItems: 'flex-start',
-    backgroundColor: '#F1EEFF',
-    borderColor: '#D8D2FA',
-    borderLeftColor: '#6759E8',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
+    borderLeftColor: color.accent,
     borderLeftWidth: 3,
     borderRadius: 8,
     borderWidth: 1,
@@ -321,29 +316,29 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   updateNoticeError: {
-    backgroundColor: '#FFF2F4',
-    borderColor: '#F0CDD3',
-    borderLeftColor: '#C95A69',
+    backgroundColor: color.dangerSoft,
+    borderColor: color.dangerBorder,
+    borderLeftColor: color.danger,
   },
   noticeCopy: {
     flex: 1,
     marginLeft: 10,
   },
   noticeTitle: {
-    color: '#3D3E50',
+    color: color.textPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
   noticeDescription: {
-    color: '#737481',
+    color: color.textSecondary,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 4,
   },
   versionControl: {
     alignItems: 'center',
-    backgroundColor: '#F7F7F9',
-    borderColor: '#E2E1E8',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 8,
     borderWidth: 1,
     flexDirection: 'row',
@@ -353,12 +348,12 @@ const styles = StyleSheet.create({
     paddingLeft: 14,
   },
   versionText: {
-    color: '#4C4D5E',
+    color: color.textSecondary,
     fontSize: 12,
     fontWeight: '500',
   },
   versionState: {
-    color: '#92939F',
+    color: color.textTertiary,
     fontSize: 9,
     marginTop: 3,
   },
@@ -368,8 +363,8 @@ const styles = StyleSheet.create({
   },
   dockIconOption: {
     alignItems: 'center',
-    backgroundColor: '#F7F7F9',
-    borderColor: '#E1E0E7',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 8,
     borderWidth: 1,
     flex: 1,
@@ -378,41 +373,38 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   dockIconOptionSelected: {
-    backgroundColor: '#F0EEFF',
-    borderColor: '#8E83E4',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
   },
   dockIconOptionHovered: {
-    borderColor: '#B9B2F2',
+    borderColor: color.accentBorder,
     transform: [{ translateY: -1 }],
   },
   dockIconPreview: {
     alignItems: 'center',
-    backgroundColor: '#6759E8',
-    borderColor: 'rgba(255,255,255,0.35)',
+    backgroundColor: color.accent,
+    borderColor: color.borderOnAccent,
     borderRadius: 12,
     borderWidth: 1,
     height: 48,
     justifyContent: 'center',
     overflow: 'hidden',
     position: 'relative',
-    shadowColor: '#3A355E',
-    shadowOffset: { height: 4, width: 0 },
-    shadowOpacity: 0.18,
-    shadowRadius: 8,
+    ...shadow.float,
     width: 48,
   },
   dockIconPreviewSelected: {
     shadowOpacity: 0.24,
   },
   dockIconPaper: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#DFDCEB',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
   },
   dockIconGraphite: {
-    backgroundColor: '#343440',
+    backgroundColor: color.surfaceInverse,
   },
   dockIconLine: {
-    backgroundColor: '#CFC9FF',
+    backgroundColor: color.accentBorder,
     borderRadius: 2,
     height: 3,
     left: 13,
@@ -421,10 +413,10 @@ const styles = StyleSheet.create({
     width: 14,
   },
   dockIconLinePaper: {
-    backgroundColor: '#AAA0F2',
+    backgroundColor: color.accentMuted,
   },
   dockIconDot: {
-    backgroundColor: '#CFC9FF',
+    backgroundColor: color.accentBorder,
     borderRadius: 3,
     bottom: 11,
     height: 6,
@@ -433,16 +425,16 @@ const styles = StyleSheet.create({
     width: 6,
   },
   dockIconDotPaper: {
-    backgroundColor: '#AAA0F2',
+    backgroundColor: color.accentMuted,
   },
   dockIconLabel: {
-    color: '#777886',
+    color: color.textSecondary,
     fontSize: 10,
     fontWeight: '500',
     marginTop: 8,
   },
   dockIconLabelSelected: {
-    color: '#6759E8',
+    color: color.accentText,
   },
 });
 

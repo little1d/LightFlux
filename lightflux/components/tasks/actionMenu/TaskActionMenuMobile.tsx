@@ -15,6 +15,7 @@ import ProjectPickerList from './ProjectPickerList';
 import TaskSheetHeader from './TaskSheetHeader';
 import TitleComposer from './TitleComposer';
 import type useTaskActionMenu from './useTaskActionMenu';
+import { color } from '../../../theme';
 
 interface TaskActionMenuMobileProps {
   todo: Todo;
@@ -178,26 +179,26 @@ const TaskActionMenuMobile = ({
             icon="flag-outline"
             label={labels.taskMenu.priority}
             onPress={() => openMode('priority')}
-            tint={todo.priority === 'none' ? '#6759E8' : priorityTheme.color}
+            tint={todo.priority === 'none' ? color.accentText : priorityTheme.color}
             value={labels.taskMenu.priorityOptions[todo.priority]}
           />
         </View>
         <View style={styles.sheetDivider} />
         <MenuItem
-          icon={<Ionicons color="#6F7080" name="pencil-outline" size={17} />}
+          icon={<Ionicons color={color.textSecondary} name="pencil-outline" size={17} />}
           label={labels.taskMenu.rename}
           onPress={() => openMode('rename', todo.title)}
         />
         <MenuItem
           icon={
-            <Ionicons color="#6F7080" name="git-branch-outline" size={17} />
+            <Ionicons color={color.textSecondary} name="git-branch-outline" size={17} />
           }
           label={labels.taskMenu.addSubtask}
           onPress={() => openMode('subtask')}
         />
         <MenuItem
           danger
-          icon={<Ionicons color="#C84F60" name="trash-outline" size={17} />}
+          icon={<Ionicons color={color.dangerText} name="trash-outline" size={17} />}
           label={labels.taskMenu.moveToTrash}
           onPress={() => moveToTrash(todo)}
         />
@@ -251,7 +252,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   sheetDivider: {
-    backgroundColor: '#ECEBF1',
+    backgroundColor: color.surfacePressed,
     height: 1,
     marginVertical: 7,
   },

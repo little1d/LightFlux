@@ -22,6 +22,7 @@ import { useProjectsController } from './projects/useProjectsController';
 import { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { useToast } from './ui/ToastProvider';
 import { INBOX_PROJECT_ID } from '../types/todo';
+import { color, shadow } from '../theme';
 
 const ProjectsScreen = ({
   onCloseTask,
@@ -59,27 +60,27 @@ const ProjectsScreen = ({
         >
           {!compact ? (
             <View className="flex-row items-center justify-between pb-5 pt-4">
-              <Text className="text-[24px] font-semibold text-ink">
+              <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
                 {controller.labels.projects.title}
               </Text>
             </View>
           ) : null}
 
           <View
-            className="mb-5 flex-row items-center rounded-[18px] border border-[#E7E6ED] bg-white p-1.5 pl-4"
+            className="mb-5 flex-row items-center rounded-[18px] border p-1.5 pl-4"
             nativeID="project-name-composer"
-            style={styles.cardShadow}
+            style={[styles.composer, styles.cardShadow]}
           >
             <TextInput
               {...inputAccentProps}
               accessibilityLabel={
                 controller.labels.projects.projectPlaceholder
               }
-              className="h-11 flex-1 text-[14px] text-[#303145]"
+              className="h-11 flex-1 text-[14px]" style={{ color: color.textPrimary }}
               onChangeText={controller.setProjectDraft}
               onSubmitEditing={controller.submitProject}
               placeholder={controller.labels.projects.projectPlaceholder}
-              placeholderTextColor="#A0A1AD"
+              placeholderTextColor={color.textTertiary}
               returnKeyType="done"
               value={controller.projectDraft}
             />
@@ -96,14 +97,14 @@ const ProjectsScreen = ({
               ]}
             >
               <Ionicons
-                color={canAddProject ? '#FFFFFF' : '#9C97C4'}
+                color={canAddProject ? color.textOnAccent : color.textQuaternary}
                 name="add"
                 size={16}
               />
               <Text
                 style={[
                   styles.addProjectText,
-                  { color: canAddProject ? '#FFFFFF' : '#9C97C4' },
+                  { color: canAddProject ? color.textOnAccent : color.textQuaternary },
                 ]}
               >
                 {controller.labels.projects.addProject}
@@ -172,6 +173,7 @@ const ProjectsScreen = ({
 };
 
 const styles = StyleSheet.create({
+  composer: { backgroundColor: color.surfaceSolid, borderColor: color.borderSubtle },
   // Concentric with the composer: 18px outer radius minus 6px padding.
   addProject: {
     alignItems: 'center',
@@ -184,14 +186,11 @@ const styles = StyleSheet.create({
     paddingRight: 14,
   },
   addProjectIdle: {
-    backgroundColor: '#F4F3FA',
+    backgroundColor: color.surfaceSunken,
   },
   addProjectReady: {
-    backgroundColor: '#6759E8',
-    shadowColor: '#6759E8',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.28,
-    shadowRadius: 10,
+    backgroundColor: color.accent,
+    ...shadow.accent,
   },
   addProjectPressed: {
     opacity: 0.85,
@@ -202,7 +201,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   screen: {
-    backgroundColor: '#F5F5FA',
+    backgroundColor: color.bgCanvas,
     flex: 1,
   },
   safeArea: {
@@ -220,10 +219,7 @@ const styles = StyleSheet.create({
     paddingTop: 70,
   },
   cardShadow: {
-    shadowColor: '#4B4963',
-    shadowOffset: { height: 5, width: 0 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    ...shadow.card,
   },
 });
 

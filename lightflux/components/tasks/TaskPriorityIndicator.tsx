@@ -6,6 +6,7 @@ import { translations } from '../../content';
 import { useTodoStore } from '../../store/todoStore';
 import { TodoPriority } from '../../types/todo';
 import Tooltip from '../ui/Tooltip';
+import { color } from '../../theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -18,28 +19,28 @@ interface PriorityTheme {
 
 export const TASK_PRIORITY_THEME: Record<TodoPriority, PriorityTheme> = {
   none: {
-    color: '#9294A1',
+    color: color.textTertiary,
     icon: 'remove-circle-outline',
     rowBackground: 'transparent',
-    softBackground: '#F1F1F4',
+    softBackground: color.surfaceSunken,
   },
   high: {
-    color: '#CE5264',
+    color: color.dangerText,
     icon: 'alert-circle',
-    rowBackground: '#FFF7F8',
-    softBackground: '#FCECEF',
+    rowBackground: color.dangerSoft,
+    softBackground: color.dangerSoft,
   },
   medium: {
-    color: '#C67A2D',
+    color: color.warningText,
     icon: 'flag',
-    rowBackground: '#FFFAF3',
-    softBackground: '#FFF0DD',
+    rowBackground: color.warningSoft,
+    softBackground: color.warningSoft,
   },
   low: {
-    color: '#5278C9',
+    color: color.info,
     icon: 'arrow-down-circle',
-    rowBackground: '#F6F8FF',
-    softBackground: '#EAF0FF',
+    rowBackground: color.infoSoft,
+    softBackground: color.infoSoft,
   },
 };
 

@@ -103,8 +103,8 @@ export const useProjectCardDrag = ({
     line.setAttribute('aria-hidden', 'true');
     line.style.cssText =
       'position:fixed;height:3px;border-radius:3px;' +
-      'background:linear-gradient(90deg,#8B7EFF,#6759E8);' +
-      'box-shadow:0 0 0 3px rgba(103,89,232,0.14);z-index:9999;' +
+      'background:linear-gradient(90deg,var(--lf-accent-muted),var(--lf-accent));' +
+      'box-shadow:0 0 0 3px var(--lf-accent-soft-hover);z-index:9999;' +
       'pointer-events:none;transition:top 90ms ease;';
     document.body.appendChild(line);
     indicatorRef.current = line;

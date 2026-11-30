@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Language, Todo } from '../../types/todo';
 import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
+import { color } from '../../theme';
 
 export interface CalendarDayProps {
   currentMonth: number;
@@ -122,23 +123,23 @@ const CalendarDay = ({
 
 const styles = StyleSheet.create({
   dayCell: {
-    backgroundColor: '#FFFFFF',
-    borderBottomColor: '#EFEEF3',
+    backgroundColor: color.surfaceSolid,
+    borderBottomColor: color.borderSubtle,
     borderBottomWidth: 1,
-    borderRightColor: '#EFEEF3',
+    borderRightColor: color.borderSubtle,
     borderRightWidth: 1,
     flex: 1,
     minWidth: 0,
     padding: 7,
   },
   dayHovered: {
-    backgroundColor: '#F7F6FB',
+    backgroundColor: color.surfaceSunken,
   },
   daySelected: {
-    backgroundColor: '#F0EEFF',
+    backgroundColor: color.accentSoft,
   },
   daySelectedHovered: {
-    backgroundColor: '#E8E5FF',
+    backgroundColor: color.accentSoftHover,
   },
   dayPressed: {
     opacity: 0.72,
@@ -156,24 +157,24 @@ const styles = StyleSheet.create({
     minWidth: 22,
   },
   todayNumber: {
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
   },
   dayNumberText: {
-    color: '#454659',
+    color: color.textSecondary,
     fontSize: 11,
     fontWeight: '600',
   },
   dayNumberMuted: {
-    color: '#C1C2CA',
+    color: color.textQuaternary,
   },
   dayNumberWeekend: {
-    color: '#9798A4',
+    color: color.textTertiary,
   },
   todayNumberText: {
-    color: '#FFFFFF',
+    color: color.textOnAccent,
   },
   dayTaskCount: {
-    color: '#A09FAE',
+    color: color.textTertiary,
     fontSize: 9,
     fontWeight: '600',
   },
@@ -198,19 +199,19 @@ const styles = StyleSheet.create({
     width: 12,
   },
   dayTaskTitle: {
-    color: '#535466',
+    color: color.textSecondary,
     flex: 1,
     fontSize: 9,
     fontWeight: '500',
   },
   dayTaskTime: {
-    color: '#777786',
+    color: color.textSecondary,
     fontSize: 8,
     fontWeight: '600',
     marginRight: 4,
   },
   moreTasks: {
-    color: '#999BA8',
+    color: color.textTertiary,
     fontSize: 8,
     marginTop: 2,
   },

@@ -7,6 +7,7 @@ import {
   TaskAnalytics,
 } from '../../utils/taskAnalytics';
 import styles from './styles';
+import { color } from '../../theme';
 
 const insightContent = (
   insight: AnalyticsInsight,
@@ -90,7 +91,7 @@ const StatisticsInsights = ({
               ]}
             >
               <Ionicons
-                color={content.warning ? '#B77900' : '#6759E8'}
+                color={content.warning ? color.warningText : color.accentText}
                 name={content.icon}
                 size={16}
               />
@@ -113,7 +114,7 @@ const StatisticsInsights = ({
                     {labels.viewTasks}
                   </Text>
                   <Ionicons
-                    color="#6759E8"
+                    color={color.accentText}
                     name="arrow-forward"
                     size={13}
                   />

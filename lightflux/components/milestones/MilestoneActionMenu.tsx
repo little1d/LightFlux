@@ -8,6 +8,7 @@ import { getMilestoneOccurrence } from '../../utils/milestoneDate';
 import { todayKey } from '../../utils/date';
 import MenuItem from '../ui/MenuItem';
 import MenuSurface, { MenuSurfacePosition } from '../ui/MenuSurface';
+import { color } from '../../theme';
 
 interface MilestoneActionMenuProps {
   milestoneId: string;
@@ -85,7 +86,7 @@ const MilestoneActionMenu = ({
   };
 
   const icon = (name: React.ComponentProps<typeof Ionicons>['name']) => (
-    <Ionicons color="#666778" name={name} size={17} />
+    <Ionicons color={color.textSecondary} name={name} size={17} />
   );
 
   return (

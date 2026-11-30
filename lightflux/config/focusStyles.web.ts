@@ -8,12 +8,17 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
   const style = document.createElement('style');
   style.id = STYLE_ID;
   style.textContent = `
+    /*
+     * The window is the app frame: only inner panes scroll. With overflow:auto
+     * here, a single pixel of overflow made the whole page scroll and macOS
+     * drew full-height and full-width scrollbars along the window edges.
+     */
     html,
     body {
       margin: 0;
       min-height: ${WEB_MIN_HEIGHT}px;
       min-width: ${WEB_MIN_WIDTH}px;
-      overflow: auto;
+      overflow: hidden;
     }
 
     #root {
@@ -35,8 +40,8 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
     }
 
     #task-title-input:focus {
-      border-bottom-color: #6759e8 !important;
-      box-shadow: 0 2px 0 rgba(103, 89, 232, 0.16);
+      border-bottom-color: var(--lf-accent) !important;
+      box-shadow: 0 2px 0 var(--lf-accent-soft-hover);
     }
 
     /* The task body is an inline document-style editor: the whole surface is
@@ -54,12 +59,6 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
       #root > div {
         height: 100%;
         min-height: 0;
-      }
-
-      html,
-      body {
-        overflow-x: auto;
-        overflow-y: hidden;
       }
 
       #root {
@@ -81,8 +80,8 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
     #project-name-composer:focus-within,
     #context-subtask-composer:focus-within,
     [data-testid='lf-composer']:focus-within {
-      border-color: rgba(103, 89, 232, 0.56) !important;
-      box-shadow: 0 0 0 3px rgba(103, 89, 232, 0.09);
+      border-color: var(--lf-accent-border) !important;
+      box-shadow: 0 0 0 3px var(--lf-accent-soft);
     }
 
     button:focus {
@@ -93,7 +92,7 @@ if (typeof document !== 'undefined' && !document.getElementById(STYLE_ID)) {
     [role="button"]:focus-visible,
     [role="checkbox"]:focus-visible,
     [role="tab"]:focus-visible {
-      outline: 2px solid rgba(103, 89, 232, 0.72) !important;
+      outline: 2px solid var(--lf-focus) !important;
       outline-offset: 2px;
     }
 

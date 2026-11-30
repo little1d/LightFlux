@@ -29,6 +29,7 @@ import {
   OpenTaskMenu,
   useTaskContextMenu,
 } from './tasks/useTaskContextMenu';
+import { color } from '../theme';
 
 interface CompletedSection {
   data: Todo[];
@@ -65,12 +66,13 @@ const CompletedTaskRow = ({
 
   return (
     <View
-      className={`${nested ? 'ml-6 min-h-[38px]' : 'min-h-[44px]'} flex-row items-center border-b px-2 ${
-        selected
-          ? 'border-transparent bg-[#F2F1FC]'
-          : 'border-[#ECEBF1] bg-transparent'
-      }`}
+      className={`${nested ? 'ml-6 min-h-[38px]' : 'min-h-[44px]'} flex-row items-center border-b px-2`}
       ref={targetRef}
+      style={
+        selected
+          ? { backgroundColor: color.accentSoft, borderColor: 'transparent' }
+          : { backgroundColor: 'transparent', borderColor: color.borderSubtle }
+      }
     >
       {nested ? <TaskNestingIndicator /> : null}
       <TaskCheckbox
@@ -90,7 +92,7 @@ const CompletedTaskRow = ({
         onPress={() => onEdit(todo.id)}
       >
         <Text
-          className="text-[13px] font-medium leading-[18px] text-[#888995]"
+          className="text-[13px] font-medium leading-[18px]" style={{ color: color.textTertiary }}
           numberOfLines={1}
         >
           {todo.title}
@@ -206,13 +208,13 @@ const CompletedScreen = ({
           keyExtractor={(todo) => todo.id}
           ListEmptyComponent={
             <View className="min-h-[380px] items-center justify-center px-8">
-              <View className="mb-4 h-14 w-14 items-center justify-center rounded-[20px] bg-[#F0EEFF]">
-                <Text className="text-[24px] font-semibold text-[#8176C7]">✓</Text>
+              <View className="mb-4 h-14 w-14 items-center justify-center rounded-[20px]" style={{ backgroundColor: color.accentSoft }}>
+                <Text className="text-[24px] font-semibold" style={{ color: color.accentText }}>✓</Text>
               </View>
-              <Text className="text-[17px] font-semibold text-[#393A4D]">
+              <Text className="text-[17px] font-semibold" style={{ color: color.textPrimary }}>
                 {labels.completed.emptyTitle}
               </Text>
-              <Text className="mt-2 max-w-[320px] text-center text-[13px] leading-5 text-[#8A8C9A]">
+              <Text className="mt-2 max-w-[320px] text-center text-[13px] leading-5" style={{ color: color.textTertiary }}>
                 {labels.completed.emptyDescription}
               </Text>
             </View>
@@ -224,21 +226,22 @@ const CompletedScreen = ({
               }`}
             >
               {compact ? null : (
-                <Text className="text-[24px] font-semibold text-ink">
+                <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
                   {labels.completed.title}
                 </Text>
               )}
               {completedTodos.length > 0 ? (
                 <Pressable
                   accessibilityRole="button"
-                  className="h-9 items-center justify-center rounded-[13px] bg-[#F3F0FE] px-3"
                   onPress={handleTrashAll}
                   style={({ pressed }) => ({
+                    alignItems: 'center', justifyContent: 'center', borderRadius: 13, height: 36, paddingHorizontal: 12,
+                    backgroundColor: pressed ? color.accentSoftHover : color.accentSoft,
                     opacity: pressed ? 0.7 : 1,
                     transform: [{ scale: pressed ? 0.95 : 1 }],
                   })}
                 >
-                  <Text className="text-xs font-semibold text-primary">
+                  <Text className="text-xs font-semibold" style={{ color: color.accentText }}>
                     {labels.completed.trashAll} · {completedTodos.length}
                   </Text>
                 </Pressable>
@@ -259,11 +262,11 @@ const CompletedScreen = ({
             />
           )}
           renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center bg-canvas px-1 pb-1.5 pt-4">
-              <Text className="text-[14px] font-semibold text-[#343548]">
+            <View className="flex-row items-center px-1 pb-1.5 pt-4" style={{ backgroundColor: color.bgCanvas }}>
+              <Text className="text-[14px] font-semibold" style={{ color: color.textPrimary }}>
                 {dateLabel(section.dateKey)}
               </Text>
-              <Text className="ml-2 text-[11px] font-semibold text-[#A0A1AC]">
+              <Text className="ml-2 text-[11px] font-semibold" style={{ color: color.textTertiary }}>
                 {labels.completed.count(section.data.length)}
               </Text>
             </View>
@@ -280,7 +283,7 @@ const CompletedScreen = ({
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: '#F5F5FA',
+    backgroundColor: color.bgCanvas,
     flex: 1,
   },
   safeArea: {

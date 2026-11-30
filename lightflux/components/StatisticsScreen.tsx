@@ -32,6 +32,7 @@ import {
   SectionHeader,
 } from './statistics/StatisticsPrimitives';
 import styles from './statistics/styles';
+import { color } from '../theme';
 
 const RANGES: StatisticsRange[] = ['7d', '30d', '90d', 'year'];
 
@@ -121,7 +122,7 @@ const StatisticsScreen = ({
                   pressed && styles.backButtonPressed,
                 ]}
               >
-                <Ionicons color="#686979" name="chevron-back" size={20} />
+                <Ionicons color={color.textSecondary} name="chevron-back" size={20} />
               </Pressable>
             )}
             <View style={styles.headerText}>
@@ -178,21 +179,21 @@ const StatisticsScreen = ({
 
           <View style={styles.metricGrid}>
             <MetricCard
-              accent="#845EF7"
+              accent={color.accentText}
               detail={labels.completedDetail(analytics.completedCount)}
               label={labels.completedTasks}
               value={`${analytics.completedCount}`}
               width={metricWidth}
             />
             <MetricCard
-              accent="#20B986"
+              accent={color.successText}
               detail={rateDetail}
               label={labels.completionRate}
               value={rateValue}
               width={metricWidth}
             />
             <MetricCard
-              accent="#E9A400"
+              accent={color.warningText}
               detail={labels.pendingDetail(
                 analytics.createdCount,
                 analytics.completedCount,
@@ -202,7 +203,7 @@ const StatisticsScreen = ({
               width={metricWidth}
             />
             <MetricCard
-              accent="#EE6675"
+              accent={color.dangerText}
               detail={labels.overdueDetail(
                 analytics.highPriorityOverdue,
               )}
@@ -264,7 +265,7 @@ const StatisticsScreen = ({
             <View style={styles.definition}>
               <View style={styles.definitionIcon}>
                 <Ionicons
-                  color="#6759E8"
+                  color={color.accentText}
                   name="information"
                   size={14}
                 />

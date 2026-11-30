@@ -12,6 +12,7 @@ import { Milestone } from '../../types/todo';
 import { MilestoneOccurrence } from '../../utils/milestoneDate';
 import IconButton from '../ui/IconButton';
 import { OpenMilestoneMenu, useMilestoneContextMenu } from './useMilestoneContextMenu';
+import { color, shadow } from '../../theme';
 
 interface MilestoneCardProps {
   labels: Translation['milestones'];
@@ -173,14 +174,10 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
     borderWidth: 1,
-    elevation: 1,
     minHeight: 224,
     overflow: 'hidden',
     position: 'relative',
-    shadowColor: '#393647',
-    shadowOffset: { height: 4, width: 0 },
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
+    ...shadow.card,
   },
   selected: {
     shadowOpacity: 0.13,
@@ -214,17 +211,17 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   title: {
-    color: '#303145',
+    color: color.textPrimary,
     fontSize: 15,
     fontWeight: '600',
   },
   type: {
-    color: '#92939F',
+    color: color.textTertiary,
     fontSize: 10,
     marginTop: 2,
   },
   status: {
-    color: '#547CF2',
+    color: color.info,
     fontSize: 31,
     fontWeight: '300',
     letterSpacing: -1,
@@ -232,20 +229,20 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   sequence: {
-    color: '#747585',
+    color: color.textSecondary,
     fontSize: 11,
     fontWeight: '600',
     marginTop: 4,
     textAlign: 'center',
   },
   date: {
-    color: '#9697A3',
+    color: color.textTertiary,
     fontSize: 11,
     marginTop: 16,
     textAlign: 'center',
   },
   reminder: {
-    color: '#A1A2AD',
+    color: color.textTertiary,
     fontSize: 9,
     marginTop: 4,
     textAlign: 'center',
@@ -258,7 +255,7 @@ const styles = StyleSheet.create({
     top: 11,
   },
   archivedBadge: {
-    backgroundColor: '#EEEDEF',
+    backgroundColor: color.surfacePressed,
     borderRadius: 8,
     bottom: 10,
     left: 10,
@@ -267,7 +264,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   archivedText: {
-    color: '#777887',
+    color: color.textSecondary,
     fontSize: 9,
     fontWeight: '600',
   },

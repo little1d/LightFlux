@@ -32,6 +32,7 @@ import {
 import sharedStyles from './settings/styles';
 import { useConfirmation } from './ui/ConfirmationProvider';
 import IconButton from './ui/IconButton';
+import { color } from '../theme';
 
 type RetentionValue = 'never' | `${(typeof TRASH_RETENTION_DAY_OPTIONS)[number]}`;
 
@@ -210,7 +211,7 @@ const SettingsScreen = ({
                   ]}
                 >
                   <Ionicons
-                    color="#6759E8"
+                    color={color.accentText}
                     name="stats-chart"
                     size={compact ? 17 : 19}
                   />
@@ -226,7 +227,7 @@ const SettingsScreen = ({
                   </Text>
                 </View>
                 <Ionicons
-                  color="#8B8C98"
+                  color={color.textTertiary}
                   name="chevron-forward"
                   size={17}
                 />

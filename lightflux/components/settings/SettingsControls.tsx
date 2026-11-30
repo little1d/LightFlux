@@ -13,6 +13,7 @@ import MenuSurface, {
   MenuSurfacePosition,
 } from '../ui/MenuSurface';
 import styles from './styles';
+import { color } from '../../theme';
 
 export interface SettingOption<T extends string> {
   label: string;
@@ -136,7 +137,7 @@ export const SettingSelect = <T extends string>({
           {selected}
         </Text>
         <Ionicons
-          color="#777888"
+          color={color.textTertiary}
           name={open ? 'chevron-up' : 'chevron-down'}
           size={16}
         />
@@ -160,7 +161,7 @@ export const SettingSelect = <T extends string>({
               selected={option.value === value}
               trailing={
                 option.value === value ? (
-                  <Ionicons color="#6759E8" name="checkmark" size={17} />
+                  <Ionicons color={color.accentText} name="checkmark" size={17} />
                 ) : null
               }
             />
@@ -215,7 +216,7 @@ export const DockIconPreview = ({
     ]}
   >
     <Ionicons
-      color={style === 'paper' ? '#6759E8' : '#FFFFFF'}
+      color={style === 'paper' ? color.accentText : color.textOnAccent}
       name="checkmark"
       size={26}
     />

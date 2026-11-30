@@ -26,6 +26,7 @@ import {
   TaskPriorityIcon,
 } from '../tasks/TaskPriorityIndicator';
 import TaskTimePicker from '../tasks/TaskTimePicker';
+import { color } from '../../theme';
 
 type PickerKind = 'date' | 'time' | 'milestone' | 'project' | 'priority';
 
@@ -76,11 +77,11 @@ const MetadataChip = ({
         pressed && styles.chipPressed,
       ]}
     >
-      <Ionicons color={tint ?? '#777888'} name={icon} size={13} />
+      <Ionicons color={tint ?? color.textTertiary} name={icon} size={13} />
       <Text numberOfLines={1} style={styles.chipText}>
         {label}
       </Text>
-      <Ionicons color="#B0B1BC" name="chevron-down" size={12} />
+      <Ionicons color={color.textQuaternary} name="chevron-down" size={12} />
     </Pressable>
   );
 };
@@ -159,7 +160,7 @@ const TaskEditorMetadata = ({
         icon="time-outline"
         label={todo.scheduledTime ?? labels.editor.allDay}
         onPress={openPicker('time')}
-        tint={todo.scheduledTime ? '#6759E8' : undefined}
+        tint={todo.scheduledTime ? color.accentText : undefined}
       />
       <MetadataChip
         active={picker === 'project'}
@@ -181,7 +182,7 @@ const TaskEditorMetadata = ({
         icon="diamond-outline"
         label={milestoneName}
         onPress={openPicker('milestone')}
-        tint={todo.milestoneId ? '#6759E8' : undefined}
+        tint={todo.milestoneId ? color.accentText : undefined}
       />
 
       {picker === 'date' ? (
@@ -218,7 +219,7 @@ const TaskEditorMetadata = ({
               selected={todo.projectId === project.id}
               trailing={
                 todo.projectId === project.id ? (
-                  <Ionicons color="#6759E8" name="checkmark" size={17} />
+                  <Ionicons color={color.accentText} name="checkmark" size={17} />
                 ) : null
               }
             />
@@ -260,7 +261,7 @@ const TaskEditorMetadata = ({
                 selected={todo.priority === priority}
                 trailing={
                   todo.priority === priority ? (
-                    <Ionicons color="#6759E8" name="checkmark" size={17} />
+                    <Ionicons color={color.accentText} name="checkmark" size={17} />
                   ) : null
                 }
               />
@@ -290,7 +291,7 @@ const TaskEditorMetadata = ({
               selected={todo.milestoneId === milestone.id}
               trailing={
                 todo.milestoneId === milestone.id ? (
-                  <Ionicons color="#6759E8" name="checkmark" size={17} />
+                  <Ionicons color={color.accentText} name="checkmark" size={17} />
                 ) : null
               }
             />
@@ -310,8 +311,8 @@ const styles = StyleSheet.create({
   },
   chip: {
     alignItems: 'center',
-    backgroundColor: '#F2F1F6',
-    borderColor: '#E7E5EC',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 9,
     borderWidth: 1,
     flexDirection: 'row',
@@ -320,18 +321,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
   },
   chipHovered: {
-    backgroundColor: '#ECEAF3',
-    borderColor: '#DAD7E4',
+    backgroundColor: color.accentSoftHover,
+    borderColor: color.borderDefault,
   },
   chipActive: {
-    backgroundColor: '#EEECFF',
-    borderColor: '#C6BEF6',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
   },
   chipPressed: {
     opacity: 0.8,
   },
   chipText: {
-    color: '#666778',
+    color: color.textSecondary,
     fontSize: 11,
     fontWeight: '600',
     maxWidth: 180,

@@ -7,6 +7,7 @@ import {
   TaskPriorityIcon,
 } from './TaskPriorityIndicator';
 import Tooltip from '../ui/Tooltip';
+import { color, shadow } from '../../theme';
 
 const PRIORITIES: TodoPriority[] = ['none', 'high', 'medium', 'low'];
 
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   label: {
-    color: '#636474',
+    color: color.textSecondary,
     flex: 1,
     fontSize: 12,
     fontWeight: '600',
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
   },
   option: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceSolid,
     borderColor: 'transparent',
     borderRadius: 8,
     borderWidth: 1,
@@ -116,15 +117,12 @@ const styles = StyleSheet.create({
     width: 30,
   },
   optionHovered: {
-    backgroundColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
     transform: [{ translateY: -1 }],
   },
   optionFocused: {
-    borderColor: '#AFA6F5',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   optionPressed: {
     opacity: 0.72,

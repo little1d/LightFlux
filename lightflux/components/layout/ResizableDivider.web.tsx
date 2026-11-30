@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { color } from '../../theme';
 
 interface ResizableDividerProps {
   label: string;
@@ -74,9 +75,9 @@ const ResizableDivider = ({
       role="slider"
       style={{
         alignItems: 'center',
-        background: '#F7F6FA',
-        borderLeft: '1px solid #E4E3E9',
-        borderRight: '1px solid #E4E3E9',
+        background: color.surfaceSunken,
+        borderLeft: '1px solid var(--lf-border-default)',
+        borderRight: '1px solid var(--lf-border-default)',
         boxSizing: 'border-box',
         cursor: 'col-resize',
         display: 'flex',
@@ -89,7 +90,7 @@ const ResizableDivider = ({
     >
       <div
         style={{
-          background: '#C7C4D2',
+          background: color.textQuaternary,
           borderRadius: 2,
           height: 44,
           width: 3,

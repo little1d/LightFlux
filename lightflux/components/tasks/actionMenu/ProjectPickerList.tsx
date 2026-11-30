@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import type { Project } from '../../../types/todo';
 import MenuItem from '../../ui/MenuItem';
+import { color } from '../../../theme';
 
 interface ProjectPickerListProps {
   /** Already ordered by sortOrder then creation time. */
@@ -38,7 +39,7 @@ const ProjectPickerList = ({
         selected={selectedProjectId === project.id}
         trailing={
           selectedProjectId === project.id ? (
-            <Ionicons color="#6759E8" name="checkmark" size={17} />
+            <Ionicons color={color.accentText} name="checkmark" size={17} />
           ) : null
         }
       />

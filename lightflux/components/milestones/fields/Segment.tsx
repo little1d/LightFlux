@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
+import { color } from '../../../theme';
 
 interface SegmentProps {
   label: string;
@@ -30,8 +31,8 @@ const Segment = ({ label, onPress, selected }: SegmentProps) => (
 
 const styles = StyleSheet.create({
   segment: {
-    backgroundColor: '#F3F2F6',
-    borderColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderSubtle,
     borderRadius: 9,
     borderWidth: 1,
     marginBottom: 5,
@@ -41,16 +42,16 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   segmentSelected: {
-    backgroundColor: '#F0EEFF',
-    borderColor: '#BFB7F5',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
   },
   segmentText: {
-    color: '#686978',
+    color: color.textSecondary,
     fontSize: 11,
     fontWeight: '600',
   },
   segmentTextSelected: {
-    color: '#6759E8',
+    color: color.accentText,
   },
   pressed: {
     opacity: 0.72,

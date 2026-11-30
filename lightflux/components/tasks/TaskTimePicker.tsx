@@ -8,6 +8,7 @@ import {
 import { Translation } from '../../content';
 import { TASK_TIME_OPTIONS } from '../../utils/taskTime';
 import MenuItem from '../ui/MenuItem';
+import { color } from '../../theme';
 
 const TaskTimePicker = ({
   labels,
@@ -26,13 +27,13 @@ const TaskTimePicker = ({
   return (
     <View style={styles.container}>
       <MenuItem
-        icon={<Ionicons color="#777888" name="sunny-outline" size={17} />}
+        icon={<Ionicons color={color.textTertiary} name="sunny-outline" size={17} />}
         label={labels.editor.allDay}
         onPress={() => onSelect(null)}
         selected={value === null}
         trailing={
           value === null ? (
-            <Ionicons color="#6759E8" name="checkmark" size={17} />
+            <Ionicons color={color.accentText} name="checkmark" size={17} />
           ) : null
         }
       />
@@ -54,7 +55,7 @@ const TaskTimePicker = ({
             selected={value === time}
             trailing={
               value === time ? (
-                <Ionicons color="#6759E8" name="checkmark" size={17} />
+                <Ionicons color={color.accentText} name="checkmark" size={17} />
               ) : null
             }
           />
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
     padding: 6,
   },
   divider: {
-    backgroundColor: '#ECEAF1',
+    backgroundColor: color.surfacePressed,
     height: 1,
     marginHorizontal: 8,
     marginVertical: 4,

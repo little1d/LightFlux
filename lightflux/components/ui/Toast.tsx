@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { color, shadow } from '../../theme';
 
 export type ToastVariant = 'success' | 'error' | 'celebrate';
 
@@ -31,28 +32,28 @@ const THEMES: Record<
   }
 > = {
   success: {
-    accent: '#6759E8',
-    background: '#FFFFFF',
-    border: '#DDD9F6',
+    accent: color.accentText,
+    background: color.surfaceSolid,
+    border: color.accentBorder,
     icon: 'checkmark',
-    iconBackground: '#EEECFF',
-    text: '#373648',
+    iconBackground: color.accentSoft,
+    text: color.surfaceInverse,
   },
   celebrate: {
-    accent: '#B77B08',
-    background: '#FFFDF7',
-    border: '#F0DFC0',
+    accent: color.warningText,
+    background: color.warningSoft,
+    border: color.borderDefault,
     icon: 'sparkles',
-    iconBackground: '#FFF1CF',
-    text: '#443A28',
+    iconBackground: color.warningSoft,
+    text: color.surfaceInverse,
   },
   error: {
-    accent: '#C45162',
-    background: '#FFF8F9',
-    border: '#F0D3D8',
+    accent: color.dangerText,
+    background: color.surfaceHover,
+    border: color.dangerBorder,
     icon: 'alert-circle',
-    iconBackground: '#FCE8EB',
-    text: '#4A3036',
+    iconBackground: color.dangerSoft,
+    text: color.surfaceInverse,
   },
 };
 
@@ -149,7 +150,7 @@ const Toast = ({
           pressed && styles.dismissPressed,
         ]}
       >
-        <Ionicons color="#92909E" name="close" size={14} />
+        <Ionicons color={color.textTertiary} name="close" size={14} />
       </Pressable>
     </Animated.View>
   );
@@ -168,10 +169,7 @@ const styles = StyleSheet.create({
     paddingLeft: 14,
     paddingRight: 8,
     paddingVertical: 8,
-    shadowColor: '#262337',
-    shadowOffset: { height: 8, width: 0 },
-    shadowOpacity: 0.16,
-    shadowRadius: 20,
+    ...shadow.float,
   },
   accent: {
     bottom: 0,
@@ -203,7 +201,7 @@ const styles = StyleSheet.create({
     width: 28,
   },
   dismissPressed: {
-    backgroundColor: '#EFEDF3',
+    backgroundColor: color.surfacePressed,
     transform: [{ scale: 0.94 }],
   },
 });

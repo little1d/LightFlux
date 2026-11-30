@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 
+import { installTheme } from '../theme';
+
 // Premium cross-platform UI stack. Latin and CJK are paired so every desktop
 // platform resolves to its refined native faces:
 //   macOS  -> SF Pro + PingFang SC
@@ -13,15 +15,14 @@ const FONT_STACK =
   'Arial, "Noto Sans CJK SC", sans-serif';
 
 const BASE_CSS = `
-:root { color-scheme: light; }
+html, body, #root { background: var(--lf-bg-canvas-gradient) fixed, var(--lf-bg-canvas); color: var(--lf-text-primary); }
 html, body, #root {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-family: ${FONT_STACK};
 }
-/* The app is a fixed window shell: only inner panes scroll, never the page. */
-html, body { overflow: hidden; overscroll-behavior: none; }
+html, body { overscroll-behavior: none; }
 
 /*
  * macOS WebKit with "always show scrollbars" (or any mouse attached) ignores
@@ -40,9 +41,9 @@ html, body { overflow: hidden; overscroll-behavior: none; }
   border-radius: 999px;
   min-height: 36px;
 }
-*:hover::-webkit-scrollbar-thumb { background-color: rgba(32, 33, 54, 0.16); }
+*:hover::-webkit-scrollbar-thumb { background-color: var(--lf-scrollbar-thumb); }
 ::-webkit-scrollbar-thumb:hover,
-::-webkit-scrollbar-thumb:active { background-color: rgba(32, 33, 54, 0.32); }
+::-webkit-scrollbar-thumb:active { background-color: var(--lf-scrollbar-thumb-active); }
 @keyframes lf-poem-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
@@ -58,6 +59,7 @@ html, body { overflow: hidden; overscroll-behavior: none; }
 // capped at 600 elsewhere so Chinese renders real PingFang/YaHei/Noto cuts
 // rather than a synthesized heavy face.
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  installTheme();
   const existing = document.querySelector('style[data-lightflux-base]');
   if (!existing) {
     const style = document.createElement('style');

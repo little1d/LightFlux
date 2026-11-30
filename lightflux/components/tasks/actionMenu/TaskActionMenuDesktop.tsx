@@ -17,7 +17,7 @@ import {
   EDIT_MENU_WIDTH,
   MENU_WIDTH,
 } from './useTaskActionMenu';
-import { color, shadow } from '../../../theme';
+import { color, glass, shadow } from '../../../theme';
 
 interface TaskActionMenuDesktopProps {
   todo: Todo;
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     marginVertical: 3,
   },
   flyout: {
-    backgroundColor: color.surfaceSolid,
+    ...glass.float,
     borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,

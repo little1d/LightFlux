@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
     padding: 6,
   },
   metricCard: {
-    backgroundColor: color.surfaceSolid,
+    backgroundColor: color.surfaceCard,
     borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     marginTop: 11,
   },
   card: {
-    backgroundColor: color.surfaceSolid,
+    backgroundColor: color.surfaceCard,
     borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,

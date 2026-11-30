@@ -32,7 +32,8 @@ import {
 import sharedStyles from './settings/styles';
 import { useConfirmation } from './ui/ConfirmationProvider';
 import IconButton from './ui/IconButton';
-import { color } from '../theme';
+import { color, setAppearance, useAppearance } from '../theme';
+import type { Appearance } from '../theme';
 
 type RetentionValue = 'never' | `${(typeof TRASH_RETENTION_DAY_OPTIONS)[number]}`;
 
@@ -60,6 +61,7 @@ const SettingsScreen = ({
       ? '100%'
       : 280;
   const [focusedRow, setFocusedRow] = useState<string | null>(null);
+  const appearance = useAppearance();
   const [hoveredRow, setHoveredRow] = useState<string | null>(null);
   const language = useTodoStore((state) => state.language);
   const setLanguage = useTodoStore((state) => state.setLanguage);
@@ -69,6 +71,11 @@ const SettingsScreen = ({
   );
   const requestConfirmation = useConfirmation();
   const labels = translations[language];
+  const appearanceOptions: { label: string; value: Appearance }[] = [
+    { label: labels.settings.appearanceSystem, value: 'system' },
+    { label: labels.settings.appearanceLight, value: 'light' },
+    { label: labels.settings.appearanceDark, value: 'dark' },
+  ];
   const desktopLabels = labels.desktop.settings;
   const languageOptions: SettingOption<Language>[] = [
     { label: labels.settings.chinese, value: 'zh' },
@@ -106,7 +113,7 @@ const SettingsScreen = ({
   };
   return (
     <View style={sharedStyles.screen}>
-      <ExpoStatusBar style="dark" />
+      <ExpoStatusBar style="auto" />
       <SafeAreaView style={sharedStyles.safeArea}>
         <ScrollView
           contentContainerStyle={[
@@ -168,6 +175,24 @@ const SettingsScreen = ({
                   onSelect={setLanguage}
                   options={languageOptions}
                   value={language}
+                  width={controlWidth}
+                />
+              </SettingRow>
+              <SettingRow
+                compact={compact}
+                focused={focusedRow === 'appearance'}
+                stacked={stacked}
+                title={labels.settings.appearanceTitle}
+              >
+                <SettingSelect
+                  closeLabel={labels.cancel}
+                  compact={compact}
+                  onFocusChange={(focused) =>
+                    setFocusedRow(focused ? 'appearance' : null)
+                  }
+                  onSelect={setAppearance}
+                  options={appearanceOptions}
+                  value={appearance}
                   width={controlWidth}
                 />
               </SettingRow>

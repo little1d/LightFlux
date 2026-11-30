@@ -416,7 +416,7 @@ const TaskEditorScreen = ({
   return (
     <View
       className="flex-1"
-      style={{ backgroundColor: compact || embedded ? color.surfaceSolid : color.bgCanvas }}
+      style={{ backgroundColor: compact ? color.surfaceSolid : 'transparent' }}
     >
       <SafeAreaView className="flex-1">
         <ScrollView

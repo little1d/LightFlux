@@ -41,14 +41,24 @@ const blur = (px: number) =>
   }) as object;
 
 export const glass = {
+  // Window chrome: translucent with a strong blur, like a macOS sidebar.
   sidebar: { backgroundColor: color.bgSidebar, ...blur(28) },
+  // A pane that sits beside the content, such as task details.
+  pane: {
+    backgroundColor: color.surfaceRaised,
+    borderLeftColor: color.borderSubtle,
+    borderLeftWidth: 1,
+    ...blur(24),
+  },
+  // Resting cards. Translucent only: blurring every card costs frames and
+  // adds nothing over a calm gradient.
   card: {
     backgroundColor: color.surfaceCard,
     borderColor: color.borderGlass,
     borderWidth: 1,
     ...shadow.card,
-    ...blur(20),
   },
+  // Menus, popovers and dialogs float over content, so they blur it.
   float: {
     backgroundColor: color.surfaceRaised,
     borderColor: color.borderGlass,

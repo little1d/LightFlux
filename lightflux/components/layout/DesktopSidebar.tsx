@@ -9,7 +9,7 @@ import DesktopNavigationButton from '../navigation/DesktopNavigationButton';
 import type { NavigationView } from '../navigation/navigationConfig';
 import IconButton from '../ui/IconButton';
 import AccountTrigger from './AccountTrigger';
-import { color } from '../../theme';
+import { color, glass } from '../../theme';
 
 interface NavigationItem {
   id: NavigationView;
@@ -99,8 +99,8 @@ const DesktopSidebar = ({
 
 const styles = StyleSheet.create({
   desktopSidebar: {
-    backgroundColor: color.surfaceSunken,
-    borderRightColor: color.borderDefault,
+    ...glass.sidebar,
+    borderRightColor: color.borderSubtle,
     borderRightWidth: 1,
     overflow: 'visible',
     position: 'relative',

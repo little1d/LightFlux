@@ -30,7 +30,7 @@ import {
   TaskNestingIndicator,
 } from './tasks/TaskRowControls';
 import IconButton from './ui/IconButton';
-import { color, shadow } from '../theme';
+import { color, glass, shadow } from '../theme';
 
 const HighlightedText = ({
   query,
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   panel: {
-    backgroundColor: color.surfaceSolid,
+    ...glass.float,
     borderColor: color.borderDefault,
     borderWidth: 1,
     overflow: 'hidden',

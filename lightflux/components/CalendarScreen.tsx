@@ -342,8 +342,8 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   calendarBorder: {
-    backgroundColor: color.surfaceSolid,
-    borderColor: color.accentBorder,
+    backgroundColor: color.surfaceCard,
+    borderColor: color.borderSubtle,
     borderRadius: 22,
     borderWidth: 1,
     overflow: 'hidden',

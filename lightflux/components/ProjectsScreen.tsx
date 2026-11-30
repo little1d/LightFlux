@@ -173,7 +173,7 @@ const ProjectsScreen = ({
 };
 
 const styles = StyleSheet.create({
-  composer: { backgroundColor: color.surfaceSolid, borderColor: color.borderSubtle },
+  composer: { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
   // Concentric with the composer: 18px outer radius minus 6px padding.
   addProject: {
     alignItems: 'center',
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   screen: {
-    backgroundColor: color.bgCanvas,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   safeArea: {

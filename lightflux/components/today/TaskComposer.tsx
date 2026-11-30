@@ -59,7 +59,7 @@ const TaskComposer = ({
       className="mb-5 flex-row items-center rounded-[20px] border p-[7px] pl-[17px]"
       nativeID="today-task-composer"
       style={[
-        { backgroundColor: color.surfaceSolid, borderColor: color.borderSubtle },
+        { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
         styles.composerShadow,
       ]}
     >

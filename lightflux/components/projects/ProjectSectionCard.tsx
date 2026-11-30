@@ -406,7 +406,7 @@ const ProjectSectionCard = ({
 };
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: color.surfaceSolid, borderColor: color.borderSubtle },
+  card: { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
   cardShadow: {
     ...shadow.card,
   },

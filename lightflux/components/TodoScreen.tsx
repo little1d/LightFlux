@@ -78,7 +78,7 @@ const TodayMilestoneRow = ({
     <View
       className="mb-1.5 min-h-[52px] flex-row items-center overflow-hidden rounded-[14px] border px-2.5"
       style={[
-        { backgroundColor: color.surfaceSolid, borderColor: color.borderSubtle },
+        { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
         styles.todayMilestoneShadow,
       ]}
     >
@@ -478,7 +478,7 @@ const TodoScreen = ({
   );
 
   return (
-    <View className="flex-1 overflow-hidden" style={{ backgroundColor: color.bgCanvas }}>
+    <View className="flex-1 overflow-hidden">
       <ExpoStatusBar style="dark" />
       <SafeAreaView className="flex-1" style={styles.safeAreaInset}>
         <KeyboardAvoidingView

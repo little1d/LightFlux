@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 
 import ActionButton from './ActionButton';
-import { color, shadow } from '../../theme';
+import { color, glass, shadow } from '../../theme';
 
 export interface ConfirmationOptions {
   cancelText: string;
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   dialog: {
-    backgroundColor: color.surfaceSolid,
+    ...glass.float,
     borderColor: color.borderDefault,
     borderRadius: 18,
     borderWidth: 1,

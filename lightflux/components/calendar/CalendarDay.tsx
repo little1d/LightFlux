@@ -123,7 +123,7 @@ const CalendarDay = ({
 
 const styles = StyleSheet.create({
   dayCell: {
-    backgroundColor: color.surfaceSolid,
+    backgroundColor: 'transparent',
     borderBottomColor: color.borderSubtle,
     borderBottomWidth: 1,
     borderRightColor: color.borderSubtle,

@@ -99,7 +99,7 @@ const TrashScreen = ({
   };
 
   return (
-    <View className="flex-1" style={{ backgroundColor: color.bgCanvas }}>
+    <View className="flex-1">
       <ExpoStatusBar style="dark" />
       <SafeAreaView className="flex-1">
         <ScrollView

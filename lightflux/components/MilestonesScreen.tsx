@@ -375,7 +375,7 @@ const MilestonesScreen = () => {
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: color.bgCanvas,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   safeArea: {

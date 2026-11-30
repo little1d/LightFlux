@@ -106,7 +106,7 @@ const CalendarTask = ({
 const styles = StyleSheet.create({
   taskRowBase: {
     alignItems: 'center',
-    backgroundColor: color.surfaceSolid,
+    backgroundColor: color.surfaceCard,
     borderRadius: 11,
     flexDirection: 'row',
     marginBottom: 4,

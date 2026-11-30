@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { clampMenuPosition } from './menuPosition';
 import Portal from './Portal';
-import { color, shadow } from '../../theme';
+import { color, glass, shadow } from '../../theme';
 
 export interface MenuSurfacePosition {
   x: number;
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   surface: {
-    backgroundColor: color.surfaceSolid,
+    ...glass.float,
     borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,

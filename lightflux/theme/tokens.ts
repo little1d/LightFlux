@@ -21,14 +21,14 @@ export const colorTokens = {
   'bg-canvas': ['#F3F2F8', '#17161F'],
   'bg-canvas-gradient': [
     'radial-gradient(120% 80% at 0% 0%, #F8F7FD 0%, rgba(248,247,253,0) 60%), linear-gradient(165deg, #F5F4FA 0%, #EEECF6 100%)',
-    'radial-gradient(110% 70% at 0% 0%, rgba(110,91,232,0.30) 0%, rgba(110,91,232,0) 55%), linear-gradient(170deg, #252136 0%, #1C1A27 42%, #16151D 100%)',
+    'radial-gradient(110% 70% at 0% 0%, rgba(110,91,232,0.22) 0%, rgba(110,91,232,0) 55%), linear-gradient(170deg, #252136 0%, #1C1A27 42%, #16151D 100%)',
   ],
   'bg-sidebar': ['rgba(255,255,255,0.42)', 'rgba(255,255,255,0.035)'],
   'bg-scrim': ['rgba(28,26,42,0.26)', 'rgba(4,3,10,0.55)'],
 
   // Surfaces, from flush with the canvas to floating above it.
   'surface-card': ['rgba(255,255,255,0.74)', 'rgba(255,255,255,0.055)'],
-  'surface-solid': ['#FFFFFF', '#211F2C'],
+  'surface-solid': ['#FFFFFF', '#2A2837'],
   'surface-raised': ['rgba(255,255,255,0.86)', 'rgba(38,35,52,0.86)'],
   'surface-sunken': ['rgba(32,33,54,0.045)', 'rgba(0,0,0,0.22)'],
   'surface-hover': ['rgba(32,33,54,0.045)', 'rgba(255,255,255,0.06)'],

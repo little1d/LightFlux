@@ -1,6 +1,6 @@
 // Shared, scoped styles for the desktop/Web conversation surface.
 export const chatStyles = `
-.lf-ai { --accent:var(--lf-accent-text); --ink:var(--lf-text-primary); --muted:var(--lf-text-secondary); --line:var(--lf-surface-pressed); color:var(--ink); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+.lf-ai { --accent:var(--lf-accent-text); --ink:var(--lf-text-primary); --muted:var(--lf-text-secondary); --line:var(--lf-border-subtle); color:var(--ink); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
 .lf-ai *, .lf-ai *::before, .lf-ai *::after { box-sizing:border-box; }
 .lf-ai button,.lf-ai input,.lf-ai textarea,.lf-ai select { font:inherit; color:inherit; }
 .lf-ai button { display:inline-flex; gap:8px; align-items:center; justify-content:center; cursor:pointer; border:1px solid transparent; background:transparent; border-radius:8px; padding:8px 12px; transition:background .14s,border-color .14s; }
@@ -20,8 +20,8 @@ export const chatStyles = `
 .lf-ai h1,.lf-ai h2,.lf-ai p { margin:0; }
 .lf-ai .lf-notice { padding:12px 16px; border-radius:8px; background:var(--lf-accent-soft); font-size:12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .lf-ai .lf-error { color:var(--lf-danger-text); background:var(--lf-danger-soft); }
-.lf-chat { flex:1; display:flex; min-height:0; overflow:hidden; background:var(--lf-surface-solid); height:100%; }
-.lf-chat-history { width:248px; flex-shrink:0; display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--line); background:var(--lf-surface-hover); padding:20px 12px 12px; gap:16px; }
+.lf-chat { flex:1; display:flex; min-height:0; overflow:hidden; background:transparent; height:100%; }
+.lf-chat-history { width:248px; flex-shrink:0; display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--lf-border-subtle); background:var(--lf-bg-sidebar); -webkit-backdrop-filter:blur(24px) saturate(170%); backdrop-filter:blur(24px) saturate(170%); padding:20px 12px 12px; gap:16px; }
 .lf-history-heading { display:flex; align-items:center; justify-content:space-between; padding-left:8px; }
 .lf-history-heading h1 { font-size:15px; }
 .lf-chat-history .lf-new { justify-content:flex-start; width:100%; background:var(--lf-accent-soft); color:var(--lf-accent-text); font-weight:500; border-color:var(--lf-accent-muted); padding:10px 12px; }

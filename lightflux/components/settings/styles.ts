@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     marginLeft: 1,
   },
   sectionCard: {
-    backgroundColor: color.surfaceSolid,
+    backgroundColor: color.surfaceCard,
     borderColor: color.borderDefault,
     borderRadius: 8,
     borderWidth: 1,

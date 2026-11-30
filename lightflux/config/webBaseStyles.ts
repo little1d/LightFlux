@@ -20,6 +20,29 @@ html, body, #root {
   text-rendering: optimizeLegibility;
   font-family: ${FONT_STACK};
 }
+/* The app is a fixed window shell: only inner panes scroll, never the page. */
+html, body { overflow: hidden; overscroll-behavior: none; }
+
+/*
+ * macOS WebKit with "always show scrollbars" (or any mouse attached) ignores
+ * React Native Web's scrollbar-width: none and paints the heavy legacy bar.
+ * Draw a thin floating thumb instead: invisible at rest, faint while the pane
+ * is hovered, firmer under the pointer. No track, no corner square. Leave
+ * scrollbar-width/scrollbar-color unset, since Chromium lets those override
+ * these rules.
+ */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  min-height: 36px;
+}
+*:hover::-webkit-scrollbar-thumb { background-color: rgba(32, 33, 54, 0.16); }
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active { background-color: rgba(32, 33, 54, 0.32); }
 @keyframes lf-poem-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }

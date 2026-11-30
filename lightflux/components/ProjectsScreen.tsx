@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import {
   Pressable,
@@ -41,6 +42,7 @@ const ProjectsScreen = ({
   );
   const { width } = useWindowDimensions();
   const compact = width < DESKTOP_LAYOUT_BREAKPOINT;
+  const canAddProject = controller.projectDraft.trim().length > 0;
 
   return (
     <View style={styles.screen}>
@@ -64,7 +66,7 @@ const ProjectsScreen = ({
           ) : null}
 
           <View
-            className="mb-5 flex-row rounded-[18px] border border-[#E7E6ED] bg-white p-1.5 pl-4"
+            className="mb-5 flex-row items-center rounded-[18px] border border-[#E7E6ED] bg-white p-1.5 pl-4"
             nativeID="project-name-composer"
             style={styles.cardShadow}
           >
@@ -84,18 +86,27 @@ const ProjectsScreen = ({
             <Pressable
               accessibilityLabel={controller.labels.projects.addProject}
               accessibilityRole="button"
-              className={`h-11 items-center justify-center rounded-[13px] px-4 ${
-                controller.projectDraft.trim() ? 'bg-primary' : 'bg-[#C9C6DD]'
-              }`}
-              disabled={!controller.projectDraft.trim()}
+              accessibilityState={{ disabled: !canAddProject }}
+              disabled={!canAddProject}
               onPress={controller.submitProject}
-              style={({ pressed }) => ({
-                opacity: pressed ? 0.8 : 1,
-                transform: [{ scale: pressed ? 0.94 : 1 }],
-              })}
+              style={({ pressed }) => [
+                styles.addProject,
+                canAddProject ? styles.addProjectReady : styles.addProjectIdle,
+                pressed && styles.addProjectPressed,
+              ]}
             >
-              <Text className="text-xs font-semibold text-white">
-                ＋ {controller.labels.projects.addProject}
+              <Ionicons
+                color={canAddProject ? '#FFFFFF' : '#9C97C4'}
+                name="add"
+                size={16}
+              />
+              <Text
+                style={[
+                  styles.addProjectText,
+                  { color: canAddProject ? '#FFFFFF' : '#9C97C4' },
+                ]}
+              >
+                {controller.labels.projects.addProject}
               </Text>
             </Pressable>
           </View>
@@ -161,6 +172,35 @@ const ProjectsScreen = ({
 };
 
 const styles = StyleSheet.create({
+  // Concentric with the composer: 18px outer radius minus 6px padding.
+  addProject: {
+    alignItems: 'center',
+    borderRadius: 12,
+    flexDirection: 'row',
+    gap: 4,
+    height: 40,
+    justifyContent: 'center',
+    paddingLeft: 12,
+    paddingRight: 14,
+  },
+  addProjectIdle: {
+    backgroundColor: '#F4F3FA',
+  },
+  addProjectReady: {
+    backgroundColor: '#6759E8',
+    shadowColor: '#6759E8',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.28,
+    shadowRadius: 10,
+  },
+  addProjectPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.97 }],
+  },
+  addProjectText: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
   screen: {
     backgroundColor: '#F5F5FA',
     flex: 1,

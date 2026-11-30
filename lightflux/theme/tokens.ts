@@ -24,6 +24,12 @@ export const colorTokens = {
     'radial-gradient(110% 70% at 0% 0%, rgba(110,91,232,0.22) 0%, rgba(110,91,232,0) 55%), linear-gradient(170deg, #252136 0%, #1C1A27 42%, #16151D 100%)',
   ],
   'bg-sidebar': ['rgba(255,255,255,0.42)', 'rgba(255,255,255,0.035)'],
+  // Behind everything, under the canvas gradient. Transparent in the macOS
+  // glass window so the system material shows through.
+  'bg-window': ['#F3F2F8', '#17161F'],
+  // The main content pane. Transparent normally (the canvas shows through);
+  // a translucent tint in the macOS glass window so text stays readable.
+  'bg-content': ['transparent', 'transparent'],
   'bg-scrim': ['rgba(28,26,42,0.26)', 'rgba(4,3,10,0.55)'],
 
   // Surfaces, from flush with the canvas to floating above it.
@@ -103,6 +109,18 @@ export const shadowTokens = {
   none: ['none', 'none'],
 } as const satisfies Record<string, Pair>;
 
+/**
+ * Overrides for the macOS desktop window, where the window itself is
+ * transparent and AppKit draws the native sidebar material behind the web
+ * view. Only background tokens change; everything drawn on top is the same.
+ */
+export const vibrancyTokens = {
+  'bg-window': ['transparent', 'transparent'],
+  'bg-canvas-gradient': ['none', 'none'],
+  'bg-sidebar': ['rgba(255,255,255,0.10)', 'rgba(255,255,255,0.025)'],
+  'bg-content': ['rgba(248,247,252,0.80)', 'rgba(27,25,36,0.74)'],
+} as const satisfies Partial<Record<keyof typeof colorTokens, Pair>>;
+
 export type ColorToken = keyof typeof colorTokens;
 export type ShadowToken = keyof typeof shadowTokens;
 
@@ -120,6 +138,11 @@ const declarations = (index: 0 | 1) =>
  * Light is the default, dark follows the system, and an explicit
  * `data-theme` on <html> (from the Appearance setting) overrides both.
  */
+const vibrancyDeclarations = (index: 0 | 1) =>
+  Object.entries(vibrancyTokens)
+    .map(([name, pair]) => `--lf-${name}: ${pair[index]};`)
+    .join('\n  ');
+
 export const themeCss = (): string => `
 :root, :root[data-theme="light"] {
   color-scheme: light;
@@ -134,5 +157,16 @@ export const themeCss = (): string => `
 :root[data-theme="dark"] {
   color-scheme: dark;
   ${declarations(1)}
+}
+:root[data-vibrancy]:not([data-theme="dark"]) {
+  ${vibrancyDeclarations(0)}
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-vibrancy]:not([data-theme="light"]) {
+    ${vibrancyDeclarations(1)}
+  }
+}
+:root[data-vibrancy][data-theme="dark"] {
+  ${vibrancyDeclarations(1)}
 }
 `;

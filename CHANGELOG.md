@@ -14,6 +14,9 @@ written for people using LightFlux rather than for repository maintainers.
   for each item.
 - Dark mode. LightFlux follows the system appearance by default; choose
   Light or Dark under Settings → General → Appearance.
+- On macOS the window is now real glass: the desktop shows softly through the
+  sidebar using the system's own material, and the title bar blends into the
+  window.
 
 ### Changed
 

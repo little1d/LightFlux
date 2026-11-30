@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { color, glass } from '../../theme';
+import { TITLEBAR_INSET, color, glass } from '../../theme';
 
 /**
  * Layout styles that belong to the shell frame itself. Everything else that
@@ -31,8 +31,14 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   // The details pane is a frosted sheet over the canvas.
+  // Route content. Padded clear of the traffic lights in the macOS window.
+  contentPane: {
+    backgroundColor: color.bgContent,
+    paddingTop: TITLEBAR_INSET,
+  },
   detailsPane: {
     ...glass.pane,
+    paddingTop: TITLEBAR_INSET,
     flex: 1,
   },
 });

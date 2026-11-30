@@ -74,7 +74,8 @@ import {
   NavigationItemId,
   OptionalNavigationItemId,
 } from '../types/todo';
-import { color } from '../theme';
+import TitlebarDragRegion from '../components/layout/TitlebarDragRegion';
+import { color, nativeGlass } from '../theme';
 
 type SelectedTask = {
   id: string;
@@ -529,9 +530,12 @@ const AppShell = () => {
       <View
         key="route-pane"
         style={
-          usesDesktopLayout && selectedTask
-            ? { width: resolvedListPaneWidth }
-            : styles.fullPane
+          [
+            usesDesktopLayout && selectedTask
+              ? { width: resolvedListPaneWidth }
+              : styles.fullPane,
+            styles.contentPane,
+          ]
         }
       >
         <View style={styles.fullPane}>
@@ -584,6 +588,10 @@ const AppShell = () => {
             />
           </View>
         </>
+      ) : null}
+
+      {showAppShell && usesDesktopLayout && nativeGlass ? (
+        <TitlebarDragRegion />
       ) : null}
 
       {showAppShell && showMobileUtilities ? (

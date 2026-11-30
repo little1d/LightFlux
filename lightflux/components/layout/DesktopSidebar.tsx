@@ -9,7 +9,7 @@ import DesktopNavigationButton from '../navigation/DesktopNavigationButton';
 import type { NavigationView } from '../navigation/navigationConfig';
 import IconButton from '../ui/IconButton';
 import AccountTrigger from './AccountTrigger';
-import { color, glass } from '../../theme';
+import { TITLEBAR_INSET, color, glass } from '../../theme';
 
 interface NavigationItem {
   id: NavigationView;
@@ -110,7 +110,8 @@ const styles = StyleSheet.create({
   desktopNavigation: {
     alignItems: 'center',
     flex: 1,
-    paddingTop: 20,
+    // Clear of the traffic lights when the macOS title bar is hidden.
+    paddingTop: 20 + TITLEBAR_INSET,
   },
   desktopAccountPosition: {
     marginBottom: 28,

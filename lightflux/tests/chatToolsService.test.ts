@@ -35,6 +35,7 @@ const initial = (): PersistedAppState => ({
   language: 'zh',
   navigationOrder: [...NAVIGATION_ITEM_IDS],
   hiddenNavigationItems: [],
+  trashRetentionDays: 30,
   todos: [],
   projects: [{ id: 'inbox', name: '收件箱', color: '#8B7EFF', createdAt: 1, kind: 'inbox', sortOrder: 0 }],
   milestones: [],

@@ -270,6 +270,17 @@ export const mergeConcurrentAppStates = (
       localState.hiddenNavigationItems,
       remoteState.hiddenNavigationItems,
     ),
+    // null means "never purge", so it must not fall back through `??`.
+    trashRetentionDays: (() => {
+      const chosen = chooseConcurrentValue(
+        base?.trashRetentionDays,
+        localState.trashRetentionDays,
+        remoteState.trashRetentionDays,
+        localUpdatedAt,
+        remoteUpdatedAt,
+      );
+      return chosen === undefined ? localState.trashRetentionDays : chosen;
+    })(),
     todos: acyclicTodos,
     projects,
     milestones,

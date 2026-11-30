@@ -147,6 +147,16 @@ export interface Milestone {
   revision: number;
 }
 
+// 垃圾桶自动清理的保留天数；null 表示永不自动删除。
+export const TRASH_RETENTION_DAY_OPTIONS = [7, 30, 90] as const;
+export type TrashRetentionDays = (typeof TRASH_RETENTION_DAY_OPTIONS)[number] | null;
+export const DEFAULT_TRASH_RETENTION_DAYS: TrashRetentionDays = 30;
+export const normalizeTrashRetentionDays = (value: unknown): TrashRetentionDays =>
+  value === null ||
+  (TRASH_RETENTION_DAY_OPTIONS as readonly unknown[]).includes(value)
+    ? (value as TrashRetentionDays)
+    : DEFAULT_TRASH_RETENTION_DAYS;
+
 export interface PersistedAppState {
   localAutomation?: import('../services/localWorkspace').LocalAutomation;
   schemaVersion: 12;
@@ -155,6 +165,7 @@ export interface PersistedAppState {
   language: Language;
   navigationOrder: NavigationItemId[];
   hiddenNavigationItems: OptionalNavigationItemId[];
+  trashRetentionDays: TrashRetentionDays;
   todos: Todo[];
   projects: Project[];
   milestones: Milestone[];

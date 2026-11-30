@@ -19,4 +19,11 @@ export const settings: Translation['settings'] = {
   dataTitle: '数据与统计',
   statisticsTitle: '统计',
   visibleViewsTitle: '显示页面',
+  trashRetentionTitle: '垃圾桶自动清理',
+  trashRetentionDescription: '超过保留期的任务和倒数纪念日会被永久删除',
+  trashRetentionDays: (days) => `${days} 天后`,
+  trashRetentionNever: '永不',
+  trashRetentionShrinkTitle: '缩短保留期？',
+  trashRetentionShrinkMessage: (count) => `垃圾桶里有 ${count} 项已超过新的保留期，会立即被永久删除。`,
+  trashRetentionShrinkConfirm: '缩短并删除',
 };

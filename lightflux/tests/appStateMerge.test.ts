@@ -31,6 +31,7 @@ const state = (updatedAt: number): PersistedAppState => ({
     'trash',
   ],
   hiddenNavigationItems: [],
+  trashRetentionDays: 30,
   todos: [],
   milestones: [],
   taskEvents: [],
@@ -92,6 +93,13 @@ describe('three-way app-state merge', () => {
     sortOrder: 0,
     trashedAt: null,
     updatedAt,
+  });
+
+  it('keeps a one-sided "never purge" choice instead of treating null as missing', () => {
+    const base = state(10);
+    const local = { ...base, updatedAt: 20 };
+    const remote = { ...base, updatedAt: 30, trashRetentionDays: null };
+    expect(mergeConcurrentAppStates(base, local, remote, 40).trashRetentionDays).toBeNull();
   });
 
   it('preserves independent local and remote edits', () => {

@@ -14,6 +14,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { translations } from '../content';
 import { DESKTOP_LAYOUT_BREAKPOINT } from '../config/layout';
+import { trashDaysRemaining } from '../store/todoDomain';
 import { useTodoStore } from '../store/todoStore';
 import { fromDateKey } from '../utils/date';
 import { useConfirmation } from './ui/ConfirmationProvider';
@@ -35,6 +36,7 @@ const TrashScreen = ({
     deleteTodoPermanently,
     deleteMilestonePermanently,
     emptyTrash,
+    trashRetentionDays,
   } = useTodoStore(
     useShallow((state) => ({
       language: state.language,
@@ -45,6 +47,7 @@ const TrashScreen = ({
       deleteTodoPermanently: state.deleteTodoPermanently,
       deleteMilestonePermanently: state.deleteMilestonePermanently,
       emptyTrash: state.emptyTrash,
+      trashRetentionDays: state.trashRetentionDays,
     })),
   );
   const labels = translations[language];
@@ -52,6 +55,17 @@ const TrashScreen = ({
   const compact = width < DESKTOP_LAYOUT_BREAKPOINT;
   const hasTrash =
     trashedTodos.length > 0 || trashedMilestones.length > 0;
+  const now = Date.now();
+  const retentionLabel = (trashedAt: number | null) => {
+    if (trashedAt === null) return '';
+    const days = trashDaysRemaining(trashedAt, trashRetentionDays, now);
+    if (days === null) return '';
+    return ` · ${days === 0 ? labels.trash.deletingSoon : labels.trash.daysLeft(days)}`;
+  };
+  const retentionNotice =
+    trashRetentionDays === null
+      ? labels.trash.retentionOff
+      : labels.trash.retentionNotice(trashRetentionDays);
 
   const requestPermanentDelete = (id: string) => {
     requestConfirmation({
@@ -126,6 +140,22 @@ const TrashScreen = ({
             </View>
           ) : null}
 
+          {hasTrash ? (
+            <View
+              accessibilityRole="text"
+              className="mb-4 flex-row items-center px-1"
+            >
+              <Ionicons
+                color="#9A9BA8"
+                name={trashRetentionDays === null ? 'infinite-outline' : 'time-outline'}
+                size={13}
+              />
+              <Text className="ml-1.5 text-[11px] text-[#8A8B98]">
+                {retentionNotice}
+              </Text>
+            </View>
+          ) : null}
+
           {!hasTrash ? (
             <View className="min-h-[360px] items-center justify-center px-8">
               <View className="mb-4 h-16 w-16 items-center justify-center rounded-[24px] bg-[#F0EEFF]">
@@ -133,6 +163,9 @@ const TrashScreen = ({
               </View>
               <Text className="text-[17px] font-semibold text-[#393A4D]">
                 {labels.trash.emptyTitle}
+              </Text>
+              <Text className="mt-2 text-center text-[12px] text-[#9A9BA8]">
+                {retentionNotice}
               </Text>
             </View>
           ) : (
@@ -178,6 +211,7 @@ const TrashScreen = ({
                           {todo.scheduledTime
                             ? ` · ${todo.scheduledTime}`
                             : ''}
+                          {retentionLabel(todo.trashedAt)}
                         </Text>
                       </Pressable>
                       <Pressable
@@ -242,6 +276,7 @@ const TrashScreen = ({
                           {milestone.dateRule.calendar === 'lunar'
                             ? ` · ${labels.milestones.lunarDate}`
                             : ''}
+                          {retentionLabel(milestone.trashedAt)}
                         </Text>
                       </View>
                       <Pressable

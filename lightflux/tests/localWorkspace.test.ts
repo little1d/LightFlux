@@ -418,6 +418,14 @@ describe("local desktop workspace transactions", () => {
     }
   });
 
+  it("defaults legacy state to 30-day trash retention and keeps an explicit never", () => {
+    expect(initial().trashRetentionDays).toBe(30);
+    const never = parsePersistedAppState(
+      JSON.stringify({ ...initial(), trashRetentionDays: null }),
+    )!;
+    expect(never.trashRetentionDays).toBeNull();
+  });
+
   it("rejects unknown journal versions without silently dropping audit data", () => {
     expect(
       parsePersistedAppState(

@@ -23,6 +23,7 @@ import NumberField from './fields/NumberField';
 import SectionLabel from './fields/SectionLabel';
 import Segment from './fields/Segment';
 import SelectField from './fields/SelectField';
+import { color, shadow } from '../../theme';
 
 const COLORS = ['#F28B82', '#F2A65A', '#55B9A5', '#6D8DF5', '#8B7EFF'];
 const REMINDERS = [0, 1, 3, 7, 30];
@@ -120,12 +121,12 @@ const MilestoneEditorCard = ({
             pressed && styles.pressed,
           ]}
         >
-          <Ionicons color="#737482" name="close" size={17} />
+          <Ionicons color={color.textSecondary} name="close" size={17} />
         </Pressable>
       </View>
 
       <View style={styles.titleField}>
-        <Ionicons color="#9693A5" name="create-outline" size={17} />
+        <Ionicons color={color.textTertiary} name="create-outline" size={17} />
         <TextInput
           {...inputAccentProps}
           accessibilityLabel={labels.titlePlaceholder}
@@ -133,7 +134,7 @@ const MilestoneEditorCard = ({
           maxLength={120}
           onChangeText={draft.setTitle}
           placeholder={labels.titlePlaceholder}
-          placeholderTextColor="#9B9CA8"
+          placeholderTextColor={color.textTertiary}
           style={styles.titleInput}
           value={draft.title}
         />
@@ -267,7 +268,7 @@ const MilestoneEditorCard = ({
             >
               <View style={[styles.colorInner, { backgroundColor: item }]}>
                 {draft.color === item ? (
-                  <Ionicons color="#FFFFFF" name="checkmark" size={12} />
+                  <Ionicons color={color.textOnAccent} name="checkmark" size={12} />
                 ) : null}
               </View>
             </Pressable>
@@ -284,7 +285,7 @@ const MilestoneEditorCard = ({
           multiline
           onChangeText={draft.setNotes}
           placeholder={labels.notesPlaceholder}
-          placeholderTextColor="#9B9CA8"
+          placeholderTextColor={color.textTertiary}
           style={styles.notesInput}
           value={draft.notes}
         />
@@ -364,17 +365,14 @@ const MilestoneEditorCard = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#D9D6E8',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
     borderRadius: 16,
     borderWidth: 1,
     marginBottom: 18,
     overflow: 'hidden',
     padding: 18,
-    shadowColor: '#403B64',
-    shadowOffset: { height: 10, width: 0 },
-    shadowOpacity: 0.1,
-    shadowRadius: 24,
+    ...shadow.float,
   },
   cardCompact: {
     borderRadius: 14,
@@ -399,20 +397,20 @@ const styles = StyleSheet.create({
     width: 40,
   },
   eyebrow: {
-    color: '#8B8C99',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '600',
     letterSpacing: 0,
   },
   heading: {
-    color: '#303145',
+    color: color.textPrimary,
     fontSize: 17,
     fontWeight: '600',
     marginTop: 2,
   },
   closeButton: {
     alignItems: 'center',
-    backgroundColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
     borderRadius: 10,
     height: 32,
     justifyContent: 'center',
@@ -424,8 +422,8 @@ const styles = StyleSheet.create({
   },
   titleField: {
     alignItems: 'center',
-    backgroundColor: '#F8F7FA',
-    borderColor: '#DDD9EA',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 11,
     borderWidth: 1,
     flexDirection: 'row',
@@ -433,7 +431,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
   },
   titleInput: {
-    color: '#2E2F42',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 15,
     fontWeight: '600',
@@ -446,13 +444,13 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   formSection: {
-    borderTopColor: '#ECEAF2',
+    borderTopColor: color.accentBorder,
     borderTopWidth: 1,
     marginTop: 10,
     paddingTop: 13,
   },
   fieldLabel: {
-    color: '#7D7E8C',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '600',
     marginBottom: 5,
@@ -473,7 +471,7 @@ const styles = StyleSheet.create({
     marginTop: 11,
   },
   policyHint: {
-    color: '#8A6B32',
+    color: color.warningText,
     fontSize: 10,
     fontWeight: '600',
     marginBottom: 5,
@@ -497,7 +495,7 @@ const styles = StyleSheet.create({
     width: 28,
   },
   colorOuterSelected: {
-    borderColor: '#6759E8',
+    borderColor: color.accent,
   },
   colorInner: {
     alignItems: 'center',
@@ -507,11 +505,11 @@ const styles = StyleSheet.create({
     width: 18,
   },
   notesInput: {
-    backgroundColor: '#F8F7FA',
-    borderColor: '#E1DFE8',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 10,
     borderWidth: 1,
-    color: '#48495A',
+    color: color.textSecondary,
     fontSize: 12,
     lineHeight: 18,
     maxHeight: 100,
@@ -520,12 +518,12 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   error: {
-    color: '#B44758',
+    color: color.dangerText,
     fontSize: 11,
     marginTop: 9,
   },
   actions: {
-    borderTopColor: '#ECEAF2',
+    borderTopColor: color.accentBorder,
     borderTopWidth: 1,
     flexDirection: 'row',
     justifyContent: 'flex-end',

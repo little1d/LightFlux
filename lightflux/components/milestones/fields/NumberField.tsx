@@ -1,6 +1,7 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { inputAccentProps } from '../../../config/input';
+import { color } from '../../../theme';
 
 interface NumberFieldProps {
   label: string;
@@ -38,17 +39,17 @@ const styles = StyleSheet.create({
     width: 118,
   },
   fieldLabel: {
-    color: '#7D7E8C',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '600',
     marginBottom: 5,
   },
   numberInput: {
-    backgroundColor: '#F8F7FA',
-    borderColor: '#E1DFE8',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 9,
     borderWidth: 1,
-    color: '#38394B',
+    color: color.textPrimary,
     fontSize: 12,
     minHeight: 36,
     paddingHorizontal: 10,

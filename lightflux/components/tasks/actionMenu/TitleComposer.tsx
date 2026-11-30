@@ -2,6 +2,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { inputAccentProps } from '../../../config/input';
 import ActionButton from '../../ui/ActionButton';
+import { color } from '../../../theme';
 
 interface TitleComposerProps {
   value: string;
@@ -52,7 +53,7 @@ const TitleComposer = ({
         onChangeText={onChangeText}
         onSubmitEditing={onSubmit}
         placeholder={placeholder}
-        placeholderTextColor="#9A9BA8"
+        placeholderTextColor={color.textTertiary}
         returnKeyType="done"
         style={sheet ? styles.sheetInput : [styles.input, compact && styles.inputCompact]}
         value={value}
@@ -86,8 +87,8 @@ const TitleComposer = ({
 const styles = StyleSheet.create({
   sheetComposer: {
     alignItems: 'center',
-    backgroundColor: '#F7F6FA',
-    borderColor: '#D8D4F0',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.accentBorder,
     borderRadius: 10,
     borderWidth: 1,
     flexDirection: 'row',
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
     paddingLeft: 12,
   },
   sheetInput: {
-    color: '#303145',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 14,
     minHeight: 36,
@@ -106,8 +107,8 @@ const styles = StyleSheet.create({
   },
   composer: {
     alignItems: 'center',
-    backgroundColor: '#F7F6FA',
-    borderColor: '#D8D4F0',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.accentBorder,
     borderRadius: 9,
     borderWidth: 1,
     flexDirection: 'row',
@@ -121,7 +122,7 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   input: {
-    color: '#303145',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 12,
     height: 32,

@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
+import { color } from '../../../theme';
 
 const SectionLabel = ({
   icon,
@@ -9,7 +10,7 @@ const SectionLabel = ({
   label: string;
 }) => (
   <View style={styles.sectionLabel}>
-    <Ionicons color="#767286" name={icon} size={14} />
+    <Ionicons color={color.textSecondary} name={icon} size={14} />
     <Text style={styles.sectionLabelText}>{label}</Text>
   </View>
 );
@@ -21,7 +22,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   sectionLabelText: {
-    color: '#646174',
+    color: color.textSecondary,
     fontSize: 11,
     fontWeight: '600',
     marginLeft: 6,

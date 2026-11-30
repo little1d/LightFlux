@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import type { TodoPriority } from '../../../types/todo';
 import MenuItem from '../../ui/MenuItem';
 import { TaskPriorityIcon } from '../TaskPriorityIndicator';
+import { color } from '../../../theme';
 
 const PRIORITIES: TodoPriority[] = ['none', 'high', 'medium', 'low'];
 
@@ -28,7 +29,7 @@ const PriorityPickerList = ({
         selected={value === priority}
         trailing={
           value === priority ? (
-            <Ionicons color="#6759E8" name="checkmark" size={17} />
+            <Ionicons color={color.accentText} name="checkmark" size={17} />
           ) : null
         }
       />

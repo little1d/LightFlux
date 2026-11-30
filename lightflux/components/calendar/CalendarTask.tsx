@@ -11,6 +11,7 @@ import {
   TaskNestingIndicator,
 } from '../tasks/TaskRowControls';
 import { OpenTaskMenu, useTaskContextMenu } from '../tasks/useTaskContextMenu';
+import { color } from '../../theme';
 
 const CalendarTask = ({
   todo,
@@ -105,7 +106,7 @@ const CalendarTask = ({
 const styles = StyleSheet.create({
   taskRowBase: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceCard,
     borderRadius: 11,
     flexDirection: 'row',
     marginBottom: 4,
@@ -121,10 +122,10 @@ const styles = StyleSheet.create({
     minHeight: 38,
   },
   taskRowHovered: {
-    backgroundColor: '#F5F4F8',
+    backgroundColor: color.surfaceSunken,
   },
   taskRowSelected: {
-    backgroundColor: '#F2F1FC',
+    backgroundColor: color.accentSoft,
   },
   taskRowPressed: {
     opacity: 0.62,
@@ -135,12 +136,12 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   taskTitle: {
-    color: '#343548',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '600',
   },
   taskTitleCompleted: {
-    color: '#9A9BAA',
+    color: color.textTertiary,
     textDecorationLine: 'line-through',
   },
   taskProjectDot: {

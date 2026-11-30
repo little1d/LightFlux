@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 import { Todo } from '../../types/todo';
+import { color } from '../../theme';
 
 const hasNodeType = (todo: Todo, type: string): boolean => {
   const visit = (
@@ -22,7 +23,7 @@ interface TaskIndicatorsProps {
 
 const Indicator = ({ children }: { children: React.ReactNode }) => (
   <View className="ml-2 items-center justify-center">
-    <Text className="text-[9px] font-medium text-[#9696A3]">
+    <Text className="text-[9px] font-medium" style={{ color: color.textTertiary }}>
       {children}
     </Text>
   </View>
@@ -30,8 +31,8 @@ const Indicator = ({ children }: { children: React.ReactNode }) => (
 
 const TimeIndicator = ({ value }: { value: string }) => (
   <View className="ml-2 flex-row items-center">
-    <Ionicons color="#8A8998" name="time-outline" size={11} />
-    <Text className="ml-0.5 text-[9px] font-semibold text-[#777786]">
+    <Ionicons color={color.textTertiary} name="time-outline" size={11} />
+    <Text className="ml-0.5 text-[9px] font-semibold" style={{ color: color.textSecondary }}>
       {value}
     </Text>
   </View>

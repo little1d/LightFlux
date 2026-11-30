@@ -56,6 +56,10 @@ export interface Translation {
     signIn: string;
     signOut: string;
     languageTitle: string;
+    appearanceTitle: string;
+    appearanceSystem: string;
+    appearanceLight: string;
+    appearanceDark: string;
     chinese: string;
     english: string;
     dataTitle: string;

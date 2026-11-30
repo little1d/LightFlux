@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { DailyPoem, selectDailyPoem } from './dailyPoems';
+import { color, shadow } from '../../theme';
 
 // Classical CJK faces give the verse a literary quality that contrasts with
 // the modern sans UI; each OS falls back to its serif/kaiti cut.
@@ -72,7 +73,7 @@ const DailyPoemCard = ({ dateKey }: DailyPoemCardProps) => {
       <View style={styles.hintRow}>
         <Text style={styles.hintText}>译文 · 赏析</Text>
         <View ref={chevronRef}>
-          <Ionicons color="#A0A1AC" name="chevron-down" size={13} />
+          <Ionicons color={color.textTertiary} name="chevron-down" size={13} />
         </View>
       </View>
     </Pressable>
@@ -81,15 +82,12 @@ const DailyPoemCard = ({ dateKey }: DailyPoemCardProps) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FDFBF6',
-    borderColor: '#EDE8DE',
+    backgroundColor: color.surfaceHover,
+    borderColor: color.borderDefault,
     borderRadius: 18,
     borderWidth: 1,
     padding: 20,
-    shadowColor: '#4B4963',
-    shadowOffset: { height: 4, width: 0 },
-    shadowOpacity: 0.05,
-    shadowRadius: 12,
+    ...shadow.card,
     width: '100%',
   },
   cardPressed: {
@@ -100,7 +98,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   sourceText: {
-    color: '#9A9BA8',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '500',
   },
@@ -108,14 +106,14 @@ const styles = StyleSheet.create({
     paddingTop: 10,
   },
   verseText: {
-    color: '#35312A',
+    color: color.textPrimary,
     fontFamily: SERIF_STACK,
     fontSize: 17,
     letterSpacing: 1.2,
     lineHeight: 30,
   },
   detailBlock: {
-    borderTopColor: '#EFEAE0',
+    borderTopColor: color.borderDefault,
     borderTopWidth: 1,
     gap: 12,
     marginTop: 16,
@@ -125,13 +123,13 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   detailLabel: {
-    color: '#8B6DF2',
+    color: color.accentText,
     fontSize: 10,
     fontWeight: '600',
     letterSpacing: 0.8,
   },
   detailParagraph: {
-    color: '#52535F',
+    color: color.textSecondary,
     fontSize: 13,
     lineHeight: 21,
   },
@@ -143,7 +141,7 @@ const styles = StyleSheet.create({
     paddingTop: 14,
   },
   hintText: {
-    color: '#9297A8',
+    color: color.textTertiary,
     fontSize: 11,
     fontWeight: '500',
   },

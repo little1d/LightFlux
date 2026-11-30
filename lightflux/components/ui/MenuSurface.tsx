@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { clampMenuPosition } from './menuPosition';
 import Portal from './Portal';
+import { color, glass, shadow } from '../../theme';
 
 export interface MenuSurfacePosition {
   x: number;
@@ -210,7 +211,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sheetOverlay: {
-    backgroundColor: 'rgba(31, 30, 43, 0.18)',
+    backgroundColor: color.textQuaternary,
   },
   webOverlay: {
     bottom: 0,
@@ -234,7 +235,7 @@ const styles = StyleSheet.create({
     width: undefined,
   },
   sheetPosition: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceSolid,
     borderTopLeftRadius: 18,
     borderTopRightRadius: 18,
     overflow: 'hidden',
@@ -246,16 +247,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   surface: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E1E0E7',
+    ...glass.float,
+    borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,
     overflow: 'hidden',
     padding: 6,
-    shadowColor: '#242235',
-    shadowOffset: { height: 8, width: 0 },
-    shadowOpacity: 0.15,
-    shadowRadius: 22,
+    ...shadow.float,
   },
   surfaceOverflow: {
     overflow: 'visible',

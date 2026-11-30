@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { MenuSurfacePosition } from '../../ui/MenuSurface';
+import { color } from '../../../theme';
 
 interface SelectFieldProps {
   icon: React.ComponentProps<typeof Ionicons>['name'];
@@ -45,14 +46,14 @@ const SelectField = ({ icon, label, onOpen, value }: SelectFieldProps) => {
       ]}
     >
       <View style={styles.selectLabelRow}>
-        <Ionicons color="#8A8798" name={icon} size={13} />
+        <Ionicons color={color.textTertiary} name={icon} size={13} />
         <Text style={styles.selectLabel}>{label}</Text>
       </View>
       <View style={styles.selectValueRow}>
         <Text numberOfLines={1} style={styles.selectValue}>
           {value}
         </Text>
-        <Ionicons color="#AAA7B5" name="chevron-down" size={13} />
+        <Ionicons color={color.textQuaternary} name="chevron-down" size={13} />
       </View>
     </Pressable>
   );
@@ -60,8 +61,8 @@ const SelectField = ({ icon, label, onOpen, value }: SelectFieldProps) => {
 
 const styles = StyleSheet.create({
   selectField: {
-    backgroundColor: '#F8F7FA',
-    borderColor: '#E1DFE8',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 10,
     borderWidth: 1,
     flex: 1,
@@ -74,7 +75,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   selectLabel: {
-    color: '#8A8798',
+    color: color.textTertiary,
     fontSize: 9,
     fontWeight: '600',
     marginLeft: 5,
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   selectValue: {
-    color: '#3C3D50',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 12,
     fontWeight: '600',

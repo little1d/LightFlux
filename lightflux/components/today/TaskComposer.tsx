@@ -10,6 +10,7 @@ import {
 
 import { inputAccentProps } from '../../config/input';
 import { Translation } from '../../content';
+import { color, shadow } from '../../theme';
 
 interface TaskComposerProps {
   dateKey: string;
@@ -55,19 +56,22 @@ const TaskComposer = ({
 
   return (
     <View
-      className="mb-5 flex-row items-center rounded-[20px] border border-[#E8E7EF] bg-surface p-[7px] pl-[17px]"
+      className="mb-5 flex-row items-center rounded-[20px] border p-[7px] pl-[17px]"
       nativeID="today-task-composer"
-      style={styles.composerShadow}
+      style={[
+        { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
+        styles.composerShadow,
+      ]}
     >
       <TextInput
         {...inputAccentProps}
         accessibilityLabel={labels.inputPlaceholder}
-        className="min-h-[46px] flex-1 py-2.5 text-[15px] text-[#292A3D]"
+        className="min-h-[46px] flex-1 py-2.5 text-[15px]" style={{ color: color.textPrimary }}
         maxLength={120}
         onChangeText={setDraft}
         onSubmitEditing={submit}
         placeholder={labels.inputPlaceholder}
-        placeholderTextColor="#9297A8"
+        placeholderTextColor={color.textTertiary}
         ref={inputRef}
         returnKeyType="done"
         submitBehavior="blurAndSubmit"
@@ -76,15 +80,22 @@ const TaskComposer = ({
       <Pressable
         accessibilityLabel={labels.addTask}
         accessibilityRole="button"
-        className={`ml-2.5 h-11 flex-row items-center justify-center rounded-[15px] px-3.5 ${
-          canAdd ? 'bg-primary' : 'bg-[#C8C5DD]'
-        }`}
         disabled={!canAdd}
         onPress={submit}
-        style={({ pressed }) => [pressed && canAdd && styles.addButtonPressed]}
+        style={({ pressed }) => [
+          {
+            alignItems: 'center', justifyContent: 'center', backgroundColor: canAdd ? color.accent : color.accentMuted,
+            borderRadius: 15,
+            flexDirection: 'row',
+            height: 44,
+            marginLeft: 10,
+            paddingHorizontal: 14,
+          },
+          pressed && canAdd && styles.addButtonPressed,
+        ]}
       >
-        <Text className="mr-1 text-[17px] font-medium text-white">＋</Text>
-        <Text className="text-[13px] font-semibold text-white">
+        <Text className="mr-1 text-[17px] font-medium" style={{ color: color.textOnAccent }}>＋</Text>
+        <Text className="text-[13px] font-semibold" style={{ color: color.textOnAccent }}>
           {labels.addTask}
         </Text>
       </Pressable>
@@ -94,14 +105,11 @@ const TaskComposer = ({
 
 const styles = StyleSheet.create({
   addButtonPressed: {
-    backgroundColor: '#574ACD',
+    backgroundColor: color.accentHover,
     transform: [{ scale: 0.98 }],
   },
   composerShadow: {
-    shadowColor: '#45435F',
-    shadowOffset: { height: 5, width: 0 },
-    shadowOpacity: 0.07,
-    shadowRadius: 13,
+    ...shadow.card,
   },
 });
 

@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { color } from '../../../theme';
 
 interface MobileActionProps {
   icon: ComponentProps<typeof Ionicons>['name'];
@@ -15,7 +16,7 @@ const MobileAction = ({
   icon,
   label,
   onPress,
-  tint = '#6759E8',
+  tint = color.accentText,
   value,
 }: MobileActionProps) => (
   <Pressable
@@ -40,8 +41,8 @@ const MobileAction = ({
 const styles = StyleSheet.create({
   mobileAction: {
     alignItems: 'center',
-    backgroundColor: '#F7F6FA',
-    borderColor: '#E7E5EC',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderRadius: 10,
     borderWidth: 1,
     flex: 1,
@@ -51,13 +52,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   mobileActionPressed: {
-    backgroundColor: '#EEEBFF',
-    borderColor: '#C9C2F5',
+    backgroundColor: color.accentSoftHover,
+    borderColor: color.accentBorder,
     transform: [{ scale: 0.98 }],
   },
   mobileActionIcon: {
     alignItems: 'center',
-    backgroundColor: '#EEEBFF',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 9,
     height: 32,
     justifyContent: 'center',
@@ -65,12 +66,12 @@ const styles = StyleSheet.create({
     width: 32,
   },
   mobileActionLabel: {
-    color: '#777887',
+    color: color.textSecondary,
     fontSize: 10,
     fontWeight: '600',
   },
   mobileActionValue: {
-    color: '#393A4D',
+    color: color.textPrimary,
     fontSize: 11,
     fontWeight: '600',
     marginTop: 2,

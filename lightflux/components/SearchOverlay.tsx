@@ -30,6 +30,7 @@ import {
   TaskNestingIndicator,
 } from './tasks/TaskRowControls';
 import IconButton from './ui/IconButton';
+import { color, glass, shadow } from '../theme';
 
 const HighlightedText = ({
   query,
@@ -107,7 +108,7 @@ const SearchResultRow = ({
         markActive={labels.markActive}
         markComplete={labels.markComplete}
         onPress={() => onToggle(todo.id)}
-        uncheckedBorderColor="#C2C3CD"
+        uncheckedBorderColor={color.borderStrong}
       />
       <Pressable
         accessibilityLabel={`${labels.editor.title}: ${todo.title}`}
@@ -296,7 +297,7 @@ const SearchOverlay = ({
             ]}
           >
             <View style={styles.searchBar}>
-              <Ionicons color="#7D7F8D" name="search-outline" size={24} />
+              <Ionicons color={color.textTertiary} name="search-outline" size={24} />
               <TextInput
                 {...inputAccentProps}
                 accessibilityLabel={labels.search.placeholder}
@@ -308,7 +309,7 @@ const SearchOverlay = ({
                   }
                 }}
                 placeholder={labels.search.placeholder}
-                placeholderTextColor="#9698A5"
+                placeholderTextColor={color.textTertiary}
                 ref={inputRef}
                 returnKeyType="search"
                 style={styles.input}
@@ -355,7 +356,7 @@ const SearchOverlay = ({
                 <View style={styles.empty}>
                   <View style={styles.emptyIcon}>
                     <Ionicons
-                      color="#7468DC"
+                      color={color.accentText}
                       name="search-outline"
                       size={25}
                     />
@@ -400,7 +401,7 @@ const SearchOverlay = ({
 
 const styles = StyleSheet.create({
   overlay: {
-    backgroundColor: 'rgba(31, 30, 43, 0.24)',
+    backgroundColor: color.textQuaternary,
     flex: 1,
   },
   desktopPosition: {
@@ -419,19 +420,16 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   nativePosition: {
-    backgroundColor: '#F6F5F8',
+    backgroundColor: color.surfaceSunken,
     flex: 1,
     zIndex: 1,
   },
   panel: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E1E0E8',
+    ...glass.float,
+    borderColor: color.borderDefault,
     borderWidth: 1,
     overflow: 'hidden',
-    shadowColor: '#252336',
-    shadowOffset: { height: 16, width: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 34,
+    ...shadow.float,
   },
   desktopPanel: {
     borderRadius: 20,
@@ -460,14 +458,14 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     alignItems: 'center',
-    borderBottomColor: '#D8D4F8',
+    borderBottomColor: color.accentBorder,
     borderBottomWidth: 2,
     flexDirection: 'row',
     marginHorizontal: 22,
     minHeight: 70,
   },
   input: {
-    color: '#292A3D',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 18,
     fontWeight: '600',
@@ -476,7 +474,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   closeButtonDivider: {
-    borderLeftColor: '#ECEBF1',
+    borderLeftColor: color.borderDefault,
     borderLeftWidth: 1,
     marginLeft: 5,
     paddingLeft: 5,
@@ -489,12 +487,12 @@ const styles = StyleSheet.create({
     paddingTop: 18,
   },
   sectionTitle: {
-    color: '#3C3D4F',
+    color: color.textPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
   resultCount: {
-    color: '#9A9BA7',
+    color: color.textTertiary,
     fontSize: 11,
     marginLeft: 7,
   },
@@ -517,7 +515,7 @@ const styles = StyleSheet.create({
   },
   emptyIcon: {
     alignItems: 'center',
-    backgroundColor: '#ECE9FF',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 18,
     height: 52,
     justifyContent: 'center',
@@ -525,12 +523,12 @@ const styles = StyleSheet.create({
     width: 52,
   },
   emptyTitle: {
-    color: '#393A4D',
+    color: color.textPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   emptyDescription: {
-    color: '#8A8C9A',
+    color: color.textTertiary,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 7,
@@ -539,7 +537,7 @@ const styles = StyleSheet.create({
   },
   resultRow: {
     alignItems: 'center',
-    borderBottomColor: '#ECEBF1',
+    borderBottomColor: color.borderDefault,
     borderBottomWidth: 1,
     borderRadius: 10,
     flexDirection: 'row',
@@ -550,8 +548,8 @@ const styles = StyleSheet.create({
     marginLeft: 20,
   },
   resultRowSelected: {
-    backgroundColor: '#F0EEFF',
-    borderBottomColor: '#D8D3F5',
+    backgroundColor: color.accentSoft,
+    borderBottomColor: color.accentBorder,
   },
   resultContent: {
     flex: 1,
@@ -566,46 +564,46 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   resultTitle: {
-    color: '#303145',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 20,
   },
   resultTitleCompleted: {
-    color: '#999AAA',
+    color: color.textTertiary,
     textDecorationLine: 'line-through',
   },
   projectName: {
-    color: '#A0A1AC',
+    color: color.textTertiary,
     fontSize: 10,
     marginLeft: 12,
     maxWidth: 120,
   },
   preview: {
-    color: '#777987',
+    color: color.textSecondary,
     fontSize: 11,
     lineHeight: 17,
     marginTop: 2,
   },
   date: {
-    color: '#AAABB5',
+    color: color.textQuaternary,
     fontSize: 9,
     marginTop: 2,
   },
   highlight: {
-    backgroundColor: '#FFE4A3',
-    color: '#343548',
+    backgroundColor: color.warningSoft,
+    color: color.textPrimary,
   },
   footer: {
     alignItems: 'center',
-    borderTopColor: '#F0EFF4',
+    borderTopColor: color.borderSubtle,
     borderTopWidth: 1,
     minHeight: 38,
     paddingHorizontal: 18,
   },
   footerText: {
-    color: '#A0A1AC',
+    color: color.textTertiary,
     fontSize: 10,
     paddingVertical: 11,
   },

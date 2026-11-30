@@ -4,6 +4,7 @@ import {
   taskDragDisplacement,
   type TaskDragState,
 } from './taskDrag';
+import { color } from '../../theme';
 
 interface DraggableTaskRowProps {
   children: React.ReactNode;
@@ -209,10 +210,10 @@ const DraggableTaskRow = ({
       ref={rowRef}
       role="listitem"
       style={{
-        backgroundColor: dragging ? '#F0EEFF' : 'transparent',
+        backgroundColor: dragging ? color.accentSoft : 'transparent',
         borderRadius: nested ? 9 : 12,
         boxShadow: dragging
-          ? '0 9px 22px rgba(58, 49, 120, 0.2)'
+          ? '0 9px 22px var(--lf-border-default)'
           : 'none',
         marginBottom: 2,
         opacity: dragging ? 0.96 : 1,
@@ -229,9 +230,9 @@ const DraggableTaskRow = ({
         <div
           aria-hidden
           style={{
-            backgroundColor: '#786AF0',
+            backgroundColor: color.accent,
             borderRadius: 2,
-            boxShadow: '0 0 0 2px rgba(120, 106, 240, 0.12)',
+            boxShadow: '0 0 0 2px var(--lf-accent-border)',
             height: 2,
             left: nested ? 22 : 4,
             pointerEvents: 'none',
@@ -285,7 +286,7 @@ const DraggableTaskRow = ({
         role="button"
         style={{
           alignItems: 'center',
-          color: '#A3A2AD',
+          color: color.textTertiary,
           cursor: dragging ? 'grabbing' : 'grab',
           display: 'flex',
           fontSize: 12,

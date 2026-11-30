@@ -2,8 +2,9 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { withAlpha } from './projectProgressStats';
+import { color as themeColor } from '../../theme';
 
-export const PROJECT_COMPLETE_COLOR = '#55B9A5';
+export const PROJECT_COMPLETE_COLOR = themeColor.successText;
 const BAR_HEIGHT = 5;
 
 interface ProjectProgressBarProps {
@@ -50,7 +51,7 @@ const ProjectProgressBar = ({ color, ratio }: ProjectProgressBarProps) => {
         <View
           pointerEvents="none"
           style={{
-            backgroundColor: 'rgba(255, 255, 255, 0.55)',
+            backgroundColor: themeColor.highlight,
             height: '100%',
             left: 0,
             position: 'absolute',

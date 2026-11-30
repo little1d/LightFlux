@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
+import { color, shadow } from '../../theme';
 
 interface ActionButtonProps {
   disabled?: boolean;
@@ -83,42 +84,39 @@ const styles = StyleSheet.create({
     minHeight: 36,
   },
   primary: {
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
   },
   primaryHovered: {
-    backgroundColor: '#594CCD',
+    backgroundColor: color.accentHover,
   },
   secondary: {
-    backgroundColor: '#ECEAF5',
+    backgroundColor: color.accentSoftHover,
   },
   secondaryHovered: {
-    backgroundColor: '#E1DEEF',
+    backgroundColor: color.accentSoftHover,
   },
   ghost: {
     backgroundColor: 'transparent',
   },
   ghostHovered: {
-    backgroundColor: '#F0EFF4',
+    backgroundColor: color.surfacePressed,
   },
   danger: {
-    backgroundColor: '#FCEDEF',
+    backgroundColor: color.dangerSoft,
   },
   dangerHovered: {
-    backgroundColor: '#F8DFE3',
+    backgroundColor: color.dangerSoft,
   },
   pressed: {
     opacity: 0.78,
     transform: [{ scale: 0.98 }],
   },
   focused: {
-    borderColor: '#AFA6F5',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.18,
-    shadowRadius: 6,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   disabled: {
-    backgroundColor: '#C9C6DD',
+    backgroundColor: color.textQuaternary,
     opacity: 0.78,
   },
   label: {
@@ -129,13 +127,13 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   lightLabel: {
-    color: '#FFFFFF',
+    color: color.textOnAccent,
   },
   darkLabel: {
-    color: '#555667',
+    color: color.textSecondary,
   },
   dangerLabel: {
-    color: '#C84F60',
+    color: color.dangerText,
   },
 });
 

@@ -74,6 +74,7 @@ import {
   NavigationItemId,
   OptionalNavigationItemId,
 } from '../types/todo';
+import { color } from '../theme';
 
 type SelectedTask = {
   id: string;
@@ -537,10 +538,10 @@ const AppShell = () => {
           <AppShellProvider value={shellValue}>
             {showAppShell && !persistenceReady && activeView !== 'settings' ? (
               <View style={{ padding: 32, gap: 16 }}>
-                <Text style={{ fontSize: 18, color: '#303145' }}>
+                <Text style={{ fontSize: 18, color: color.textPrimary }}>
                   {language === 'zh' ? '本地数据未能安全读取' : 'Local data could not be safely loaded'}
                 </Text>
-                <Text style={{ fontSize: 14, color: '#666778' }}>
+                <Text style={{ fontSize: 14, color: color.textSecondary }}>
                   {language === 'zh'
                     ? '原始文件已保留，写入已暂停。请在设置中恢复备份。'
                     : 'Original files are preserved and writes are paused. Restore a backup in Settings.'}

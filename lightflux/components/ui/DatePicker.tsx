@@ -18,6 +18,7 @@ import {
 } from '../../utils/date';
 import IconButton from './IconButton';
 import MenuItem from './MenuItem';
+import { color } from '../../theme';
 
 interface DatePickerProps {
   /** Currently selected date as YYYY-MM-DD. */
@@ -142,7 +143,7 @@ const DatePicker = ({
       {shortcuts ? (
         <View style={styles.shortcuts}>
           <MenuItem
-            icon={<Ionicons color="#6F7080" name="today-outline" size={17} />}
+            icon={<Ionicons color={color.textSecondary} name="today-outline" size={17} />}
             label={labels.editor.scheduleToday}
             onPress={() => {
               const key = todayKey();
@@ -153,7 +154,7 @@ const DatePicker = ({
           />
           <MenuItem
             icon={
-              <Ionicons color="#6F7080" name="arrow-forward-outline" size={17} />
+              <Ionicons color={color.textSecondary} name="arrow-forward-outline" size={17} />
             }
             label={labels.editor.scheduleTomorrow}
             onPress={() => {
@@ -181,7 +182,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: '#303145',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   weekday: {
-    color: '#9A9BA8',
+    color: color.textTertiary,
     flex: 1,
     fontSize: 10,
     fontWeight: '600',
@@ -209,29 +210,29 @@ const styles = StyleSheet.create({
     width: `${100 / 7}%`,
   },
   daySelected: {
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
   },
   dayPressed: {
-    backgroundColor: '#EEECFF',
+    backgroundColor: color.accentSoft,
   },
   dayText: {
-    color: '#3B3C4E',
+    color: color.textPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
   dayTextMuted: {
-    color: '#C3C4CE',
+    color: color.textQuaternary,
   },
   dayTextToday: {
-    color: '#6759E8',
+    color: color.accentText,
     fontWeight: '600',
   },
   dayTextSelected: {
-    color: '#FFFFFF',
+    color: color.textOnAccent,
     fontWeight: '600',
   },
   shortcuts: {
-    borderTopColor: '#ECEBF1',
+    borderTopColor: color.borderDefault,
     borderTopWidth: 1,
     marginTop: 6,
     paddingTop: 4,

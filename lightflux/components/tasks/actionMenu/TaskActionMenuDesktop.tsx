@@ -17,6 +17,7 @@ import {
   EDIT_MENU_WIDTH,
   MENU_WIDTH,
 } from './useTaskActionMenu';
+import { color, glass, shadow } from '../../../theme';
 
 interface TaskActionMenuDesktopProps {
   todo: Todo;
@@ -58,7 +59,7 @@ const TaskActionMenuDesktop = ({
 
   const backItem = (
     <MenuItem
-      icon={<Ionicons color="#696A7A" name="chevron-back" size={17} />}
+      icon={<Ionicons color={color.textSecondary} name="chevron-back" size={17} />}
       label={labels.taskMenu.backToActions}
       onPress={closeMode}
     />
@@ -147,7 +148,7 @@ const TaskActionMenuDesktop = ({
         />
         <MenuItem
           icon={
-            <Ionicons color="#6F7080" name="calendar-outline" size={16} />
+            <Ionicons color={color.textSecondary} name="calendar-outline" size={16} />
           }
           label={`${labels.editor.dateLabel}: ${fromDateKey(
             todo.scheduledDate,
@@ -158,7 +159,7 @@ const TaskActionMenuDesktop = ({
           onPress={() => openMode('date')}
         />
         <MenuItem
-          icon={<Ionicons color="#6F7080" name="time-outline" size={16} />}
+          icon={<Ionicons color={color.textSecondary} name="time-outline" size={16} />}
           label={`${labels.editor.timeLabel}: ${todo.scheduledTime ?? labels.editor.allDay}`}
           onPress={() => openMode('time')}
         />
@@ -179,7 +180,7 @@ const TaskActionMenuDesktop = ({
         >
           <MenuItem
             icon={
-              <Ionicons color="#6F7080" name="folder-outline" size={16} />
+              <Ionicons color={color.textSecondary} name="folder-outline" size={16} />
             }
             label={labels.taskMenu.moveToProject}
             onHoverIn={openFlyoutOnHover}
@@ -189,7 +190,7 @@ const TaskActionMenuDesktop = ({
             selected={desktopWeb && flyoutOpen}
             trailing={
               <Ionicons
-                color="#A0A1AD"
+                color={color.textTertiary}
                 name="chevron-forward"
                 size={15}
               />
@@ -258,23 +259,20 @@ const styles = StyleSheet.create({
     paddingBottom: 2,
   },
   divider: {
-    backgroundColor: '#ECEBF1',
+    backgroundColor: color.surfacePressed,
     height: 1,
     marginHorizontal: 8,
     marginVertical: 3,
   },
   flyout: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E1E0E7',
+    ...glass.float,
+    borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,
     paddingHorizontal: 6,
     paddingVertical: 6,
     position: 'absolute',
-    shadowColor: '#242235',
-    shadowOffset: { height: 8, width: 0 },
-    shadowOpacity: 0.15,
-    shadowRadius: 22,
+    ...shadow.float,
     top: -6,
     width: 216,
     zIndex: 20,

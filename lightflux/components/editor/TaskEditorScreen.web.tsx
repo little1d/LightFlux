@@ -33,6 +33,7 @@ import { RichTextDocument } from '../../types/todo';
 import IconButton from '../ui/IconButton';
 import TaskEditorMetadata from './TaskEditorMetadata';
 import { TaskEditorScreenProps } from './TaskEditorScreen.types';
+import { color } from '../../theme';
 
 const EDITOR_CSS = `
   .lightflux-tiptap,
@@ -55,14 +56,14 @@ const EDITOR_CSS = `
   .lightflux-tiptap {
     min-height: 220px;
     padding: 10px 2px 64px;
-    color: #303145;
+    color: var(--lf-text-primary);
     font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     cursor: text;
   }
   .lightflux-tiptap > *:first-child { margin-top: 0; }
   .lightflux-tiptap p { margin: 0 0 0.85em; }
   .lightflux-tiptap p.is-editor-empty:first-child::before {
-    color: #a0a1ad;
+    color: var(--lf-text-tertiary);
     content: attr(data-placeholder);
     float: left;
     height: 0;
@@ -71,7 +72,7 @@ const EDITOR_CSS = `
   .lightflux-tiptap h1,
   .lightflux-tiptap h2,
   .lightflux-tiptap h3 {
-    color: #242538;
+    color: var(--lf-text-primary);
     line-height: 1.25;
     margin: 1.2em 0 0.55em;
   }
@@ -81,21 +82,21 @@ const EDITOR_CSS = `
   .lightflux-tiptap ul,
   .lightflux-tiptap ol { padding-left: 1.5em; }
   .lightflux-tiptap blockquote {
-    border-left: 3px solid #8b7eff;
-    color: #696b7d;
+    border-left: 3px solid var(--lf-accent-muted);
+    color: var(--lf-text-secondary);
     margin: 1em 0;
     padding: 0.4em 0 0.4em 1em;
   }
   .lightflux-tiptap code {
-    background: #eeecf7;
+    background: var(--lf-accent-soft-hover);
     border-radius: 5px;
-    color: #5a4ed0;
+    color: var(--lf-accent-text);
     padding: 0.12em 0.35em;
   }
   .lightflux-tiptap pre {
-    background: #25233b;
+    background: var(--lf-surface-inverse);
     border-radius: 12px;
-    color: #f4f2ff;
+    color: var(--lf-accent-muted);
     overflow-x: auto;
     padding: 16px;
   }
@@ -112,7 +113,7 @@ const EDITOR_CSS = `
     max-width: 100%;
   }
   .lightflux-tiptap .ProseMirror-selectednode {
-    outline: 3px solid rgba(103, 89, 232, 0.38);
+    outline: 3px solid var(--lf-accent-border);
   }
   .lightflux-tiptap[contenteditable="false"] {
     cursor: default;
@@ -414,9 +415,8 @@ const TaskEditorScreen = ({
 
   return (
     <View
-      className={`flex-1 ${
-        compact || embedded ? 'bg-white' : 'bg-canvas'
-      }`}
+      className="flex-1"
+      style={{ backgroundColor: compact ? color.surfaceSolid : 'transparent' }}
     >
       <SafeAreaView className="flex-1">
         <ScrollView
@@ -438,9 +438,10 @@ const TaskEditorScreen = ({
             <View className="flex-1">
               {readOnly ? (
                 <Text
-                  className={`border-b border-[#ECEAF0] px-1 font-semibold text-[#252638] ${
+                  className={`border-b px-1 font-semibold ${
                     compact ? 'pb-2 text-[23px]' : 'pb-2 text-[20px]'
                   }`}
+                  style={titleColors}
                 >
                   {todo.title}
                 </Text>
@@ -448,7 +449,8 @@ const TaskEditorScreen = ({
                 <TextInput
                   {...inputAccentProps}
                   accessibilityLabel={labels.editor.titlePlaceholder}
-                  className={`border-b border-[#ECEAF0] px-1 py-1 font-semibold text-[#252638] ${
+                  style={titleColors}
+                  className={`border-b px-1 py-1 font-semibold ${
                     compact
                       ? 'min-h-[44px] text-[23px]'
                       : 'min-h-[42px] text-[20px]'
@@ -467,12 +469,12 @@ const TaskEditorScreen = ({
                     }, 250);
                   }}
                   placeholder={labels.editor.titlePlaceholder}
-                  placeholderTextColor="#A5A6B1"
+                  placeholderTextColor={color.textTertiary}
                   value={title}
                 />
               )}
               {titleError ? (
-                <Text className="mt-2 text-xs font-semibold text-[#D45C6A]">
+                <Text className="mt-2 text-xs font-semibold" style={{ color: color.dangerText }}>
                   {titleError}
                 </Text>
               ) : null}
@@ -538,6 +540,8 @@ const TaskEditorScreen = ({
   );
 };
 
+const titleColors = { borderColor: color.borderSubtle, color: color.textPrimary };
+
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
@@ -565,7 +569,7 @@ const styles = StyleSheet.create({
   },
   sheetHandle: {
     alignSelf: 'center',
-    backgroundColor: '#D8D6DF',
+    backgroundColor: color.textQuaternary,
     borderRadius: 2,
     height: 4,
     marginBottom: 8,
@@ -574,8 +578,8 @@ const styles = StyleSheet.create({
   uploadStatus: {
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: '#F0EEFF',
-    borderColor: '#DDD8FF',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
     borderRadius: 9,
     borderWidth: 1,
     flexDirection: 'row',
@@ -587,26 +591,26 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   uploadStatusError: {
-    backgroundColor: '#FFF1F3',
-    borderColor: '#F3D2D8',
+    backgroundColor: color.dangerSoft,
+    borderColor: color.dangerBorder,
   },
   uploadStatusDot: {
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
     borderRadius: 3,
     height: 6,
     marginRight: 7,
     width: 6,
   },
   uploadStatusDotError: {
-    backgroundColor: '#C84F60',
+    backgroundColor: color.danger,
   },
   uploadStatusText: {
-    color: '#5B50C7',
+    color: color.accentText,
     fontSize: 11,
     fontWeight: '600',
   },
   uploadStatusTextError: {
-    color: '#B44758',
+    color: color.dangerText,
   },
 });
 

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import IconButton from '../../ui/IconButton';
+import { color } from '../../../theme';
 
 interface TaskSheetHeaderProps {
   title: string;
@@ -54,7 +55,7 @@ const TaskSheetHeader = ({
 const styles = StyleSheet.create({
   sheetHandle: {
     alignSelf: 'center',
-    backgroundColor: '#D7D5DF',
+    backgroundColor: color.textQuaternary,
     borderRadius: 2,
     height: 4,
     marginBottom: 5,
@@ -66,7 +67,7 @@ const styles = StyleSheet.create({
     minHeight: 42,
   },
   sheetTitle: {
-    color: '#303145',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 15,
     fontWeight: '600',

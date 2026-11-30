@@ -37,6 +37,7 @@ import {
   SettingToggle,
 } from './SettingsControls';
 import styles from './styles';
+import { color } from '../../theme';
 
 const DesktopSettingsSections = ({
   controlWidth,
@@ -326,7 +327,7 @@ const DesktopSettingsSections = ({
                 ]}
               >
                 <Ionicons
-                  color={updateStatus === 'error' ? '#B44758' : '#6759E8'}
+                  color={updateStatus === 'error' ? color.dangerText : color.accentText}
                   name={
                     updateStatus === 'error'
                       ? 'alert-circle-outline'

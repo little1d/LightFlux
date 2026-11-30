@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
+import { color, shadow } from '../../theme';
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: '#F7F7FA',
+    backgroundColor: color.surfaceSunken,
     flex: 1,
   },
   safeArea: {
@@ -26,8 +27,8 @@ const styles = StyleSheet.create({
   },
   backButton: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E2E2EA',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.accentBorder,
     borderRadius: 12,
     borderWidth: 1,
     height: 40,
@@ -36,14 +37,14 @@ const styles = StyleSheet.create({
     width: 40,
   },
   backButtonPressed: {
-    backgroundColor: '#F0EEFF',
+    backgroundColor: color.accentSoft,
     transform: [{ scale: 0.94 }],
   },
   headerText: {
     flex: 1,
   },
   eyebrow: {
-    color: '#7B6FE1',
+    color: color.accentText,
     fontFamily: 'monospace',
     fontSize: 11,
     fontWeight: '600',
@@ -51,19 +52,19 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   title: {
-    color: '#28293A',
+    color: color.textPrimary,
     fontSize: 27,
     fontWeight: '600',
     letterSpacing: -0.6,
   },
   subtitle: {
-    color: '#777886',
+    color: color.textSecondary,
     fontSize: 13,
     marginTop: 6,
   },
   rangeSelector: {
-    backgroundColor: '#ECECF1',
-    borderColor: '#DCDCE4',
+    backgroundColor: color.surfacePressed,
+    borderColor: color.borderDefault,
     borderRadius: 13,
     borderWidth: 1,
     flexDirection: 'row',
@@ -78,19 +79,16 @@ const styles = StyleSheet.create({
     minHeight: 36,
   },
   rangeButtonSelected: {
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#3E3B55',
-    shadowOffset: { height: 2, width: 0 },
-    shadowOpacity: 0.08,
-    shadowRadius: 5,
+    backgroundColor: color.surfaceSolid,
+    ...shadow.card,
   },
   rangeText: {
-    color: '#686976',
+    color: color.textSecondary,
     fontSize: 12,
     fontWeight: '600',
   },
   rangeTextSelected: {
-    color: '#6759E8',
+    color: color.accentText,
   },
   periodRow: {
     alignItems: 'center',
@@ -99,20 +97,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   periodText: {
-    color: '#90919D',
+    color: color.textTertiary,
     fontFamily: 'monospace',
     fontSize: 11,
     letterSpacing: 0.4,
   },
   estimatedPill: {
-    backgroundColor: '#FFF3BF',
+    backgroundColor: color.warningSoft,
     borderRadius: 8,
     marginLeft: 9,
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
   estimatedText: {
-    color: '#A46B00',
+    color: color.warningText,
     fontSize: 10,
     fontWeight: '600',
   },
@@ -125,8 +123,8 @@ const styles = StyleSheet.create({
     padding: 6,
   },
   metricCard: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E4E3EA',
+    backgroundColor: color.surfaceCard,
+    borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,
     minHeight: 145,
@@ -144,7 +142,7 @@ const styles = StyleSheet.create({
     width: 3,
   },
   metricLabel: {
-    color: '#666775',
+    color: color.textSecondary,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -155,14 +153,14 @@ const styles = StyleSheet.create({
     marginTop: 13,
   },
   metricDetail: {
-    color: '#8A8B98',
+    color: color.textTertiary,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 11,
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E4E3EA',
+    backgroundColor: color.surfaceCard,
+    borderColor: color.borderDefault,
     borderRadius: 14,
     borderWidth: 1,
     marginTop: 18,
@@ -172,12 +170,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sectionTitle: {
-    color: '#303143',
+    color: color.textPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   sectionDescription: {
-    color: '#8B8C98',
+    color: color.textTertiary,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 5,
@@ -204,18 +202,18 @@ const styles = StyleSheet.create({
     width: 10,
   },
   legendPlanned: {
-    backgroundColor: '#E3DCFF',
-    borderColor: '#C4B6FF',
+    backgroundColor: color.accentSoftHover,
+    borderColor: color.accentBorder,
     borderWidth: 1,
   },
   legendCompleted: {
-    backgroundColor: '#8B6DF2',
+    backgroundColor: color.accent,
   },
   legendPending: {
-    backgroundColor: '#FFE28A',
+    backgroundColor: color.warningSoft,
   },
   legendText: {
-    color: '#8A8B98',
+    color: color.textTertiary,
     fontSize: 10,
   },
   chart: {
@@ -225,14 +223,14 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   chartGridLine: {
-    backgroundColor: '#ECECF1',
+    backgroundColor: color.surfacePressed,
     height: 1,
     left: 30,
     position: 'absolute',
     right: 0,
   },
   chartGridLabel: {
-    color: '#A0A1AC',
+    color: color.textTertiary,
     fontFamily: 'monospace',
     fontSize: 9,
     position: 'absolute',
@@ -262,8 +260,8 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   plannedBar: {
-    backgroundColor: '#E3DCFF',
-    borderColor: '#C4B6FF',
+    backgroundColor: color.accentSoftHover,
+    borderColor: color.accentBorder,
     borderRadius: 6,
     borderWidth: 1,
     marginHorizontal: 2,
@@ -271,27 +269,27 @@ const styles = StyleSheet.create({
     width: '28%',
   },
   completedBar: {
-    backgroundColor: '#8B6DF2',
+    backgroundColor: color.accent,
     borderRadius: 6,
     marginHorizontal: 2,
     maxWidth: 24,
     width: '28%',
   },
   chartBucketLabel: {
-    color: '#8E8F9C',
+    color: color.textTertiary,
     fontSize: 9,
     marginTop: 7,
     maxWidth: 76,
   },
   insightsCard: {
-    borderLeftColor: '#A88BFF',
+    borderLeftColor: color.accentBorder,
     borderLeftWidth: 3,
   },
   insightsHeading: {
     marginBottom: 14,
   },
   insightsEyebrow: {
-    color: '#9697A3',
+    color: color.textTertiary,
     fontFamily: 'monospace',
     fontSize: 10,
     fontWeight: '600',
@@ -302,7 +300,7 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   insight: {
-    backgroundColor: '#F1F1F4',
+    backgroundColor: color.surfaceSunken,
     borderColor: 'transparent',
     borderRadius: 11,
     borderWidth: 1,
@@ -310,12 +308,12 @@ const styles = StyleSheet.create({
     padding: 13,
   },
   insightWarning: {
-    backgroundColor: '#FFF9DF',
-    borderColor: '#F3D66E',
+    backgroundColor: color.warningSoft,
+    borderColor: color.warning,
   },
   insightIcon: {
     alignItems: 'center',
-    backgroundColor: '#E9E5FF',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 10,
     height: 30,
     justifyContent: 'center',
@@ -323,18 +321,18 @@ const styles = StyleSheet.create({
     width: 30,
   },
   insightIconWarning: {
-    backgroundColor: '#FFF0B3',
+    backgroundColor: color.warningSoft,
   },
   insightBody: {
     flex: 1,
   },
   insightTitle: {
-    color: '#363747',
+    color: color.textPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
   insightDescription: {
-    color: '#777885',
+    color: color.textSecondary,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 4,
@@ -346,7 +344,7 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   insightActionText: {
-    color: '#6759E8',
+    color: color.accentText,
     fontSize: 11,
     fontWeight: '600',
     marginRight: 4,
@@ -371,7 +369,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   pressureName: {
-    color: '#646573',
+    color: color.textSecondary,
     fontSize: 11,
     marginRight: 10,
     width: 58,
@@ -381,17 +379,17 @@ const styles = StyleSheet.create({
     height: 10,
   },
   pressureScale: {
-    backgroundColor: '#FFE28A',
+    backgroundColor: color.warningSoft,
     borderRadius: 6,
     height: 10,
     overflow: 'hidden',
   },
   pressureCompleted: {
-    backgroundColor: '#8B6DF2',
+    backgroundColor: color.accent,
     height: '100%',
   },
   pressureValue: {
-    color: '#9394A0',
+    color: color.textTertiary,
     fontFamily: 'monospace',
     fontSize: 10,
     marginLeft: 10,
@@ -399,7 +397,7 @@ const styles = StyleSheet.create({
     width: 55,
   },
   emptyText: {
-    color: '#92939F',
+    color: color.textTertiary,
     fontSize: 12,
     marginVertical: 26,
     textAlign: 'center',
@@ -416,37 +414,37 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   weekdayRate: {
-    color: '#92939F',
+    color: color.textTertiary,
     fontFamily: 'monospace',
     fontSize: 9,
     marginBottom: 5,
   },
   weekdayBarArea: {
     alignItems: 'center',
-    borderBottomColor: '#E9E9EF',
+    borderBottomColor: color.borderDefault,
     borderBottomWidth: 1,
     height: 120,
     justifyContent: 'flex-end',
     width: '100%',
   },
   weekdayBar: {
-    backgroundColor: '#5EDCB8',
+    backgroundColor: color.success,
     borderRadius: 6,
     maxWidth: 30,
     width: '54%',
   },
   weekdayBarStrong: {
-    backgroundColor: '#20C997',
+    backgroundColor: color.success,
   },
   weekdayLabel: {
-    color: '#777885',
+    color: color.textSecondary,
     fontSize: 9,
     marginTop: 7,
     maxWidth: 42,
   },
   definition: {
-    backgroundColor: '#ECECF1',
-    borderColor: '#D9D9E2',
+    backgroundColor: color.surfacePressed,
+    borderColor: color.borderDefault,
     borderRadius: 12,
     borderWidth: 1,
     flexDirection: 'row',
@@ -455,7 +453,7 @@ const styles = StyleSheet.create({
   },
   definitionIcon: {
     alignItems: 'center',
-    backgroundColor: '#E1DCFF',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 10,
     height: 22,
     justifyContent: 'center',
@@ -463,7 +461,7 @@ const styles = StyleSheet.create({
     width: 22,
   },
   definitionText: {
-    color: '#858692',
+    color: color.textTertiary,
     flex: 1,
     fontSize: 10,
     lineHeight: 16,

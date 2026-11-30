@@ -5,6 +5,7 @@ import {
   NAVIGATION_ITEM_STEP,
   NavigationDragState,
 } from './navigationDrag';
+import { color } from '../../theme';
 
 interface DraggableNavigationItemProps {
   children: React.ReactNode;
@@ -160,9 +161,9 @@ const DraggableNavigationItem = ({
       role="listitem"
       style={{
         alignItems: 'center',
-        backgroundColor: lifted ? '#ECE9FF' : 'transparent',
+        backgroundColor: lifted ? color.accentSoftHover : 'transparent',
         borderRadius: 15,
-        boxShadow: lifted ? '0 12px 26px rgba(58, 49, 120, 0.26)' : 'none',
+        boxShadow: lifted ? '0 12px 26px var(--lf-border-strong)' : 'none',
         cursor: dragging ? 'grabbing' : 'grab',
         display: 'inline-flex',
         justifyContent: 'center',

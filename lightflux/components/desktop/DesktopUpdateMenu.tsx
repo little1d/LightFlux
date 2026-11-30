@@ -9,6 +9,7 @@ import ActionButton from '../ui/ActionButton';
 import MenuSurface, {
   MenuSurfacePosition,
 } from '../ui/MenuSurface';
+import { color } from '../../theme';
 
 interface DesktopUpdateMenuProps {
   language: Language;
@@ -68,7 +69,7 @@ const DesktopUpdateMenu = ({
         <View style={styles.header}>
           <View style={styles.icon}>
             <Ionicons
-              color="#6759E8"
+              color={color.accentText}
               name={
                 updateStatus === 'ready'
                   ? 'checkmark'
@@ -169,7 +170,7 @@ const styles = StyleSheet.create({
   },
   icon: {
     alignItems: 'center',
-    backgroundColor: '#EEEAFE',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 11,
     height: 38,
     justifyContent: 'center',
@@ -180,46 +181,46 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    color: '#303143',
+    color: color.textPrimary,
     fontSize: 13,
     fontWeight: '600',
   },
   meta: {
-    color: '#8A8B98',
+    color: color.textTertiary,
     fontSize: 10,
     fontWeight: '600',
     marginTop: 4,
   },
   body: {
-    color: '#666778',
+    color: color.textSecondary,
     fontSize: 12,
     lineHeight: 18,
   },
   bodyScroll: {
-    borderTopColor: '#EBEAF0',
+    borderTopColor: color.borderDefault,
     borderTopWidth: 1,
     marginTop: 12,
     maxHeight: 116,
     paddingTop: 11,
   },
   error: {
-    backgroundColor: '#FFF1F3',
+    backgroundColor: color.dangerSoft,
     borderRadius: 9,
-    color: '#B44758',
+    color: color.dangerText,
     fontSize: 11,
     lineHeight: 17,
     marginTop: 12,
     padding: 10,
   },
   progressTrack: {
-    backgroundColor: '#E9E7F0',
+    backgroundColor: color.accentSoftHover,
     borderRadius: 3,
     height: 6,
     marginTop: 13,
     overflow: 'hidden',
   },
   progressFill: {
-    backgroundColor: '#6759E8',
+    backgroundColor: color.accent,
     borderRadius: 3,
     height: 6,
     minWidth: 8,
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   progressText: {
-    color: '#6759E8',
+    color: color.accentText,
     fontSize: 11,
     fontWeight: '600',
   },

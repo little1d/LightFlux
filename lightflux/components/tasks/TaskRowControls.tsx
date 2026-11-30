@@ -11,6 +11,7 @@ import {
 import IconButton from '../ui/IconButton';
 import Tooltip from '../ui/Tooltip';
 import { DESKTOP_LAYOUT_BREAKPOINT } from '../../config/layout';
+import { color, shadow } from '../../theme';
 
 export const TaskNestingIndicator = () => (
   <Text style={styles.nestingIndicator}>↳</Text>
@@ -22,7 +23,7 @@ export const TaskCheckbox = ({
   markComplete,
   muted = false,
   onPress,
-  uncheckedBorderColor = '#C5C2D4',
+  uncheckedBorderColor = color.borderStrong,
 }: {
   completed: boolean;
   markActive: string;
@@ -52,17 +53,17 @@ export const TaskCheckbox = ({
           {
             backgroundColor: completed
               ? muted
-                ? '#D8D8DE'
-                : '#6759E8'
+                ? color.textQuaternary
+                : color.accentText
               : hovered
-                ? '#F5F3FF'
+                ? color.accentSoft
                 : 'transparent',
             borderColor: completed
               ? muted
-                ? '#D8D8DE'
-                : '#6759E8'
+                ? color.borderStrong
+                : color.accent
               : hovered
-                ? '#8E82EC'
+                ? color.accentMuted
                 : uncheckedBorderColor,
           },
           focused && styles.checkboxFocused,
@@ -112,20 +113,17 @@ const styles = StyleSheet.create({
     width: 20,
   },
   checkboxFocused: {
-    borderColor: '#8E82EC',
-    shadowColor: '#6759E8',
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: 0.22,
-    shadowRadius: 6,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   checkmark: {
-    color: '#FFFFFF',
+    color: color.textOnAccent,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 15,
   },
   nestingIndicator: {
-    color: '#A09EAC',
+    color: color.textTertiary,
     fontSize: 12,
     marginRight: 6,
   },

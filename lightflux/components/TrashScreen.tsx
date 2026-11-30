@@ -18,6 +18,7 @@ import { trashDaysRemaining } from '../store/todoDomain';
 import { useTodoStore } from '../store/todoStore';
 import { fromDateKey } from '../utils/date';
 import { useConfirmation } from './ui/ConfirmationProvider';
+import { color } from '../theme';
 
 const TrashScreen = ({
   onPreviewTask,
@@ -98,7 +99,7 @@ const TrashScreen = ({
   };
 
   return (
-    <View className="flex-1 bg-canvas">
+    <View className="flex-1">
       <ExpoStatusBar style="dark" />
       <SafeAreaView className="flex-1">
         <ScrollView
@@ -113,7 +114,7 @@ const TrashScreen = ({
             <View className="flex-row items-center justify-between pb-5 pt-4">
               {!compact ? (
                 <View>
-                  <Text className="text-[24px] font-semibold text-ink">
+                  <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
                     {labels.trash.title}
                   </Text>
                 </View>
@@ -124,14 +125,15 @@ const TrashScreen = ({
                 {hasTrash ? (
                   <Pressable
                     accessibilityRole="button"
-                    className="h-9 items-center justify-center rounded-[11px] border border-[#EACBD0] px-3"
                     onPress={requestEmptyTrash}
                     style={({ pressed }) => ({
-                      backgroundColor: pressed ? '#FDF3F5' : 'transparent',
+                      alignItems: 'center', justifyContent: 'center', borderRadius: 11, borderWidth: 1, height: 36, paddingHorizontal: 12,
+                      backgroundColor: pressed ? color.dangerSoft : 'transparent',
+                      borderColor: color.dangerBorder,
                       opacity: pressed ? 0.8 : 1,
                     })}
                   >
-                    <Text className="text-xs font-semibold text-[#C84F60]">
+                    <Text className="text-xs font-semibold" style={{ color: color.dangerText }}>
                       {labels.trash.emptyTrash}
                     </Text>
                   </Pressable>
@@ -146,11 +148,11 @@ const TrashScreen = ({
               className="mb-4 flex-row items-center px-1"
             >
               <Ionicons
-                color="#9A9BA8"
+                color={color.textTertiary}
                 name={trashRetentionDays === null ? 'infinite-outline' : 'time-outline'}
                 size={13}
               />
-              <Text className="ml-1.5 text-[11px] text-[#8A8B98]">
+              <Text className="ml-1.5 text-[11px]" style={{ color: color.textTertiary }}>
                 {retentionNotice}
               </Text>
             </View>
@@ -158,13 +160,13 @@ const TrashScreen = ({
 
           {!hasTrash ? (
             <View className="min-h-[360px] items-center justify-center px-8">
-              <View className="mb-4 h-16 w-16 items-center justify-center rounded-[24px] bg-[#F0EEFF]">
-                <Text className="text-[28px] text-[#8176C7]">⌫</Text>
+              <View className="mb-4 h-16 w-16 items-center justify-center rounded-[24px]" style={{ backgroundColor: color.accentSoft }}>
+                <Text className="text-[28px]" style={{ color: color.accentText }}>⌫</Text>
               </View>
-              <Text className="text-[17px] font-semibold text-[#393A4D]">
+              <Text className="text-[17px] font-semibold" style={{ color: color.textPrimary }}>
                 {labels.trash.emptyTitle}
               </Text>
-              <Text className="mt-2 text-center text-[12px] text-[#9A9BA8]">
+              <Text className="mt-2 text-center text-[12px]" style={{ color: color.textTertiary }}>
                 {retentionNotice}
               </Text>
             </View>
@@ -172,22 +174,23 @@ const TrashScreen = ({
             <>
               {trashedTodos.length > 0 ? (
                 <View className="mb-5">
-                  <Text className="mb-2 px-1 text-[11px] font-semibold text-[#767786]">
+                  <Text className="mb-2 px-1 text-[11px] font-semibold" style={{ color: color.textSecondary }}>
                     {labels.trash.tasksSection} · {trashedTodos.length}
                   </Text>
                   {trashedTodos.map((todo) => (
                     <View
                       className={`mb-1 flex-row items-center rounded-[12px] px-3 py-2 ${
                         todo.parentId ? 'ml-6 min-h-[40px]' : 'min-h-[46px]'
-                      } ${
-                        selectedTaskId === todo.id
-                          ? 'bg-[#F2F1FC]'
-                          : 'border border-[#ECEAF1] bg-transparent'
-                      }`}
+                      } ${selectedTaskId === todo.id ? '' : 'border'}`}
                       key={todo.id}
+                      style={
+                        selectedTaskId === todo.id
+                          ? { backgroundColor: color.accentSoft }
+                          : { borderColor: color.borderSubtle }
+                      }
                     >
                       {todo.parentId ? (
-                        <Text className="mr-2 text-[13px] text-[#B6B7C2]">
+                        <Text className="mr-2 text-[13px]" style={{ color: color.textQuaternary }}>
                           ↳
                         </Text>
                       ) : null}
@@ -198,12 +201,12 @@ const TrashScreen = ({
                         onPress={() => onPreviewTask(todo.id)}
                       >
                         <Text
-                          className="text-[13px] font-semibold text-[#4B4C5D]"
+                          className="text-[13px] font-semibold" style={{ color: color.textSecondary }}
                           numberOfLines={1}
                         >
                           {todo.title}
                         </Text>
-                        <Text className="mt-0.5 text-[9px] text-[#9A9BA8]">
+                        <Text className="mt-0.5 text-[9px]" style={{ color: color.textTertiary }}>
                           {fromDateKey(todo.scheduledDate).toLocaleDateString(
                             language === 'zh' ? 'zh-CN' : 'en-US',
                             { month: 'short', day: 'numeric' },
@@ -217,20 +220,20 @@ const TrashScreen = ({
                       <Pressable
                         accessibilityLabel={`${labels.trash.restore}: ${todo.title}`}
                         accessibilityRole="button"
-                        className="h-7 items-center justify-center rounded-[9px] bg-[#ECE9FF] px-2.5"
+                        className="h-7 items-center justify-center rounded-[9px] px-2.5" style={{ backgroundColor: color.accentSoftHover }}
                         onPress={() => restoreTodo(todo.id)}
                       >
-                        <Text className="text-[10px] font-semibold text-primary">
+                        <Text className="text-[10px] font-semibold" style={{ color: color.accentText }}>
                           {labels.trash.restore}
                         </Text>
                       </Pressable>
                       <Pressable
                         accessibilityLabel={`${labels.trash.deleteForever}: ${todo.title}`}
                         accessibilityRole="button"
-                        className="ml-1.5 h-7 w-7 items-center justify-center rounded-[9px] bg-[#FCECEF]"
+                        className="ml-1.5 h-7 w-7 items-center justify-center rounded-[9px]" style={{ backgroundColor: color.dangerSoft }}
                         onPress={() => requestPermanentDelete(todo.id)}
                       >
-                        <Text className="text-[12px] font-semibold text-[#C84F60]">
+                        <Text className="text-[12px] font-semibold" style={{ color: color.dangerText }}>
                           ×
                         </Text>
                       </Pressable>
@@ -241,13 +244,13 @@ const TrashScreen = ({
 
               {trashedMilestones.length > 0 ? (
                 <View>
-                  <Text className="mb-2 px-1 text-[11px] font-semibold text-[#767786]">
+                  <Text className="mb-2 px-1 text-[11px] font-semibold" style={{ color: color.textSecondary }}>
                     {labels.trash.milestonesSection} ·{' '}
                     {trashedMilestones.length}
                   </Text>
                   {trashedMilestones.map((milestone) => (
                     <View
-                      className="mb-1 min-h-[52px] flex-row items-center rounded-[12px] border border-[#ECEAF1] px-3 py-2"
+                      className="mb-1 min-h-[52px] flex-row items-center rounded-[12px] border px-3 py-2" style={{ borderColor: color.borderDefault }}
                       key={milestone.id}
                     >
                       <View
@@ -266,12 +269,12 @@ const TrashScreen = ({
                       </View>
                       <View className="flex-1 py-1">
                         <Text
-                          className="text-[13px] font-semibold text-[#4B4C5D]"
+                          className="text-[13px] font-semibold" style={{ color: color.textSecondary }}
                           numberOfLines={1}
                         >
                           {milestone.title}
                         </Text>
-                        <Text className="mt-0.5 text-[9px] text-[#9A9BA8]">
+                        <Text className="mt-0.5 text-[9px]" style={{ color: color.textTertiary }}>
                           {labels.milestones.templates[milestone.type]}
                           {milestone.dateRule.calendar === 'lunar'
                             ? ` · ${labels.milestones.lunarDate}`
@@ -282,22 +285,22 @@ const TrashScreen = ({
                       <Pressable
                         accessibilityLabel={`${labels.trash.restore}: ${milestone.title}`}
                         accessibilityRole="button"
-                        className="h-7 items-center justify-center rounded-[9px] bg-[#ECE9FF] px-2.5"
+                        className="h-7 items-center justify-center rounded-[9px] px-2.5" style={{ backgroundColor: color.accentSoftHover }}
                         onPress={() => restoreMilestone(milestone.id)}
                       >
-                        <Text className="text-[10px] font-semibold text-primary">
+                        <Text className="text-[10px] font-semibold" style={{ color: color.accentText }}>
                           {labels.trash.restore}
                         </Text>
                       </Pressable>
                       <Pressable
                         accessibilityLabel={`${labels.trash.deleteForever}: ${milestone.title}`}
                         accessibilityRole="button"
-                        className="ml-1.5 h-7 w-7 items-center justify-center rounded-[9px] bg-[#FCECEF]"
+                        className="ml-1.5 h-7 w-7 items-center justify-center rounded-[9px]" style={{ backgroundColor: color.dangerSoft }}
                         onPress={() =>
                           requestPermanentMilestoneDelete(milestone.id)
                         }
                       >
-                        <Text className="text-[12px] font-semibold text-[#C84F60]">
+                        <Text className="text-[12px] font-semibold" style={{ color: color.dangerText }}>
                           ×
                         </Text>
                       </Pressable>

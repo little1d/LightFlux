@@ -12,6 +12,19 @@ written for people using LightFlux rather than for repository maintainers.
 - Choose how long items stay in the trash (7, 30 or 90 days, or never) in
   Settings. The trash now says when items are deleted, and shows the days left
   for each item.
+- Dark mode. LightFlux follows the system appearance by default; choose
+  Light or Dark under Settings → General → Appearance.
+
+### Changed
+
+- A lighter, glass-like look: a soft gradient window background, a frosted
+  sidebar, task details pane, menus and dialogs, and translucent cards. Violet
+  is reserved for the selected item and the main action.
+
+### Fixed
+
+- The window no longer shows scrollbars along its right and bottom edges, and
+  scrollbars inside lists are thin and only appear while you scroll or hover.
 
 ## [1.1.5] - 2026-11-17
 

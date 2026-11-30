@@ -5,6 +5,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { color } from '../../theme';
 
 interface MenuItemProps {
   danger?: boolean;
@@ -84,17 +85,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   selected: {
-    backgroundColor: '#F0EEFF',
+    backgroundColor: color.accentSoft,
   },
   hovered: {
-    backgroundColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
   },
   focused: {
-    backgroundColor: '#F5F3FF',
-    borderColor: '#B9B2F2',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
   },
   pressed: {
-    backgroundColor: '#EAE8F1',
+    backgroundColor: color.accentSoftHover,
     transform: [{ scale: 0.99 }],
   },
   disabled: {
@@ -107,16 +108,16 @@ const styles = StyleSheet.create({
     width: 20,
   },
   label: {
-    color: '#38394C',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 13,
     fontWeight: '500',
   },
   dangerLabel: {
-    color: '#C84F60',
+    color: color.dangerText,
   },
   selectedLabel: {
-    color: '#6759E8',
+    color: color.accentText,
     fontWeight: '600',
   },
   trailing: {

@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { OptionalNavigationItemId } from '../../types/todo';
 import SettingsScreen from '../SettingsScreen';
+import { color, shadow } from '../../theme';
 
 interface SettingsPanelOverlayProps {
   hiddenNavigationItems: OptionalNavigationItemId[];
@@ -54,18 +55,14 @@ const SettingsPanelOverlay = ({
 
 const styles = StyleSheet.create({
   settingsBackdrop: {
-    backgroundColor: 'rgba(31, 30, 43, 0.25)',
+    backgroundColor: color.textQuaternary,
     flex: 1,
   },
   settingsPanel: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceSolid,
     bottom: 0,
-    elevation: 24,
     position: 'absolute',
-    shadowColor: '#000',
-    shadowOffset: { height: 0, width: 4 },
-    shadowOpacity: 0.18,
-    shadowRadius: 20,
+    ...shadow.float,
     top: 0,
     width: '60%',
   },

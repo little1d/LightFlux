@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 
+import { installTheme } from '../theme';
+
 // Premium cross-platform UI stack. Latin and CJK are paired so every desktop
 // platform resolves to its refined native faces:
 //   macOS  -> SF Pro + PingFang SC
@@ -13,13 +15,35 @@ const FONT_STACK =
   'Arial, "Noto Sans CJK SC", sans-serif';
 
 const BASE_CSS = `
-:root { color-scheme: light; }
+html, body, #root { background: var(--lf-bg-canvas-gradient) fixed, var(--lf-bg-canvas); color: var(--lf-text-primary); }
 html, body, #root {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-family: ${FONT_STACK};
 }
+html, body { overscroll-behavior: none; }
+
+/*
+ * macOS WebKit with "always show scrollbars" (or any mouse attached) ignores
+ * React Native Web's scrollbar-width: none and paints the heavy legacy bar.
+ * Draw a thin floating thumb instead: invisible at rest, faint while the pane
+ * is hovered, firmer under the pointer. No track, no corner square. Leave
+ * scrollbar-width/scrollbar-color unset, since Chromium lets those override
+ * these rules.
+ */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  min-height: 36px;
+}
+*:hover::-webkit-scrollbar-thumb { background-color: var(--lf-scrollbar-thumb); }
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active { background-color: var(--lf-scrollbar-thumb-active); }
 @keyframes lf-poem-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
@@ -35,6 +59,7 @@ html, body, #root {
 // capped at 600 elsewhere so Chinese renders real PingFang/YaHei/Noto cuts
 // rather than a synthesized heavy face.
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  installTheme();
   const existing = document.querySelector('style[data-lightflux-base]');
   if (!existing) {
     const style = document.createElement('style');

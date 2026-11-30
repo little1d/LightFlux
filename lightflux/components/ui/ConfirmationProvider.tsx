@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 
 import ActionButton from './ActionButton';
+import { color, glass, shadow } from '../../theme';
 
 export interface ConfirmationOptions {
   cancelText: string;
@@ -164,31 +165,28 @@ export const useConfirmation = (): RequestConfirmation => {
 const styles = StyleSheet.create({
   overlay: {
     alignItems: 'center',
-    backgroundColor: 'rgba(28, 26, 39, 0.26)',
+    backgroundColor: color.textQuaternary,
     flex: 1,
     justifyContent: 'center',
     padding: 20,
   },
   dialog: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E1E0E7',
+    ...glass.float,
+    borderColor: color.borderDefault,
     borderRadius: 18,
     borderWidth: 1,
     maxWidth: 380,
     padding: 20,
-    shadowColor: '#242235',
-    shadowOffset: { height: 12, width: 0 },
-    shadowOpacity: 0.18,
-    shadowRadius: 30,
+    ...shadow.float,
     width: '100%',
   },
   title: {
-    color: '#303143',
+    color: color.textPrimary,
     fontSize: 17,
     fontWeight: '600',
   },
   message: {
-    color: '#666778',
+    color: color.textSecondary,
     fontSize: 13,
     lineHeight: 20,
     marginTop: 9,

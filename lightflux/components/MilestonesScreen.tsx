@@ -30,6 +30,7 @@ import MenuItem from './ui/MenuItem';
 import MenuSurface, { MenuSurfacePosition } from './ui/MenuSurface';
 import IconButton from './ui/IconButton';
 import { useToast } from './ui/ToastProvider';
+import { color } from '../theme';
 
 type MilestoneFilter = 'all' | MilestoneType | 'archived';
 
@@ -203,13 +204,13 @@ const MilestonesScreen = () => {
                   compactHeader && styles.searchCompact,
                 ]}
               >
-                <Ionicons color="#999AA6" name="search" size={15} />
+                <Ionicons color={color.textTertiary} name="search" size={15} />
                 <TextInput
                   {...inputAccentProps}
                   accessibilityLabel={translations[language].search.placeholder}
                   onChangeText={setQuery}
                   placeholder={translations[language].search.placeholder}
-                  placeholderTextColor="#9B9CA8"
+                  placeholderTextColor={color.textTertiary}
                   style={styles.searchInput}
                   value={query}
                 />
@@ -270,7 +271,7 @@ const MilestonesScreen = () => {
           {visible.length === 0 ? (
             <View style={styles.empty}>
               <View style={styles.emptyIcon}>
-                <Ionicons color="#8176C7" name="hourglass-outline" size={28} />
+                <Ionicons color={color.accentText} name="hourglass-outline" size={28} />
               </View>
               <Text style={styles.emptyTitle}>
                 {filter === 'archived'
@@ -326,7 +327,7 @@ const MilestonesScreen = () => {
             <MenuItem
               icon={
                 <Ionicons
-                  color="#555667"
+                  color={color.textSecondary}
                   name={
                     template === 'anniversary'
                       ? 'heart-outline'
@@ -374,7 +375,7 @@ const MilestonesScreen = () => {
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: '#F5F5FA',
+    backgroundColor: 'transparent',
     flex: 1,
   },
   safeArea: {
@@ -406,13 +407,13 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   title: {
-    color: '#262738',
+    color: color.textPrimary,
     fontSize: 25,
     fontWeight: '600',
     letterSpacing: -0.5,
   },
   count: {
-    color: '#9A9BA7',
+    color: color.textTertiary,
     fontSize: 10,
     marginTop: 2,
   },
@@ -425,7 +426,7 @@ const styles = StyleSheet.create({
   },
   search: {
     alignItems: 'center',
-    backgroundColor: '#F3F2F6',
+    backgroundColor: color.surfaceSunken,
     borderRadius: 11,
     flexDirection: 'row',
     minHeight: 38,
@@ -437,7 +438,7 @@ const styles = StyleSheet.create({
     width: undefined,
   },
   searchInput: {
-    color: '#393A4C',
+    color: color.textPrimary,
     flex: 1,
     fontSize: 12,
     marginLeft: 7,
@@ -467,16 +468,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
   },
   filterSelected: {
-    backgroundColor: '#ECE9FF',
+    backgroundColor: color.accentSoftHover,
   },
   filterText: {
-    color: '#858694',
+    color: color.textTertiary,
     fontSize: 11,
     fontWeight: '600',
     lineHeight: 16,
   },
   filterTextSelected: {
-    color: '#6759E8',
+    color: color.accentText,
   },
   grid: {
     flexDirection: 'row',
@@ -493,14 +494,14 @@ const styles = StyleSheet.create({
   },
   emptyIcon: {
     alignItems: 'center',
-    backgroundColor: '#F0EEFF',
+    backgroundColor: color.accentSoft,
     borderRadius: 20,
     height: 58,
     justifyContent: 'center',
     width: 58,
   },
   emptyTitle: {
-    color: '#555667',
+    color: color.textSecondary,
     fontSize: 14,
     fontWeight: '600',
     marginTop: 13,

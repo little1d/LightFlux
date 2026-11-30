@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
+import { color } from '../../theme';
 
 interface CircleNavButtonProps {
   icon: React.ComponentProps<typeof Ionicons>['name'];
@@ -24,7 +25,7 @@ const CircleNavButton = ({ icon, label, onPress }: CircleNavButtonProps) => {
       ]}
     >
       <Ionicons
-        color={hovered ? '#6759E8' : '#858692'}
+        color={hovered ? color.accentText : color.textTertiary}
         name={icon}
         size={16}
       />
@@ -42,10 +43,10 @@ const styles = StyleSheet.create({
     width: 32,
   },
   navRoundHover: {
-    backgroundColor: '#F3F1FE',
+    backgroundColor: color.accentSoft,
   },
   navRoundPressed: {
-    backgroundColor: '#E9E5FC',
+    backgroundColor: color.accentSoftHover,
   },
 });
 

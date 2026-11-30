@@ -32,6 +32,7 @@ import {
   InlineComposerState,
 } from './types';
 import { useProjectCardDrag } from './useProjectCardDrag';
+import { color, shadow } from '../../theme';
 
 const CollapsibleProjectBody = ({
   children,
@@ -181,19 +182,19 @@ const ProjectHeader = ({
               ],
             }}
           >
-            <Ionicons color="#777888" name="chevron-forward" size={17} />
+            <Ionicons color={color.textTertiary} name="chevron-forward" size={17} />
           </Animated.View>
           <View
             className="mr-3 h-3 w-3 rounded-[6px]"
             style={{ backgroundColor: section.color }}
           />
-          <Text className="text-[17px] font-semibold text-[#292A3D]">
+          <Text className="text-[17px] font-semibold" style={{ color: color.textPrimary }}>
             {section.name}
           </Text>
           {progress.total > 0 ? (
             <Text
               className="ml-2 text-xs font-semibold tabular-nums"
-              style={{ color: complete ? PROJECT_COMPLETE_COLOR : '#A0A1AC' }}
+              style={{ color: complete ? PROJECT_COMPLETE_COLOR : color.textTertiary }}
             >
               {progressPercent(progress.ratio)}%
             </Text>
@@ -202,14 +203,15 @@ const ProjectHeader = ({
         <Pressable
           accessibilityLabel={`${labels.addTask}: ${section.name}`}
           accessibilityRole="button"
-          className="h-9 w-9 items-center justify-center rounded-[13px] bg-[#F0EEFF]"
           onPress={onAddTask}
           style={({ pressed }) => ({
+            alignItems: 'center', justifyContent: 'center', borderRadius: 13, height: 36, width: 36,
+            backgroundColor: pressed ? color.accentSoftHover : color.accentSoft,
             opacity: pressed ? 0.65 : 1,
             transform: [{ scale: pressed ? 0.88 : 1 }],
           })}
         >
-          <Text className="text-xl font-medium text-primary">＋</Text>
+          <Text className="text-xl font-medium" style={{ color: color.accentText }}>＋</Text>
         </Pressable>
       </View>
       {progress.total > 0 ? (
@@ -292,8 +294,9 @@ const ProjectSectionCard = ({
 
   return (
     <View
-      className="mb-3 overflow-hidden rounded-[20px] border border-[#E8E7EE] bg-white"
+      className="mb-3 overflow-hidden rounded-[20px] border"
       style={[
+        styles.card,
         styles.cardShadow,
         selected && styles.projectCardSelected,
         dragging && styles.projectCardDragging,
@@ -314,7 +317,7 @@ const ProjectSectionCard = ({
       />
 
       <CollapsibleProjectBody expanded={expanded}>
-        <View className="border-t border-[#ECEBF1] px-4 py-1">
+        <View className="border-t px-4 py-1" style={{ borderColor: color.borderDefault }}>
         {activeComposer === section.id ? (
           <View className="my-1.5">
             <InlineTaskComposer
@@ -334,7 +337,7 @@ const ProjectSectionCard = ({
             className="items-center py-5"
             onPress={onOpenTaskComposer}
           >
-            <Text className="text-xs text-[#9899A6]">
+            <Text className="text-xs" style={{ color: color.textTertiary }}>
               ＋ {labels.projects.taskPlaceholder}
             </Text>
           </Pressable>
@@ -403,27 +406,21 @@ const ProjectSectionCard = ({
 };
 
 const styles = StyleSheet.create({
+  card: { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
   cardShadow: {
-    shadowColor: '#4B4963',
-    shadowOffset: { height: 5, width: 0 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    ...shadow.card,
   },
   projectCardSelected: {
-    borderColor: '#CFC9FA',
-    shadowColor: '#6759E8',
-    shadowOpacity: 0.12,
+    borderColor: color.accentBorder,
+    ...shadow.accent,
   },
   projectCardDragging: {
-    borderColor: '#C9C3F6',
+    borderColor: color.accentBorder,
     opacity: 0.96,
-    shadowColor: '#5A4ED0',
-    shadowOffset: { height: 16, width: 0 },
-    shadowOpacity: 0.22,
-    shadowRadius: 30,
+    ...shadow.float,
   },
   projectHeaderSelected: {
-    backgroundColor: '#F3F1FF',
+    backgroundColor: color.accentSoft,
     position: 'relative',
   },
 });

@@ -13,6 +13,7 @@ import ActionButton from '../ui/ActionButton';
 import MenuItem from '../ui/MenuItem';
 import MenuSurface from '../ui/MenuSurface';
 import { ProjectMenuPosition } from './useProjectContextMenu';
+import { color } from '../../theme';
 
 type EditMode = 'before' | 'after' | 'rename' | null;
 
@@ -72,7 +73,7 @@ const ProjectActionMenu = ({
     >
       {mode ? (
         <View className="p-2.5">
-          <Text className="mb-2 text-[11px] font-semibold text-[#858693]">
+          <Text className="mb-2 text-[11px] font-semibold" style={{ color: color.textTertiary }}>
             {mode === 'rename'
               ? labels.projects.renameProject
               : mode === 'before'
@@ -83,11 +84,11 @@ const ProjectActionMenu = ({
             {...inputAccentProps}
             accessibilityLabel={labels.projects.projectPlaceholder}
             autoFocus
-            className="h-9 rounded-[8px] border border-[#DDD9EC] bg-[#F8F7FB] px-2.5 text-[12px] text-[#303145]"
+            className="h-9 rounded-[8px] border px-2.5 text-[12px]" style={{ borderColor: color.accentBorder, backgroundColor: color.surfaceHover, color: color.textPrimary }}
             onChangeText={setDraft}
             onSubmitEditing={submit}
             placeholder={labels.projects.projectPlaceholder}
-            placeholderTextColor="#9A9BA8"
+            placeholderTextColor={color.textTertiary}
             returnKeyType="done"
             value={draft}
           />

@@ -17,6 +17,7 @@ import {
   useTaskContextMenu,
 } from '../tasks/useTaskContextMenu';
 import { Todo } from '../../types/todo';
+import { color } from '../../theme';
 
 export const InlineTaskComposer = ({
   draft,
@@ -34,19 +35,20 @@ export const InlineTaskComposer = ({
   placeholder: string;
 }) => (
   <View
-    className={`${nested ? 'ml-6 min-h-[34px]' : 'min-h-[40px]'} my-0.5 flex-row items-center rounded-[10px] border border-[#DDD9F0] bg-[#F8F7FF] px-2`}
+    className={`${nested ? 'ml-6 min-h-[34px]' : 'min-h-[40px]'} my-0.5 flex-row items-center rounded-[10px] border px-2`}
     nativeID="inline-task-composer"
+    style={{ backgroundColor: color.accentSoft, borderColor: color.accentBorder }}
     testID="lf-composer"
   >
     {nested ? (
-      <Text className="mr-1.5 text-[12px] text-[#9D9AAB]">↳</Text>
+      <Text className="mr-1.5 text-[12px]" style={{ color: color.textTertiary }}>↳</Text>
     ) : null}
-    <View className="h-5 w-5 rounded-[7px] border-[1.5px] border-[#C5C2D4]" />
+    <View className="h-5 w-5 rounded-[7px] border-[1.5px]" style={{ borderColor: color.borderStrong }} />
     <TextInput
       {...inputAccentProps}
       accessibilityLabel={placeholder}
       autoFocus
-      className="ml-3 h-8 flex-1 border-0 bg-transparent px-1 py-0 text-[13px] font-semibold text-[#303145]"
+      className="ml-3 h-8 flex-1 border-0 bg-transparent px-1 py-0 text-[13px] font-semibold" style={{ color: color.textPrimary }}
       maxLength={160}
       onBlur={() => {
         // 点到其他地方且没有输入内容时，自动收起这一行，避免空输入框残留。
@@ -62,7 +64,7 @@ export const InlineTaskComposer = ({
       }}
       onSubmitEditing={onSubmit}
       placeholder={placeholder}
-      placeholderTextColor="#9A98A8"
+      placeholderTextColor={color.textTertiary}
       returnKeyType="done"
       value={draft}
     />
@@ -107,16 +109,15 @@ export const ProjectTask = ({
     <View
       accessibilityState={{ selected }}
       className={`${nested ? 'ml-6 min-h-[34px] px-2' : 'min-h-[40px] px-2'} flex-row items-center border-b ${
-        selected
-          ? nested
-            ? 'rounded-[8px] border-transparent bg-[#F2F1FC]'
-            : 'rounded-[12px] border-transparent bg-[#F2F1FC]'
-          : 'border-[#ECECF1]'
+        selected ? (nested ? 'rounded-[8px]' : 'rounded-[12px]') : ''
       }`}
       nativeID={`project-task-${todo.id}`}
       ref={targetRef}
       testID="lf-row-in"
       style={[
+        selected
+          ? { backgroundColor: color.accentSoft, borderColor: 'transparent' }
+          : { borderColor: color.borderSubtle },
         !selected &&
           todo.priority !== 'none' && {
             backgroundColor:
@@ -131,7 +132,7 @@ export const ProjectTask = ({
         markActive={markActive}
         markComplete={markComplete}
         onPress={() => onToggle(todo.id)}
-        uncheckedBorderColor="#BFC1CB"
+        uncheckedBorderColor={color.borderStrong}
       />
       <InlineTaskTitle
         editLabel={editLabel}

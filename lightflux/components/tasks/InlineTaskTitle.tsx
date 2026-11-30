@@ -3,6 +3,7 @@ import { TextInput } from 'react-native';
 
 import { inputAccentProps } from '../../config/input';
 import { Todo } from '../../types/todo';
+import { color } from '../../theme';
 
 // Shared inline title editor used by both the Projects and Today lists so a task
 // title can be renamed directly on its row. Opening details is optional: the
@@ -61,9 +62,8 @@ const InlineTaskTitle = ({
     <TextInput
       {...inputAccentProps}
       accessibilityLabel={`${editLabel}: ${todo.title}`}
-      className={`${nested ? 'ml-2.5' : 'ml-3'} h-9 flex-1 border-0 bg-transparent px-1 py-0 text-[13px] font-semibold ${
-        todo.completed ? 'text-[#A1A2AD] line-through' : 'text-[#303145]'
-      }`}
+      className={`${nested ? 'ml-2.5' : 'ml-3'} h-9 flex-1 border-0 bg-transparent px-1 py-0 text-[13px] font-semibold ${todo.completed ? 'line-through' : ''}`}
+      style={{ color: todo.completed ? color.textQuaternary : color.textPrimary }}
       maxLength={160}
       nativeID={`task-title-${todo.id}`}
       onBlur={commit}

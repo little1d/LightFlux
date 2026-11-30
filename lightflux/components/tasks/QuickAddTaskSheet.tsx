@@ -27,6 +27,7 @@ import ActionButton from '../ui/ActionButton';
 import DatePicker from '../ui/DatePicker';
 import IconButton from '../ui/IconButton';
 import { TASK_PRIORITY_THEME, TaskPriorityIcon } from './TaskPriorityIndicator';
+import { color } from '../../theme';
 
 type Picker = 'date' | 'project' | 'priority' | null;
 
@@ -158,7 +159,7 @@ const QuickAddTaskSheet = ({
                 onChangeText={setTitle}
                 onSubmitEditing={create}
                 placeholder={labels.inputPlaceholder}
-                placeholderTextColor="#9A9BA8"
+                placeholderTextColor={color.textTertiary}
                 ref={inputRef}
                 returnKeyType="done"
                 style={styles.input}
@@ -296,11 +297,11 @@ const PickerButton = ({
     onPress={onPress}
     style={[styles.pickerButton, active && styles.pickerButtonActive]}
   >
-    <Ionicons color={tint ?? '#747585'} name={icon} size={15} />
+    <Ionicons color={tint ?? color.textSecondary} name={icon} size={15} />
     <Text numberOfLines={1} style={styles.pickerLabel}>
       {label}
     </Text>
-    <Ionicons color="#A3A4AF" name="chevron-down" size={13} />
+    <Ionicons color={color.textTertiary} name="chevron-down" size={13} />
   </Pressable>
 );
 
@@ -325,7 +326,7 @@ const OptionRow = ({
       {label}
     </Text>
     {selected ? (
-      <Ionicons color="#6759E8" name="checkmark" size={17} />
+      <Ionicons color={color.accentText} name="checkmark" size={17} />
     ) : null}
   </Pressable>
 );
@@ -337,7 +338,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   overlayWide: {
-    backgroundColor: 'rgba(31, 30, 43, 0.12)',
+    backgroundColor: color.surfacePressed,
   },
   keyboardAvoider: {
     justifyContent: 'flex-end',
@@ -349,8 +350,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sheet: {
-    backgroundColor: '#F6F5F8',
-    borderColor: '#E2E0E8',
+    backgroundColor: color.surfaceSunken,
+    borderColor: color.borderDefault,
     borderTopLeftRadius: 18,
     borderTopRightRadius: 18,
     borderWidth: 1,
@@ -371,16 +372,16 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   title: {
-    color: '#303145',
+    color: color.textPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   input: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#DFDDE6',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
     borderRadius: 12,
     borderWidth: 1,
-    color: '#303145',
+    color: color.textPrimary,
     fontSize: 16,
     minHeight: 48,
     paddingHorizontal: 13,
@@ -393,8 +394,8 @@ const styles = StyleSheet.create({
   },
   pickerButton: {
     alignItems: 'center',
-    backgroundColor: '#EFEEF3',
-    borderColor: '#E1DFE7',
+    backgroundColor: color.surfacePressed,
+    borderColor: color.borderDefault,
     borderRadius: 9,
     borderWidth: 1,
     flex: 1,
@@ -405,19 +406,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   pickerButtonActive: {
-    backgroundColor: '#EEECFF',
-    borderColor: '#BDB5F5',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
   },
   pickerLabel: {
-    color: '#565769',
+    color: color.textSecondary,
     flex: 1,
     fontSize: 10,
     fontWeight: '600',
     marginHorizontal: 5,
   },
   pickerPanel: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E2E0E8',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
     borderRadius: 12,
     borderWidth: 1,
     marginTop: 10,
@@ -427,8 +428,8 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   optionPanel: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E2E0E8',
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderDefault,
     borderRadius: 12,
     borderWidth: 1,
     marginTop: 10,
@@ -445,13 +446,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   optionSelected: {
-    backgroundColor: '#F0EEFF',
+    backgroundColor: color.accentSoft,
   },
   optionIcon: {
     marginRight: 9,
   },
   optionLabel: {
-    color: '#4B4C5E',
+    color: color.textSecondary,
     flex: 1,
     fontSize: 12,
     fontWeight: '600',

@@ -2,6 +2,7 @@ import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import TaskEditorScreen from '../editor/TaskEditorScreen';
+import { color } from '../../theme';
 
 interface MobileEditorOverlayProps {
   closeLabel: string;
@@ -63,12 +64,12 @@ const MobileEditorOverlay = ({
 
 const styles = StyleSheet.create({
   mobileEditorOverlay: {
-    backgroundColor: 'rgba(31, 30, 43, 0.2)',
+    backgroundColor: color.textQuaternary,
     flex: 1,
     justifyContent: 'flex-end',
   },
   mobileEditorSheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.surfaceSolid,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     overflow: 'hidden',

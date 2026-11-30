@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import {
   Pressable,
@@ -21,6 +22,7 @@ import { useProjectsController } from './projects/useProjectsController';
 import { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { useToast } from './ui/ToastProvider';
 import { INBOX_PROJECT_ID } from '../types/todo';
+import { color, shadow } from '../theme';
 
 const ProjectsScreen = ({
   onCloseTask,
@@ -41,6 +43,7 @@ const ProjectsScreen = ({
   );
   const { width } = useWindowDimensions();
   const compact = width < DESKTOP_LAYOUT_BREAKPOINT;
+  const canAddProject = controller.projectDraft.trim().length > 0;
 
   return (
     <View style={styles.screen}>
@@ -57,45 +60,54 @@ const ProjectsScreen = ({
         >
           {!compact ? (
             <View className="flex-row items-center justify-between pb-5 pt-4">
-              <Text className="text-[24px] font-semibold text-ink">
+              <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
                 {controller.labels.projects.title}
               </Text>
             </View>
           ) : null}
 
           <View
-            className="mb-5 flex-row rounded-[18px] border border-[#E7E6ED] bg-white p-1.5 pl-4"
+            className="mb-5 flex-row items-center rounded-[18px] border p-1.5 pl-4"
             nativeID="project-name-composer"
-            style={styles.cardShadow}
+            style={[styles.composer, styles.cardShadow]}
           >
             <TextInput
               {...inputAccentProps}
               accessibilityLabel={
                 controller.labels.projects.projectPlaceholder
               }
-              className="h-11 flex-1 text-[14px] text-[#303145]"
+              className="h-11 flex-1 text-[14px]" style={{ color: color.textPrimary }}
               onChangeText={controller.setProjectDraft}
               onSubmitEditing={controller.submitProject}
               placeholder={controller.labels.projects.projectPlaceholder}
-              placeholderTextColor="#A0A1AD"
+              placeholderTextColor={color.textTertiary}
               returnKeyType="done"
               value={controller.projectDraft}
             />
             <Pressable
               accessibilityLabel={controller.labels.projects.addProject}
               accessibilityRole="button"
-              className={`h-11 items-center justify-center rounded-[13px] px-4 ${
-                controller.projectDraft.trim() ? 'bg-primary' : 'bg-[#C9C6DD]'
-              }`}
-              disabled={!controller.projectDraft.trim()}
+              accessibilityState={{ disabled: !canAddProject }}
+              disabled={!canAddProject}
               onPress={controller.submitProject}
-              style={({ pressed }) => ({
-                opacity: pressed ? 0.8 : 1,
-                transform: [{ scale: pressed ? 0.94 : 1 }],
-              })}
+              style={({ pressed }) => [
+                styles.addProject,
+                canAddProject ? styles.addProjectReady : styles.addProjectIdle,
+                pressed && styles.addProjectPressed,
+              ]}
             >
-              <Text className="text-xs font-semibold text-white">
-                ＋ {controller.labels.projects.addProject}
+              <Ionicons
+                color={canAddProject ? color.textOnAccent : color.textQuaternary}
+                name="add"
+                size={16}
+              />
+              <Text
+                style={[
+                  styles.addProjectText,
+                  { color: canAddProject ? color.textOnAccent : color.textQuaternary },
+                ]}
+              >
+                {controller.labels.projects.addProject}
               </Text>
             </Pressable>
           </View>
@@ -161,8 +173,35 @@ const ProjectsScreen = ({
 };
 
 const styles = StyleSheet.create({
+  composer: { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
+  // Concentric with the composer: 18px outer radius minus 6px padding.
+  addProject: {
+    alignItems: 'center',
+    borderRadius: 12,
+    flexDirection: 'row',
+    gap: 4,
+    height: 40,
+    justifyContent: 'center',
+    paddingLeft: 12,
+    paddingRight: 14,
+  },
+  addProjectIdle: {
+    backgroundColor: color.surfaceSunken,
+  },
+  addProjectReady: {
+    backgroundColor: color.accent,
+    ...shadow.accent,
+  },
+  addProjectPressed: {
+    opacity: 0.85,
+    transform: [{ scale: 0.97 }],
+  },
+  addProjectText: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
   screen: {
-    backgroundColor: '#F5F5FA',
+    backgroundColor: 'transparent',
     flex: 1,
   },
   safeArea: {
@@ -180,10 +219,7 @@ const styles = StyleSheet.create({
     paddingTop: 70,
   },
   cardShadow: {
-    shadowColor: '#4B4963',
-    shadowOffset: { height: 5, width: 0 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
+    ...shadow.card,
   },
 });
 

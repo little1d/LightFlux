@@ -19,6 +19,7 @@ import { useTodoStore } from '../store/todoStore';
 import { fromDateKey } from '../utils/date';
 import { useConfirmation } from './ui/ConfirmationProvider';
 import { color } from '../theme';
+import Button from './ui/Button';
 
 const TrashScreen = ({
   onPreviewTask,
@@ -123,20 +124,11 @@ const TrashScreen = ({
               )}
               <View className="flex-row items-center">
                 {hasTrash ? (
-                  <Pressable
-                    accessibilityRole="button"
+                  <Button
+                    label={labels.trash.emptyTrash}
                     onPress={requestEmptyTrash}
-                    style={({ pressed }) => ({
-                      alignItems: 'center', justifyContent: 'center', borderRadius: 11, borderWidth: 1, height: 36, paddingHorizontal: 12,
-                      backgroundColor: pressed ? color.dangerSoft : 'transparent',
-                      borderColor: color.dangerBorder,
-                      opacity: pressed ? 0.8 : 1,
-                    })}
-                  >
-                    <Text className="text-xs font-semibold" style={{ color: color.dangerText }}>
-                      {labels.trash.emptyTrash}
-                    </Text>
-                  </Pressable>
+                    variant="danger"
+                  />
                 ) : null}
               </View>
             </View>

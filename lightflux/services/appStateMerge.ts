@@ -281,6 +281,7 @@ export const mergeConcurrentAppStates = (
       );
       return chosen === undefined ? localState.trashRetentionDays : chosen;
     })(),
+    profile: chooseTopLevel(base?.profile, localState.profile, remoteState.profile),
     todos: acyclicTodos,
     projects,
     milestones,

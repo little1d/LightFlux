@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Keyboard,
-  Pressable,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
@@ -11,6 +9,7 @@ import {
 import { inputAccentProps } from '../../config/input';
 import { Translation } from '../../content';
 import { color, shadow } from '../../theme';
+import Button from '../ui/Button';
 
 interface TaskComposerProps {
   dateKey: string;
@@ -77,36 +76,22 @@ const TaskComposer = ({
         submitBehavior="blurAndSubmit"
         value={draft}
       />
-      <Pressable
-        accessibilityLabel={labels.addTask}
-        accessibilityRole="button"
-        disabled={!canAdd}
-        onPress={submit}
-        style={({ pressed }) => [
-          {
-            alignItems: 'center', justifyContent: 'center', backgroundColor: canAdd ? color.accent : color.accentMuted,
-            borderRadius: 15,
-            flexDirection: 'row',
-            height: 44,
-            marginLeft: 10,
-            paddingHorizontal: 14,
-          },
-          pressed && canAdd && styles.addButtonPressed,
-        ]}
-      >
-        <Text className="mr-1 text-[17px] font-medium" style={{ color: color.textOnAccent }}>＋</Text>
-        <Text className="text-[13px] font-semibold" style={{ color: color.textOnAccent }}>
-          {labels.addTask}
-        </Text>
-      </Pressable>
+      <View style={styles.addButton}>
+        <Button
+          disabled={!canAdd}
+          icon="add"
+          label={labels.addTask}
+          onPress={submit}
+          size="large"
+        />
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  addButtonPressed: {
-    backgroundColor: color.accentHover,
-    transform: [{ scale: 0.98 }],
+  addButton: {
+    marginLeft: 10,
   },
   composerShadow: {
     ...shadow.card,

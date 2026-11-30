@@ -51,6 +51,7 @@ import { ToastVariant } from './ui/ToastProvider';
 import DailyPoemCard from './today/DailyPoemCard';
 import TaskComposer from './today/TaskComposer';
 import { color, shadow } from '../theme';
+import Button from './ui/Button';
 
 interface TodayMilestoneRowProps {
   labels: Translation['milestones'];
@@ -128,17 +129,15 @@ const TodayMilestoneRow = ({
           </Text>
         </View>
       </Pressable>
-      <Pressable
+      <Button
         accessibilityLabel={`${labels.createTask}: ${milestone.title}`}
-        accessibilityRole="button"
+        icon="checkbox-outline"
+        iconOnly
+        label={labels.createTask}
         onPress={() => onCreateTask(milestone)}
-        style={({ pressed }) => [
-          { alignItems: 'center', justifyContent: 'center', backgroundColor: color.accentSoft, borderRadius: 10, height: 32, width: 32 },
-          pressed && styles.addButtonPressed,
-        ]}
-      >
-        <Ionicons color={color.accentText} name="checkbox-outline" size={16} />
-      </Pressable>
+        size="small"
+        variant="secondary"
+      />
     </View>
   );
 };
@@ -574,10 +573,6 @@ const styles = StyleSheet.create({
   },
   todayMilestoneShadow: {
     ...shadow.card,
-  },
-  addButtonPressed: {
-    backgroundColor: color.accentHover,
-    transform: [{ scale: 0.98 }],
   },
   buttonPressed: {
     opacity: 0.68,

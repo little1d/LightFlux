@@ -18,6 +18,7 @@ import {
   TaskEventType,
   Todo,
   SolarMilestoneDateRule,
+  normalizeProfile,
   normalizeTrashRetentionDays,
 } from '../types/todo';
 import { todayKey } from '../utils/date';
@@ -462,6 +463,7 @@ export const parsePersistedAppState = (
       navigationOrder: normalizeNavigationOrder(parsed.navigationOrder),
       hiddenNavigationItems,
       trashRetentionDays: normalizeTrashRetentionDays(parsed.trashRetentionDays),
+      profile: normalizeProfile(parsed.profile, analyticsStartedAt),
       todos: todosWithMilestones,
       projects,
       milestones,

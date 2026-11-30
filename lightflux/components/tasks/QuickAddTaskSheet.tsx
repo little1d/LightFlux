@@ -23,7 +23,7 @@ import { useWebVisualViewport } from '../../hooks/useWebVisualViewport';
 import { useTodoStore } from '../../store/todoStore';
 import { INBOX_PROJECT_ID, TodoPriority } from '../../types/todo';
 import { fromDateKey, todayKey } from '../../utils/date';
-import ActionButton from '../ui/ActionButton';
+import Button from '../ui/Button';
 import DatePicker from '../ui/DatePicker';
 import IconButton from '../ui/IconButton';
 import { TASK_PRIORITY_THEME, TaskPriorityIcon } from './TaskPriorityIndicator';
@@ -264,7 +264,7 @@ const QuickAddTaskSheet = ({
               ) : null}
 
               <View style={styles.footer}>
-                <ActionButton
+                <Button
                   disabled={!title.trim()}
                   label={labels.addTask}
                   onPress={create}

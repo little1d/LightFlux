@@ -16,7 +16,7 @@ import { inputAccentProps } from '../../config/input';
 import { Translation } from '../../content';
 import useMilestoneDraft from '../../hooks/useMilestoneDraft';
 import { Milestone, MilestoneType, NewMilestone } from '../../types/todo';
-import ActionButton from '../ui/ActionButton';
+import Button from '../ui/Button';
 import MenuItem from '../ui/MenuItem';
 import MenuSurface, { MenuSurfacePosition } from '../ui/MenuSurface';
 import NumberField from './fields/NumberField';
@@ -293,13 +293,13 @@ const MilestoneEditorCard = ({
 
       {draft.error ? <Text style={styles.error}>{draft.error}</Text> : null}
       <View style={styles.actions}>
-        <ActionButton
+        <Button
           label={labels.cancel}
           onPress={onCancel}
           variant="ghost"
         />
         <View style={styles.actionGap} />
-        <ActionButton
+        <Button
           disabled={!draft.title.trim() || draft.isRequestingPermission}
           label={labels.save}
           onPress={draft.save}

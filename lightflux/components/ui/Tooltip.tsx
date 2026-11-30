@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     ...shadow.float,
   },
   label: {
-    color: color.textOnAccent,
+    color: color.textOnInverse,
     fontSize: 10,
     fontWeight: '600',
   },

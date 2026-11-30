@@ -1,7 +1,5 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -23,6 +21,7 @@ import { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { useToast } from './ui/ToastProvider';
 import { INBOX_PROJECT_ID } from '../types/todo';
 import { color, shadow } from '../theme';
+import Button from './ui/Button';
 
 const ProjectsScreen = ({
   onCloseTask,
@@ -84,32 +83,12 @@ const ProjectsScreen = ({
               returnKeyType="done"
               value={controller.projectDraft}
             />
-            <Pressable
-              accessibilityLabel={controller.labels.projects.addProject}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: !canAddProject }}
+            <Button
               disabled={!canAddProject}
+              icon="add"
+              label={controller.labels.projects.addProject}
               onPress={controller.submitProject}
-              style={({ pressed }) => [
-                styles.addProject,
-                canAddProject ? styles.addProjectReady : styles.addProjectIdle,
-                pressed && styles.addProjectPressed,
-              ]}
-            >
-              <Ionicons
-                color={canAddProject ? color.textOnAccent : color.textQuaternary}
-                name="add"
-                size={16}
-              />
-              <Text
-                style={[
-                  styles.addProjectText,
-                  { color: canAddProject ? color.textOnAccent : color.textQuaternary },
-                ]}
-              >
-                {controller.labels.projects.addProject}
-              </Text>
-            </Pressable>
+            />
           </View>
 
           {controller.sections.map((section, sectionIndex) => (
@@ -175,31 +154,6 @@ const ProjectsScreen = ({
 const styles = StyleSheet.create({
   composer: { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
   // Concentric with the composer: 18px outer radius minus 6px padding.
-  addProject: {
-    alignItems: 'center',
-    borderRadius: 12,
-    flexDirection: 'row',
-    gap: 4,
-    height: 40,
-    justifyContent: 'center',
-    paddingLeft: 12,
-    paddingRight: 14,
-  },
-  addProjectIdle: {
-    backgroundColor: color.surfaceSunken,
-  },
-  addProjectReady: {
-    backgroundColor: color.accent,
-    ...shadow.accent,
-  },
-  addProjectPressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.97 }],
-  },
-  addProjectText: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
   screen: {
     backgroundColor: 'transparent',
     flex: 1,

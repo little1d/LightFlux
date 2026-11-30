@@ -32,6 +32,7 @@ const state = (updatedAt: number): PersistedAppState => ({
   ],
   hiddenNavigationItems: [],
   trashRetentionDays: 30,
+  profile: { avatarSeed: 'test', avatarImage: null },
   todos: [],
   milestones: [],
   taskEvents: [],

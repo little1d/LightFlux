@@ -33,6 +33,7 @@ import {
 } from './types';
 import { useProjectCardDrag } from './useProjectCardDrag';
 import { color, shadow } from '../../theme';
+import Button from '../ui/Button';
 
 const CollapsibleProjectBody = ({
   children,
@@ -200,19 +201,14 @@ const ProjectHeader = ({
             </Text>
           ) : null}
         </Pressable>
-        <Pressable
+        <Button
           accessibilityLabel={`${labels.addTask}: ${section.name}`}
-          accessibilityRole="button"
+          icon="add"
+          iconOnly
+          label={labels.addTask}
           onPress={onAddTask}
-          style={({ pressed }) => ({
-            alignItems: 'center', justifyContent: 'center', borderRadius: 13, height: 36, width: 36,
-            backgroundColor: pressed ? color.accentSoftHover : color.accentSoft,
-            opacity: pressed ? 0.65 : 1,
-            transform: [{ scale: pressed ? 0.88 : 1 }],
-          })}
-        >
-          <Text className="text-xl font-medium" style={{ color: color.accentText }}>＋</Text>
-        </Pressable>
+          variant="secondary"
+        />
       </View>
       {progress.total > 0 ? (
         <ProjectProgressBar color={section.color} ratio={progress.ratio} />

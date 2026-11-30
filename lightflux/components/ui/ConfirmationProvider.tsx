@@ -16,7 +16,7 @@ import {
   View,
 } from 'react-native';
 
-import ActionButton from './ActionButton';
+import Button from './Button';
 import { color, glass, shadow } from '../../theme';
 
 export interface ConfirmationOptions {
@@ -105,13 +105,13 @@ const ConfirmationDialog = ({
           <Text style={styles.title}>{options.title}</Text>
           <Text style={styles.message}>{options.message}</Text>
           <View style={styles.actions}>
-            <ActionButton
+            <Button
               label={options.cancelText}
               onPress={onCancel}
               variant="ghost"
             />
             <View style={styles.actionGap} />
-            <ActionButton
+            <Button
               label={options.confirmText}
               onPress={onConfirm}
               variant="danger"

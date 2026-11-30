@@ -9,7 +9,7 @@ import {
 import { inputAccentProps } from '../../config/input';
 import { translations } from '../../content';
 import { useTodoStore } from '../../store/todoStore';
-import ActionButton from '../ui/ActionButton';
+import Button from '../ui/Button';
 import MenuItem from '../ui/MenuItem';
 import MenuSurface from '../ui/MenuSurface';
 import { ProjectMenuPosition } from './useProjectContextMenu';
@@ -93,14 +93,14 @@ const ProjectActionMenu = ({
             value={draft}
           />
           <View className="mt-2 flex-row justify-end">
-            <ActionButton
+            <Button
               label={labels.cancel}
               onPress={() => setMode(null)}
               size="small"
               variant="ghost"
             />
             <View className="w-1" />
-            <ActionButton
+            <Button
               disabled={!draft.trim()}
               label={
                 mode === 'rename'

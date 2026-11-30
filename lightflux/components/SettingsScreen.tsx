@@ -24,6 +24,7 @@ import {
   OptionalNavigationItemId,
 } from '../types/todo';
 import DesktopSettingsSections from './settings/DesktopSettingsSections';
+import ProfileSection from './settings/ProfileSection';
 import {
   SettingOption,
   SettingRow,
@@ -144,6 +145,8 @@ const SettingsScreen = ({
               />
             ) : null}
           </View>
+
+          <ProfileSection compact={compact} labels={labels.settings} />
 
           <View style={[sharedStyles.section, compact && sharedStyles.sectionCompact]}>
             <Text

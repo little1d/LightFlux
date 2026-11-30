@@ -157,6 +157,38 @@ export const normalizeTrashRetentionDays = (value: unknown): TrashRetentionDays 
     ? (value as TrashRetentionDays)
     : DEFAULT_TRASH_RETENTION_DAYS;
 
+/**
+ * The user's avatar. Without a photo, `avatarSeed` draws a GitHub-style pixel
+ * pattern (services/identicon.ts); "shuffle" just picks a new seed. A photo is
+ * stored inline as a small square JPEG data URL so backups carry it too.
+ */
+export interface Profile {
+  avatarSeed: string;
+  avatarImage: string | null;
+}
+
+export const AVATAR_IMAGE_MAX_LENGTH = 400_000;
+const AVATAR_IMAGE_PATTERN = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
+
+/** A stable seed for workspaces created before avatars existed. */
+export const defaultAvatarSeed = (analyticsStartedAt: number): string =>
+  `lightflux-${analyticsStartedAt}`;
+
+export const isAvatarImage = (value: unknown): value is string =>
+  typeof value === 'string' &&
+  value.length <= AVATAR_IMAGE_MAX_LENGTH &&
+  AVATAR_IMAGE_PATTERN.test(value);
+
+export const normalizeProfile = (value: unknown, analyticsStartedAt: number): Profile => {
+  const raw = (value && typeof value === 'object' ? value : {}) as Partial<Profile>;
+  const seed = typeof raw.avatarSeed === 'string' ? raw.avatarSeed.trim() : '';
+  return {
+    avatarSeed:
+      seed.length > 0 && seed.length <= 64 ? seed : defaultAvatarSeed(analyticsStartedAt),
+    avatarImage: isAvatarImage(raw.avatarImage) ? raw.avatarImage : null,
+  };
+};
+
 export interface PersistedAppState {
   localAutomation?: import('../services/localWorkspace').LocalAutomation;
   schemaVersion: 12;
@@ -166,6 +198,7 @@ export interface PersistedAppState {
   navigationOrder: NavigationItemId[];
   hiddenNavigationItems: OptionalNavigationItemId[];
   trashRetentionDays: TrashRetentionDays;
+  profile: Profile;
   todos: Todo[];
   projects: Project[];
   milestones: Milestone[];

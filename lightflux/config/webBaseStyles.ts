@@ -44,6 +44,42 @@ html, body { overscroll-behavior: none; }
 *:hover::-webkit-scrollbar-thumb { background-color: var(--lf-scrollbar-thumb); }
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active { background-color: var(--lf-scrollbar-thumb-active); }
+/*
+ * Shared Button motion (components/ui/Button.tsx). The button lifts a pixel
+ * under the pointer while a streak of light sweeps across its glass, and
+ * squeezes slightly when pressed. Transform-only, so it stays on the GPU.
+ */
+[data-lf-button] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 180ms ease, box-shadow 220ms ease, border-color 180ms ease;
+}
+[data-lf-button]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, var(--lf-button-sheen) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-lf-button="primary"]::after {
+  background: linear-gradient(105deg, transparent 30%, var(--lf-button-sheen-accent) 50%, transparent 70%);
+}
+[data-lf-button]:not([aria-disabled="true"]):hover { transform: translateY(-1px); }
+[data-lf-button]:not([aria-disabled="true"]):hover::after { transform: translateX(130%); }
+[data-lf-button]:not([aria-disabled="true"]):active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+[data-lf-button][aria-disabled="true"] { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  [data-lf-button], [data-lf-button]::after { transition: none; }
+  [data-lf-button]::after { display: none; }
+}
 @keyframes lf-poem-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }

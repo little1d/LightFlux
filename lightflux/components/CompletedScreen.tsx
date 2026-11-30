@@ -30,6 +30,7 @@ import {
   useTaskContextMenu,
 } from './tasks/useTaskContextMenu';
 import { color } from '../theme';
+import Button from './ui/Button';
 
 interface CompletedSection {
   data: Todo[];
@@ -231,20 +232,11 @@ const CompletedScreen = ({
                 </Text>
               )}
               {completedTodos.length > 0 ? (
-                <Pressable
-                  accessibilityRole="button"
+                <Button
+                  label={`${labels.completed.trashAll} · ${completedTodos.length}`}
                   onPress={handleTrashAll}
-                  style={({ pressed }) => ({
-                    alignItems: 'center', justifyContent: 'center', borderRadius: 13, height: 36, paddingHorizontal: 12,
-                    backgroundColor: pressed ? color.accentSoftHover : color.accentSoft,
-                    opacity: pressed ? 0.7 : 1,
-                    transform: [{ scale: pressed ? 0.95 : 1 }],
-                  })}
-                >
-                  <Text className="text-xs font-semibold" style={{ color: color.accentText }}>
-                    {labels.completed.trashAll} · {completedTodos.length}
-                  </Text>
-                </Pressable>
+                  variant="secondary"
+                />
               ) : null}
             </View>
           }

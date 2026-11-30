@@ -57,6 +57,15 @@ export interface Translation {
     signOut: string;
     languageTitle: string;
     appearanceTitle: string;
+    profileTitle: string;
+    avatarTitle: string;
+    avatarDescription: string;
+    avatarPhotoDescription: string;
+    avatarShuffle: string;
+    avatarUpload: string;
+    avatarRemove: string;
+    avatarUpdated: string;
+    avatarErrors: Record<'not-image' | 'too-large' | 'unreadable', string>;
     appearanceSystem: string;
     appearanceLight: string;
     appearanceDark: string;

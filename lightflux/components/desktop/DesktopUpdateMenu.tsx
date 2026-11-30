@@ -5,7 +5,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { translations } from '../../content';
 import { useDesktopStore } from '../../store/desktopStore';
 import { Language } from '../../types/todo';
-import ActionButton from '../ui/ActionButton';
+import Button from '../ui/Button';
 import MenuSurface, {
   MenuSurfacePosition,
 } from '../ui/MenuSurface';
@@ -116,7 +116,7 @@ const DesktopUpdateMenu = ({
 
         <View style={styles.actions}>
           {!required && updateStatus !== 'ready' ? (
-            <ActionButton
+            <Button
               label={labels.later}
               onPress={onClose}
               size="small"
@@ -125,7 +125,7 @@ const DesktopUpdateMenu = ({
           ) : null}
           {!required &&
           (updateStatus === 'available' || updateStatus === 'error') ? (
-            <ActionButton
+            <Button
               label={labels.skip}
               onPress={() => {
                 void skipUpdateVersion(version);
@@ -136,7 +136,7 @@ const DesktopUpdateMenu = ({
             />
           ) : null}
           {updateStatus === 'available' || updateStatus === 'error' ? (
-            <ActionButton
+            <Button
               label={labels.download}
               onPress={() => void downloadUpdate()}
               size="small"
@@ -148,7 +148,7 @@ const DesktopUpdateMenu = ({
             </Text>
           ) : null}
           {updateStatus === 'ready' ? (
-            <ActionButton
+            <Button
               label={labels.restart}
               onPress={() => void onRelaunch()}
               size="small"

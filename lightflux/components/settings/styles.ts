@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   },
   dockIconPreview: {
     alignItems: 'center',
-    backgroundColor: color.accent,
+    backgroundColor: color.dockFlux,
     borderColor: color.borderOnAccent,
     borderRadius: 12,
     borderWidth: 1,
@@ -397,14 +397,14 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.24,
   },
   dockIconPaper: {
-    backgroundColor: color.surfaceSolid,
-    borderColor: color.borderDefault,
+    backgroundColor: color.dockPaper,
+    borderColor: color.dockPaperBorder,
   },
   dockIconGraphite: {
-    backgroundColor: color.surfaceInverse,
+    backgroundColor: color.dockGraphite,
   },
   dockIconLine: {
-    backgroundColor: color.accentBorder,
+    backgroundColor: color.dockMark,
     borderRadius: 2,
     height: 3,
     left: 13,
@@ -413,10 +413,10 @@ const styles = StyleSheet.create({
     width: 14,
   },
   dockIconLinePaper: {
-    backgroundColor: color.accentMuted,
+    backgroundColor: color.dockMarkPaper,
   },
   dockIconDot: {
-    backgroundColor: color.accentBorder,
+    backgroundColor: color.dockMark,
     borderRadius: 3,
     bottom: 11,
     height: 6,
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     width: 6,
   },
   dockIconDotPaper: {
-    backgroundColor: color.accentMuted,
+    backgroundColor: color.dockMarkPaper,
   },
   dockIconLabel: {
     color: color.textSecondary,

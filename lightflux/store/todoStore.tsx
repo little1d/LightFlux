@@ -17,6 +17,9 @@ import {
   DEFAULT_HIDDEN_NAVIGATION_ITEM_IDS,
   DEFAULT_TRASH_RETENTION_DAYS,
   TrashRetentionDays,
+  Profile,
+  defaultAvatarSeed,
+  isAvatarImage,
   INBOX_PROJECT_ID,
   NAVIGATION_ITEM_IDS,
   Language,
@@ -85,6 +88,7 @@ interface TodoStore {
   navigationOrder: NavigationItemId[];
   hiddenNavigationItems: OptionalNavigationItemId[];
   trashRetentionDays: TrashRetentionDays;
+  profile: Profile;
   isHydrated: boolean;
   persistenceReady: boolean;
   persistenceErrorAt: number | null;
@@ -116,6 +120,10 @@ interface TodoStore {
   reorderProject: (id: string, targetIndex: number) => void;
   purgeExpiredTrash: () => void;
   setTrashRetentionDays: (days: TrashRetentionDays) => void;
+  /** Draws a new pixel avatar. Has no visible effect while a photo is set. */
+  shuffleAvatar: () => void;
+  /** Sets a processed photo (see services/avatarImage.ts), or null to remove it. */
+  setAvatarImage: (image: string | null) => void;
   addMilestone: (milestone: NewMilestone) => string | null;
   updateMilestone: (id: string, changes: MilestoneUpdate) => void;
   archiveMilestone: (id: string) => void;
@@ -151,6 +159,7 @@ export const persistedStoreSlice = (state: PersistedAppState) => ({
   navigationOrder: state.navigationOrder,
   hiddenNavigationItems: state.hiddenNavigationItems,
   trashRetentionDays: state.trashRetentionDays,
+  profile: state.profile,
 });
 
 let hydrationPromise: Promise<void> | null = null;
@@ -165,6 +174,7 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
   navigationOrder: [...NAVIGATION_ITEM_IDS],
   hiddenNavigationItems: [...DEFAULT_HIDDEN_NAVIGATION_ITEM_IDS],
   trashRetentionDays: DEFAULT_TRASH_RETENTION_DAYS,
+  profile: { avatarSeed: defaultAvatarSeed(Date.now()), avatarImage: null },
   isHydrated: false,
   persistenceReady: false,
   persistenceErrorAt: null,
@@ -686,6 +696,16 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
 
   setTrashRetentionDays: (days) => set({ trashRetentionDays: days }),
 
+  shuffleAvatar: () =>
+    set((state) => ({
+      profile: { ...state.profile, avatarSeed: Math.random().toString(36).slice(2, 12) },
+    })),
+
+  setAvatarImage: (image) => {
+    if (image !== null && !isAvatarImage(image)) return;
+    set((state) => ({ profile: { ...state.profile, avatarImage: image } }));
+  },
+
   addMilestone: (milestone) => {
     const title = milestone.title.trim();
     const startYear = milestone.startYear ?? null;
@@ -860,6 +880,7 @@ export const persistedState = (state: TodoStore): PersistedAppState => ({
   navigationOrder: state.navigationOrder,
   hiddenNavigationItems: state.hiddenNavigationItems,
   trashRetentionDays: state.trashRetentionDays,
+  profile: state.profile,
   todos: state.allTodos,
   projects: state.projects,
   milestones: state.allMilestones,
@@ -924,6 +945,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
   const persistenceReady = useTodoStore((state) => state.persistenceReady);
   const purgeExpiredTrash = useTodoStore((state) => state.purgeExpiredTrash);
   const trashRetentionDays = useTodoStore((state) => state.trashRetentionDays);
+  const profile = useTodoStore((state) => state.profile);
 
   useEffect(() => {
     void hydrate();
@@ -1011,6 +1033,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
     taskEvents,
     localAutomation,
     trashRetentionDays,
+    profile,
   ]);
 
   return children;

@@ -115,6 +115,7 @@ describe('task creation order', () => {
       navigationOrder: [],
       hiddenNavigationItems: [],
       trashRetentionDays: 30,
+    profile: { avatarSeed: 'test', avatarImage: null },
       language: 'en',
       updatedAt: 0,
     };
@@ -136,5 +137,21 @@ describe('task creation order', () => {
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((todo) => todo.title);
     expect(titles()).toEqual(shared);
+  });
+});
+
+describe('avatar actions', () => {
+  it('reshuffles the seed and only accepts valid photos', () => {
+    const before = useTodoStore.getState().profile.avatarSeed;
+    useTodoStore.getState().shuffleAvatar();
+    expect(useTodoStore.getState().profile.avatarSeed).not.toBe(before);
+
+    useTodoStore.getState().setAvatarImage('javascript:alert(1)');
+    expect(useTodoStore.getState().profile.avatarImage).toBeNull();
+    const photo = 'data:image/jpeg;base64,/9j/4AAQ';
+    useTodoStore.getState().setAvatarImage(photo);
+    expect(useTodoStore.getState().profile.avatarImage).toBe(photo);
+    useTodoStore.getState().setAvatarImage(null);
+    expect(useTodoStore.getState().profile.avatarImage).toBeNull();
   });
 });

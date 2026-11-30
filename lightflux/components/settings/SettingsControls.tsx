@@ -216,7 +216,7 @@ export const DockIconPreview = ({
     ]}
   >
     <Ionicons
-      color={style === 'paper' ? color.accentText : color.textOnAccent}
+      color={style === 'paper' ? color.dockFlux : color.dockPaper}
       name="checkmark"
       size={26}
     />

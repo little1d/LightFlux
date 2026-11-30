@@ -26,7 +26,7 @@ import {
   restoreAppStateBackup,
 } from '../../store/todoStore';
 import { Language } from '../../types/todo';
-import ActionButton from '../ui/ActionButton';
+import Button from '../ui/Button';
 import { useConfirmation } from '../ui/ConfirmationProvider';
 import { useToast } from '../ui/ToastProvider';
 import {
@@ -246,7 +246,7 @@ const DesktopSettingsSections = ({
                 title={desktopLabels.dataBackup}
               >
                 <View style={styles.backupActions}>
-                  <ActionButton
+                  <Button
                     disabled={backupBusy}
                     label={desktopLabels.exportBackup}
                     onFocusChange={focus('data-backup')}
@@ -254,7 +254,7 @@ const DesktopSettingsSections = ({
                     size="small"
                     variant="secondary"
                   />
-                  <ActionButton
+                  <Button
                     disabled={backupBusy}
                     label={desktopLabels.importBackup}
                     onFocusChange={focus('data-backup')}
@@ -299,7 +299,7 @@ const DesktopSettingsSections = ({
                           </Text>
                         </View>
                         {index === 0 && !mutation.undoneAt ? (
-                          <ActionButton
+                          <Button
                             disabled={activityBusy}
                             label={desktopLabels.undoMutation}
                             onPress={() => handleUndoMutation(mutation)}
@@ -359,7 +359,7 @@ const DesktopSettingsSections = ({
                   </Text>
                   <Text style={styles.versionState}>{updateStateLabel}</Text>
                 </View>
-                <ActionButton
+                <Button
                   disabled={
                     !environment.updaterConfigured ||
                     updateStatus === 'checking' ||

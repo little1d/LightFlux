@@ -239,3 +239,12 @@ describe('app-state backups', () => {
     ).toBeNull();
   });
 });
+
+describe('profile persistence', () => {
+  it('adds a default avatar to V12 state saved before avatars existed', () => {
+    expect(parsePersistedAppState(JSON.stringify(state), 100)?.profile).toEqual({
+      avatarSeed: 'lightflux-15',
+      avatarImage: null,
+    });
+  });
+});

@@ -17,17 +17,26 @@ written for people using LightFlux rather than for repository maintainers.
 - On macOS the window is now real glass: the desktop shows softly through the
   sidebar using the system's own material, and the title bar blends into the
   window.
+- An avatar. Everyone starts with their own GitHub-style pixel pattern; in
+  Settings → Profile you can shuffle for a new one or upload a photo, which is
+  cropped and shrunk on your device. It syncs with the rest of your data.
 
 ### Changed
 
 - A lighter, glass-like look: a soft gradient window background, a frosted
   sidebar, task details pane, menus and dialogs, and translucent cards. Violet
   is reserved for the selected item and the main action.
+- Buttons share one look across the app, with a gentle lift, a light sweep on
+  hover and a small press. They stay still if your system asks for reduced
+  motion.
+- Secondary and hint text is easier to read in both light and dark mode.
 
 ### Fixed
 
 - The window no longer shows scrollbars along its right and bottom edges, and
   scrollbars inside lists are thin and only appear while you scroll or hover.
+- In dark mode, tooltips such as "Today" were unreadable, and the Paper and
+  Graphite Dock icon previews showed each other's colors.
 
 ## [1.1.5] - 2026-11-17
 

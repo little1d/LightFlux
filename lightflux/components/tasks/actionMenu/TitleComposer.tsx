@@ -1,7 +1,7 @@
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { inputAccentProps } from '../../../config/input';
-import ActionButton from '../../ui/ActionButton';
+import Button from '../../ui/Button';
 import { color } from '../../../theme';
 
 interface TitleComposerProps {
@@ -59,7 +59,7 @@ const TitleComposer = ({
         value={value}
       />
       {sheet ? (
-        <ActionButton
+        <Button
           disabled={!value.trim()}
           label={confirmLabel}
           onPress={onSubmit}
@@ -72,7 +72,7 @@ const TitleComposer = ({
             compact && styles.submitButtonCompact,
           ]}
         >
-          <ActionButton
+          <Button
             disabled={!value.trim()}
             label={confirmLabel}
             onPress={onSubmit}

@@ -53,11 +53,14 @@ export const colorTokens = {
   // Glossy sheen laid over colored fills such as progress bars.
   highlight: ['rgba(255,255,255,0.55)', 'rgba(255,255,255,0.22)'],
 
-  // Text and icons.
+  // Text and icons. Grays carry a faint violet tint so they sit with the
+  // accent, and each step has a contrast floor against the canvas (WCAG):
+  // primary body text, secondary >= 7:1, tertiary (metadata) >= 4.5:1,
+  // quaternary (placeholders, disabled, done) >= 3:1.
   'text-primary': ['#1F2033', '#F2F1F7'],
-  'text-secondary': ['#5E5F71', '#B6B4C7'],
-  'text-tertiary': ['#8D8E9B', '#878598'],
-  'text-quaternary': ['#B5B6C1', '#5E5C70'],
+  'text-secondary': ['#4E4D62', '#AAA9BB'],
+  'text-tertiary': ['#6A6784', '#8D8BA4'],
+  'text-quaternary': ['#8986A0', '#706E8B'],
   'text-on-accent': ['#FFFFFF', '#FFFFFF'],
   'text-on-inverse': ['#FFFFFF', '#1F2033'],
 
@@ -86,6 +89,25 @@ export const colorTokens = {
   info: ['#547CF2', '#7C9BFF'],
   'info-soft': ['rgba(84,124,242,0.11)', 'rgba(124,155,255,0.15)'],
 
+  // Glass buttons: resting fill and the brighter fill under the pointer.
+  'button-glass': ['rgba(255,255,255,0.62)', 'rgba(255,255,255,0.07)'],
+  'button-glass-hover': ['rgba(255,255,255,0.92)', 'rgba(255,255,255,0.12)'],
+
+  // The streak of light that crosses a button on hover.
+  'button-sheen': ['rgba(255,255,255,0.75)', 'rgba(255,255,255,0.14)'],
+  'button-sheen-accent': ['rgba(255,255,255,0.30)', 'rgba(255,255,255,0.24)'],
+
+  // Tile behind the generated pixel avatar.
+  'avatar-tile': ['#F1F0F6', '#2C2A39'],
+
+  // Pictures of the real Dock icon files, so the same in both themes.
+  'dock-flux': ['#6759E8', '#6759E8'],
+  'dock-paper': ['#FFFFFF', '#FFFFFF'],
+  'dock-paper-border': ['#DFDCEB', '#DFDCEB'],
+  'dock-graphite': ['#343440', '#343440'],
+  'dock-mark': ['#CFC9FF', '#CFC9FF'],
+  'dock-mark-paper': ['#AAA0F2', '#AAA0F2'],
+
   focus: ['rgba(103,89,232,0.45)', 'rgba(167,155,255,0.55)'],
   'scrollbar-thumb': ['rgba(32,33,54,0.16)', 'rgba(255,255,255,0.16)'],
   'scrollbar-thumb-active': ['rgba(32,33,54,0.32)', 'rgba(255,255,255,0.30)'],
@@ -105,6 +127,11 @@ export const shadowTokens = {
   accent: [
     '0 4px 12px rgba(103,89,232,0.28), inset 0 1px 0 rgba(255,255,255,0.22)',
     '0 4px 14px rgba(123,108,240,0.40), inset 0 1px 0 rgba(255,255,255,0.18)',
+  ],
+  // Primary button under the pointer: the glow widens as it lifts.
+  accentHover: [
+    '0 8px 22px rgba(103,89,232,0.34), inset 0 1px 0 rgba(255,255,255,0.28)',
+    '0 8px 24px rgba(123,108,240,0.46), inset 0 1px 0 rgba(255,255,255,0.22)',
   ],
   none: ['none', 'none'],
 } as const satisfies Record<string, Pair>;

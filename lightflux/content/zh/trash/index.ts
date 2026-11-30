@@ -14,4 +14,8 @@ export const trash: Translation['trash'] = {
   milestonesSection: '倒数纪念日',
   deleteMilestoneForeverTitle: '永久删除节点？',
   deleteMilestoneForeverMessage: '节点将无法恢复，已有相关任务会保留但解除关联。',
+  retentionNotice: (days) => `放入垃圾桶的内容会在 ${days} 天后自动永久删除`,
+  retentionOff: '自动清理已关闭，垃圾桶里的内容会一直保留',
+  daysLeft: (days) => `${days} 天后删除`,
+  deletingSoon: '即将删除',
 };

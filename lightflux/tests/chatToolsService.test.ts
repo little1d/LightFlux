@@ -35,6 +35,7 @@ const initial = (): PersistedAppState => ({
   language: 'zh',
   navigationOrder: [...NAVIGATION_ITEM_IDS],
   hiddenNavigationItems: [],
+  trashRetentionDays: 30,
   todos: [],
   projects: [{ id: 'inbox', name: '收件箱', color: '#8B7EFF', createdAt: 1, kind: 'inbox', sortOrder: 0 }],
   milestones: [],
@@ -64,6 +65,20 @@ describe('confirmed Xiaoguang task transactions', () => {
     await undoChatTool(first.mutationId);
     expect(mocks.state.todos).toHaveLength(0);
     expect(mocks.state.localAutomation?.mutations[0].undoneAt).not.toBeNull();
+  });
+
+  it('creates a project through the same confirmed, undoable transaction', async () => {
+    const pending: ChatToolRecord = {
+      call: { id: 'call_project', name: 'create_project', arguments: '{"name":"读书"}' },
+      status: 'pending',
+    };
+    const preview = prepareChatTool(mocks.state, pending);
+    const result = await executeChatTool({ ...pending, status: 'confirmed', request: preview.request }, preview);
+    expect(mocks.state.projects.map((p) => p.name)).toEqual(['收件箱', '读书']);
+    expect(JSON.parse(result.output)).toMatchObject({ ok: true, project: { title: '读书' } });
+
+    await undoChatTool(result.mutationId);
+    expect(mocks.state.projects.map((p) => p.name)).toEqual(['收件箱']);
   });
 
   it('recovers a durable idempotency key after a save failure without creating twice', async () => {

@@ -114,6 +114,7 @@ describe('task creation order', () => {
       analyticsStartedAt: 0,
       navigationOrder: [],
       hiddenNavigationItems: [],
+      trashRetentionDays: 30,
       language: 'en',
       updatedAt: 0,
     };

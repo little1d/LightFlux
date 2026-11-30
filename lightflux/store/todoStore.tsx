@@ -15,6 +15,8 @@ import {
 } from '../services/todoStorage';
 import {
   DEFAULT_HIDDEN_NAVIGATION_ITEM_IDS,
+  DEFAULT_TRASH_RETENTION_DAYS,
+  TrashRetentionDays,
   INBOX_PROJECT_ID,
   NAVIGATION_ITEM_IDS,
   Language,
@@ -51,6 +53,7 @@ import {
   reorderList,
   restoreTodoBranch,
   selectExpiredTrashIds,
+  trashRetentionMs,
   todoState,
 } from './todoDomain';
 import {
@@ -81,6 +84,7 @@ interface TodoStore {
   trashedMilestones: Milestone[];
   navigationOrder: NavigationItemId[];
   hiddenNavigationItems: OptionalNavigationItemId[];
+  trashRetentionDays: TrashRetentionDays;
   isHydrated: boolean;
   persistenceReady: boolean;
   persistenceErrorAt: number | null;
@@ -111,6 +115,7 @@ interface TodoStore {
   deleteProject: (id: string) => void;
   reorderProject: (id: string, targetIndex: number) => void;
   purgeExpiredTrash: () => void;
+  setTrashRetentionDays: (days: TrashRetentionDays) => void;
   addMilestone: (milestone: NewMilestone) => string | null;
   updateMilestone: (id: string, changes: MilestoneUpdate) => void;
   archiveMilestone: (id: string) => void;
@@ -145,6 +150,7 @@ export const persistedStoreSlice = (state: PersistedAppState) => ({
   ...milestoneState(state.milestones),
   navigationOrder: state.navigationOrder,
   hiddenNavigationItems: state.hiddenNavigationItems,
+  trashRetentionDays: state.trashRetentionDays,
 });
 
 let hydrationPromise: Promise<void> | null = null;
@@ -158,6 +164,7 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
   ...milestoneState([]),
   navigationOrder: [...NAVIGATION_ITEM_IDS],
   hiddenNavigationItems: [...DEFAULT_HIDDEN_NAVIGATION_ITEM_IDS],
+  trashRetentionDays: DEFAULT_TRASH_RETENTION_DAYS,
   isHydrated: false,
   persistenceReady: false,
   persistenceErrorAt: null,
@@ -639,15 +646,20 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
       };
     }),
 
-  // 永久删除已在垃圾桶停留满 30 天的任务与里程碑。被删任务的统计事件一并清理；
-  // 仍引用被删里程碑的任务把 milestoneId 置空。
+  // 永久删除在垃圾桶停留超过保留期的任务与里程碑；保留期为 null 时不清理。
+  // 被删任务的统计事件一并清理；仍引用被删里程碑的任务把 milestoneId 置空。
   purgeExpiredTrash: () =>
     set((state) => {
+      if (state.trashRetentionDays === null) {
+        return state;
+      }
       const now = Date.now();
-      const expiredTodoIds = selectExpiredTrashIds(state.allTodos, now);
+      const maxAge = trashRetentionMs(state.trashRetentionDays);
+      const expiredTodoIds = selectExpiredTrashIds(state.allTodos, now, maxAge);
       const expiredMilestoneIds = selectExpiredTrashIds(
         state.allMilestones,
         now,
+        maxAge,
       );
       if (expiredTodoIds.size === 0 && expiredMilestoneIds.size === 0) {
         return state;
@@ -671,6 +683,8 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
         ),
       };
     }),
+
+  setTrashRetentionDays: (days) => set({ trashRetentionDays: days }),
 
   addMilestone: (milestone) => {
     const title = milestone.title.trim();
@@ -845,6 +859,7 @@ export const persistedState = (state: TodoStore): PersistedAppState => ({
   language: state.language,
   navigationOrder: state.navigationOrder,
   hiddenNavigationItems: state.hiddenNavigationItems,
+  trashRetentionDays: state.trashRetentionDays,
   todos: state.allTodos,
   projects: state.projects,
   milestones: state.allMilestones,
@@ -908,6 +923,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
   const isHydrated = useTodoStore((state) => state.isHydrated);
   const persistenceReady = useTodoStore((state) => state.persistenceReady);
   const purgeExpiredTrash = useTodoStore((state) => state.purgeExpiredTrash);
+  const trashRetentionDays = useTodoStore((state) => state.trashRetentionDays);
 
   useEffect(() => {
     void hydrate();
@@ -964,6 +980,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
     language,
     persistenceReady,
     purgeExpiredTrash,
+    trashRetentionDays,
   ]);
 
   useEffect(() => {
@@ -993,6 +1010,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
     persistenceReady,
     taskEvents,
     localAutomation,
+    trashRetentionDays,
   ]);
 
   return children;

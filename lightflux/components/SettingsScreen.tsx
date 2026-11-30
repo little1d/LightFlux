@@ -12,8 +12,13 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { translations } from '../content';
+import { selectExpiredTrashIds, trashRetentionMs } from '../store/todoDomain';
 import { useTodoStore } from '../store/todoStore';
-import { Language } from '../types/todo';
+import {
+  Language,
+  TRASH_RETENTION_DAY_OPTIONS,
+  TrashRetentionDays,
+} from '../types/todo';
 import {
   OPTIONAL_NAVIGATION_ITEM_IDS,
   OptionalNavigationItemId,
@@ -25,7 +30,10 @@ import {
   SettingSelect,
 } from './settings/SettingsControls';
 import sharedStyles from './settings/styles';
+import { useConfirmation } from './ui/ConfirmationProvider';
 import IconButton from './ui/IconButton';
+
+type RetentionValue = 'never' | `${(typeof TRASH_RETENTION_DAY_OPTIONS)[number]}`;
 
 const SettingsScreen = ({
   hiddenNavigationItems,
@@ -54,12 +62,47 @@ const SettingsScreen = ({
   const [hoveredRow, setHoveredRow] = useState<string | null>(null);
   const language = useTodoStore((state) => state.language);
   const setLanguage = useTodoStore((state) => state.setLanguage);
+  const trashRetentionDays = useTodoStore((state) => state.trashRetentionDays);
+  const setTrashRetentionDays = useTodoStore(
+    (state) => state.setTrashRetentionDays,
+  );
+  const requestConfirmation = useConfirmation();
   const labels = translations[language];
   const desktopLabels = labels.desktop.settings;
   const languageOptions: SettingOption<Language>[] = [
     { label: labels.settings.chinese, value: 'zh' },
     { label: labels.settings.english, value: 'en' },
   ];
+  const retentionOptions: SettingOption<RetentionValue>[] = [
+    ...TRASH_RETENTION_DAY_OPTIONS.map((days) => ({
+      label: labels.settings.trashRetentionDays(days),
+      value: String(days) as RetentionValue,
+    })),
+    { label: labels.settings.trashRetentionNever, value: 'never' },
+  ];
+  const selectRetention = (value: RetentionValue) => {
+    const days: TrashRetentionDays =
+      value === 'never' ? null : (Number(value) as TrashRetentionDays);
+    if (days === trashRetentionDays) return;
+    // Shortening the window deletes items immediately, so say so first.
+    const store = useTodoStore.getState();
+    const expired =
+      days === null
+        ? 0
+        : selectExpiredTrashIds(store.allTodos, Date.now(), trashRetentionMs(days)).size +
+          selectExpiredTrashIds(store.allMilestones, Date.now(), trashRetentionMs(days)).size;
+    if (expired === 0) {
+      setTrashRetentionDays(days);
+      return;
+    }
+    requestConfirmation({
+      cancelText: labels.cancel,
+      confirmText: labels.settings.trashRetentionShrinkConfirm,
+      message: labels.settings.trashRetentionShrinkMessage(expired),
+      onConfirm: () => setTrashRetentionDays(days),
+      title: labels.settings.trashRetentionShrinkTitle,
+    });
+  };
   return (
     <View style={sharedStyles.screen}>
       <ExpoStatusBar style="dark" />
@@ -188,6 +231,29 @@ const SettingsScreen = ({
                   size={17}
                 />
               </Pressable>
+              <SettingRow
+                compact={compact}
+                description={labels.settings.trashRetentionDescription}
+                focused={focusedRow === 'trash-retention'}
+                stacked={stacked}
+                title={labels.settings.trashRetentionTitle}
+              >
+                <SettingSelect
+                  closeLabel={labels.cancel}
+                  compact={compact}
+                  onFocusChange={(focused) =>
+                    setFocusedRow(focused ? 'trash-retention' : null)
+                  }
+                  onSelect={selectRetention}
+                  options={retentionOptions}
+                  value={
+                    trashRetentionDays === null
+                      ? 'never'
+                      : (String(trashRetentionDays) as RetentionValue)
+                  }
+                  width={controlWidth}
+                />
+              </SettingRow>
             </View>
           </View>
 

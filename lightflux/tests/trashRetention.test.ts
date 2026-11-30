@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   TRASH_RETENTION_MS,
   selectExpiredTrashIds,
+  trashDaysRemaining,
 } from '../store/todoDomain';
+import { normalizeTrashRetentionDays } from '../types/todo';
 
 interface TrashItem {
   id: string;
@@ -41,5 +43,26 @@ describe('selectExpiredTrashIds', () => {
     expect(
       Array.from(selectExpiredTrashIds(items, now, 7 * DAY_MS)),
     ).toEqual(['a']);
+  });
+});
+
+describe('trashDaysRemaining', () => {
+  it('向上取整剩余天数，最后一天内返回 0，关闭自动清理时返回 null', () => {
+    expect(trashDaysRemaining(now, 30, now)).toBe(30);
+    expect(trashDaysRemaining(now - DAY_MS / 2, 30, now)).toBe(30);
+    expect(trashDaysRemaining(now - 29 * DAY_MS - 1, 30, now)).toBe(0);
+    expect(trashDaysRemaining(now - 40 * DAY_MS, 30, now)).toBe(0);
+    expect(trashDaysRemaining(now, null, now)).toBeNull();
+  });
+});
+
+describe('normalizeTrashRetentionDays', () => {
+  it('保留合法选项与「永不」，旧数据或非法值回落到 30 天', () => {
+    expect(normalizeTrashRetentionDays(7)).toBe(7);
+    expect(normalizeTrashRetentionDays(90)).toBe(90);
+    expect(normalizeTrashRetentionDays(null)).toBeNull();
+    expect(normalizeTrashRetentionDays(undefined)).toBe(30);
+    expect(normalizeTrashRetentionDays(14)).toBe(30);
+    expect(normalizeTrashRetentionDays('30')).toBe(30);
   });
 });

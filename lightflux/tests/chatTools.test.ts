@@ -14,6 +14,7 @@ const baseState = (): PersistedAppState => ({
   language: 'zh',
   navigationOrder: [...NAVIGATION_ITEM_IDS],
   hiddenNavigationItems: [],
+  trashRetentionDays: 30,
   todos: [],
   projects: [
     { id: 'inbox', name: '收件箱', color: '#8B7EFF', createdAt: 1, kind: 'inbox', sortOrder: 0 },
@@ -33,6 +34,33 @@ const task = (id: string, title: string, projectId = 'inbox'): Todo => ({
 });
 
 describe('Xiaoguang task tool preparation', () => {
+  it('previews a new project without writing and rejects duplicate names', () => {
+    const state = baseState();
+    const preview = prepareChatTool(state, record('create_project', { name: '读书', color: '#eea45e' }));
+    expect(state.projects).toHaveLength(2);
+    expect(preview).toMatchObject({
+      kind: 'write', action: 'project.create', total: 1,
+      rows: [{ title: '读书', color: '#EEA45E' }],
+    });
+    expect(preview.request).toMatchObject({
+      method: 'POST', path: '/api/v1/workspaces/local/projects', body: { name: '读书', color: '#eea45e' },
+    });
+    expect(() => prepareChatTool(state, record('create_project', { name: '工作' })))
+      .toThrow('tool-duplicate-project');
+    expect(() => prepareChatTool(state, record('create_project', { name: 'x', color: 'violet' })))
+      .toThrow('tool-arguments');
+    expect(() => prepareChatTool(state, record('create_project', { name: 'x', kind: 'inbox' })))
+      .toThrow('tool-arguments');
+  });
+
+  it('only accepts the narrow project creation request', () => {
+    const base = { method: 'POST', path: '/api/v1/workspaces/local/projects', idempotencyKey: 'k' };
+    expect(validToolRequest({ ...base, body: { name: '读书' } })).toBe(true);
+    expect(validToolRequest({ ...base, body: { name: '读书', afterProjectId: 'work' } })).toBe(false);
+    expect(validToolRequest({ ...base, path: '/api/v1/workspaces/other/projects', body: { name: '读书' } })).toBe(false);
+    expect(validToolRequest({ ...base, body: { name: 'a'.repeat(101) } })).toBe(false);
+  });
+
   it('previews creation without writing and applies explicit Inbox/today defaults', () => {
     const state = baseState();
     const preview = prepareChatTool(state, record('create_task', { title: 'test' }));
@@ -127,8 +155,8 @@ describe('Xiaoguang task tool preparation', () => {
       body: { action: 'task.complete', expectedVersion: 10 },
     })).toBe(true);
     expect(validToolRequest({
-      method: 'POST', path: '/api/v1/workspaces/local/projects', idempotencyKey: 'forged',
-      body: { name: 'Unexpected' },
+      method: 'POST', path: '/api/v1/projects/work/mutations', idempotencyKey: 'forged',
+      body: { action: 'project.delete' },
     })).toBe(false);
   });
 });

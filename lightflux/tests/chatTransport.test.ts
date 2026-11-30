@@ -85,7 +85,7 @@ describe('custom provider transport', () => {
     const body = JSON.parse(fetch.mock.calls[0][1].body);
     expect(body.parallel_tool_calls).toBe(false);
     expect(body.tools.map((item: { function: { name: string } }) => item.function.name))
-      .toEqual(['search_tasks', 'list_projects', 'create_task', 'change_task']);
+      .toEqual(['search_tasks', 'list_projects', 'create_project', 'create_task', 'change_task']);
     expect(body.tools.at(-1).function.parameters.properties.action.enum).toContain('delete');
   });
 });

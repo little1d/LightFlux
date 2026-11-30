@@ -1,9 +1,9 @@
 import { ChatError } from '../agent/chat';
 import type { ChatToolRecord } from '../agent/chat';
-import { prepareChatTool, taskRow, validToolRequest } from '../agent/chatTools';
+import { prepareChatTool, projectRow, taskRow, validToolRequest } from '../agent/chatTools';
 import type { ToolPreview } from '../agent/chatTools';
 import { flushAppState, persistedState, persistedStoreSlice, useTodoStore } from '../store/todoStore';
-import type { Todo } from '../types/todo';
+import type { Project, Todo } from '../types/todo';
 import { executeLocalRequest, stateFingerprint } from './localWorkspace';
 
 function workspace() {
@@ -37,6 +37,13 @@ export async function executeChatTool(record: ChatToolRecord, preview: ToolPrevi
   catch { throw new ChatError('tool-save-failed'); }
   const mutationId = String(transaction.result.mutationId);
   const undone = !!transaction.state.localAutomation?.mutations.find((m) => m.id === mutationId)?.undoneAt;
+  const project = transaction.result.project as Project | undefined;
+  if (project) {
+    return {
+      mutationId,
+      output: JSON.stringify({ ok: true, undone, project: projectRow(project), mutationId }),
+    };
+  }
   const task = transaction.result.task as Todo;
   return {
     mutationId,

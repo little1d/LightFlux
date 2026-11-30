@@ -76,7 +76,7 @@ const zhTools = {
   none: '无优先级', low: '低优先级', medium: '中优先级', high: '高优先级',
   active: '未完成', completed: '已完成', trash: '回收站',
   actions: {
-    search_tasks: '查询任务', list_projects: '查询项目', 'task.create': '创建任务',
+    search_tasks: '查询任务', list_projects: '查询项目', 'project.create': '新建项目', 'task.create': '创建任务',
     'task.update': '修改任务', 'task.complete': '完成任务', 'task.reopen': '重新打开任务',
     'task.trash': '移入回收站', 'task.restore': '恢复任务', 'task.delete': '永久删除任务',
   } as Record<string, string>,
@@ -93,7 +93,7 @@ const enTools: ChatToolContent = {
   none: 'No priority', low: 'Low priority', medium: 'Medium priority', high: 'High priority',
   active: 'Active', completed: 'Completed', trash: 'Trash',
   actions: {
-    search_tasks: 'Find tasks', list_projects: 'List projects', 'task.create': 'Create task',
+    search_tasks: 'Find tasks', list_projects: 'List projects', 'project.create': 'Create project', 'task.create': 'Create task',
     'task.update': 'Update task', 'task.complete': 'Complete task', 'task.reopen': 'Reopen task',
     'task.trash': 'Move to Trash', 'task.restore': 'Restore task', 'task.delete': 'Delete permanently',
   },
@@ -126,6 +126,7 @@ const errors: Record<string, [string, string]> = {
   'tool-unsupported': ['当前不支持模型请求的这项操作。', 'The requested model action is not supported.'],
   'tool-multiple': ['一次只能处理一个任务操作，请让小光分步执行。', 'Only one task action can be handled at a time. Ask Xiaoguang to proceed step by step.'],
   'tool-ambiguous': ['找到多个同名项目或任务，请补充项目、日期或任务 ID。', 'Multiple matching projects or tasks were found. Add a project, date, or task ID.'],
+  'tool-duplicate-project': ['已经有同名项目了，可以直接在它下面建任务，或换个名字。', 'A project with that name already exists. Use it, or pick another name.'],
   'tool-not-found': ['没有找到对应的项目或任务，请先查询确认。', 'The matching project or task was not found. Search first to confirm it.'],
   'tool-conflict': ['任务数据已发生变化，请取消后重新发起操作。', 'Task data changed. Cancel this action and request it again.'],
   'tool-workspace': ['本地任务数据尚未就绪，请稍后重试。', 'Local task data is not ready. Try again shortly.'],

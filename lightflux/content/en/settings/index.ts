@@ -19,4 +19,12 @@ export const settings: Translation['settings'] = {
   dataTitle: 'Data and statistics',
   statisticsTitle: 'Statistics',
   visibleViewsTitle: 'Visible views',
+  trashRetentionTitle: 'Empty trash automatically',
+  trashRetentionDescription: 'Tasks and milestones older than this are deleted forever',
+  trashRetentionDays: (days) => `After ${days} days`,
+  trashRetentionNever: 'Never',
+  trashRetentionShrinkTitle: 'Shorten retention?',
+  trashRetentionShrinkMessage: (count) =>
+    `${count} ${count === 1 ? 'item is' : 'items are'} already past the new limit and will be deleted forever now.`,
+  trashRetentionShrinkConfirm: 'Shorten and delete',
 };

@@ -1,7 +1,22 @@
 import { Todo } from '../types/todo';
 
-// 垃圾桶中的任务/里程碑默认保留 30 天，超期后由应用启动与定时任务永久删除。
-export const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+export const trashRetentionMs = (days: number) => days * DAY_MS;
+
+// 垃圾桶中的任务/里程碑默认保留 30 天（可在设置中调整），超期后由应用启动与
+// 定时任务永久删除。
+export const TRASH_RETENTION_MS = trashRetentionMs(30);
+
+// 距离自动删除还剩几天，向上取整；不足一天返回 0。保留期为 null 时返回 null。
+export const trashDaysRemaining = (
+  trashedAt: number,
+  days: number | null,
+  now: number,
+): number | null => {
+  if (days === null) return null;
+  const remaining = trashedAt + trashRetentionMs(days) - now;
+  return remaining <= DAY_MS ? 0 : Math.ceil(remaining / DAY_MS);
+};
 
 // 选出在 now 时刻已在垃圾桶停留超过 maxAge 的实体 id。任务与里程碑共用。
 export const selectExpiredTrashIds = <

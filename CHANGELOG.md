@@ -5,6 +5,14 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+### Added
+
+- Xiaoguang can create projects. Like other actions, it shows a preview, waits
+  for your confirmation, and can be undone.
+- Choose how long items stay in the trash (7, 30 or 90 days, or never) in
+  Settings. The trash now says when items are deleted, and shows the days left
+  for each item.
+
 ## [1.1.5] - 2026-11-17
 
 ### Fixed

@@ -61,6 +61,13 @@ export interface Translation {
     dataTitle: string;
     statisticsTitle: string;
     visibleViewsTitle: string;
+    trashRetentionTitle: string;
+    trashRetentionDescription: string;
+    trashRetentionDays: (days: number) => string;
+    trashRetentionNever: string;
+    trashRetentionShrinkTitle: string;
+    trashRetentionShrinkMessage: (count: number) => string;
+    trashRetentionShrinkConfirm: string;
   };
   desktop: {
     newVersionAvailable: (version: string) => string;
@@ -485,5 +492,9 @@ export interface Translation {
     milestonesSection: string;
     deleteMilestoneForeverTitle: string;
     deleteMilestoneForeverMessage: string;
+    retentionNotice: (days: number) => string;
+    retentionOff: string;
+    daysLeft: (days: number) => string;
+    deletingSoon: string;
   };
 }

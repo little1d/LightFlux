@@ -57,8 +57,9 @@ function ChatToolCardImpl({ tool, conversationId, messageId, language }: {
   if (tool.output && ['done', 'undone'].includes(tool.status)) {
     try {
       const output = JSON.parse(tool.output);
-      if (output.task && typeof output.task.id === 'string' && typeof output.task.title === 'string') {
-        receipt = output.task;
+      const created = output.task ?? output.project;
+      if (created && typeof created.id === 'string' && typeof created.title === 'string') {
+        receipt = created;
       }
       const rows = output.tasks ?? output.projects;
       if (Array.isArray(rows) && Number.isSafeInteger(output.total) && output.total >= 0) {

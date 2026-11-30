@@ -2,7 +2,7 @@ import { ChatError } from './chatError';
 import type { ChatToolCall, ChatToolRecord } from './chat';
 import { executeLocalRequest, stateFingerprint } from '../services/localWorkspace';
 import type { LocalRequest } from '../services/localWorkspace';
-import type { PersistedAppState, Todo } from '../types/todo';
+import type { PersistedAppState, Project, Todo } from '../types/todo';
 import { todayKey } from '../utils/date';
 
 const string = (description: string) => ({ type: 'string', description });
@@ -34,6 +34,10 @@ export const CHAT_TOOLS = [
   tool('list_projects', 'List local project names and IDs, with user approval before sharing.', {
     query: string('Project name substring. Omit for all projects.'),
   }),
+  tool('create_project', 'Propose one new project. Does not execute until the user confirms the preview. Check list_projects first so you do not create a duplicate name.', {
+    name: string('Project name, 1–100 characters.'),
+    color: { type: 'string', pattern: '^#[0-9A-Fa-f]{6}$', description: 'Optional hex color like #8B7EFF. Omit to use the next palette color.' },
+  }, ['name']),
   tool('create_task', 'Propose one task. Does not execute until the user confirms the preview. Defaults: Inbox, today, no priority.', fields, ['title']),
   tool('change_task', 'Propose a task change. Exact ID or unique exact title required; ask the user to disambiguate duplicate titles. Project moves, trash, restore, and permanent deletion also affect descendants as shown in preview. Permanent deletion always requires explicit user confirmation.', {
     task: string('Exact task ID or title.'),
@@ -72,6 +76,12 @@ function validateFields(args: Record<string, unknown>) {
     throw new ChatError('tool-arguments');
   }
 }
+function validateProjectFields(args: Record<string, unknown>) {
+  text(args.name, 100);
+  if (args.color !== undefined && (typeof args.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(args.color))) {
+    throw new ChatError('tool-arguments');
+  }
+}
 export function toolArguments(call: ChatToolCall): Record<string, unknown> {
   try {
     if (call.arguments.length > 16_000) throw new Error();
@@ -82,11 +92,13 @@ export function toolArguments(call: ChatToolCall): Record<string, unknown> {
       list_projects: ['query'],
       create_task: Object.keys(fields),
       change_task: ['task', 'action', ...Object.keys(fields)],
+      create_project: ['name', 'color'],
     };
     if (!allowed[call.name]) throw new ChatError('tool-unsupported');
     keys(args, allowed[call.name]);
     validateFields(args);
     if (call.name === 'create_task') text(args.title);
+    if (call.name === 'create_project') validateProjectFields(args);
     if (call.name === 'change_task') {
       text(args.task);
       if (!taskActions.includes(String(args.action) as (typeof taskActions)[number])) throw new Error();
@@ -110,7 +122,10 @@ export function validToolRequest(value: unknown): value is LocalRequest {
     text(value.idempotencyKey, 200);
     const path = text(value.path);
     const body = value.body;
-    if (/^\/api\/v1\/projects\/[^/]+\/tasks$/.test(path)) {
+    if (path === '/api/v1/workspaces/local/projects') {
+      keys(body, ['name', 'color']);
+      validateProjectFields(body);
+    } else if (/^\/api\/v1\/projects\/[^/]+\/tasks$/.test(path)) {
       keys(body, ['title', 'scheduledDate', 'scheduledTime', 'priority']);
       text(body.title);
       text(body.scheduledDate);
@@ -138,6 +153,7 @@ export interface ToolRow {
   priority?: string;
   completed?: boolean;
   trashed?: boolean;
+  color?: string;
 }
 export interface ToolPreview {
   kind: 'read' | 'write';
@@ -154,6 +170,7 @@ export const taskRow = (task: Todo, state: PersistedAppState): ToolRow => ({
   id: task.id, title: task.title, project: state.projects.find((p) => p.id === task.projectId)?.name ?? task.projectId,
   scheduledDate: task.scheduledDate, scheduledTime: task.scheduledTime, priority: task.priority, completed: task.completed, trashed: task.trashedAt !== null,
 });
+export const projectRow = (project: Project): ToolRow => ({ id: project.id, title: project.name, color: project.color });
 const resolve = <T extends { id: string }>(items: T[], value: unknown, label: (item: T) => string): T => {
   const name = text(value);
   const byId = items.find((item) => item.id === name);
@@ -190,7 +207,17 @@ export function prepareChatTool(state: PersistedAppState, record: ChatToolRecord
     if (args.scheduledTime !== undefined) {
       changes.scheduledTime = args.scheduledTime;
     }
-    if (record.call.name === 'create_task') {
+    if (record.call.name === 'create_project') {
+      const name = String(args.name).trim();
+      if (state.projects.some((p) => p.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+        throw new ChatError('tool-duplicate-project');
+      }
+      request = {
+        method: 'POST', path: '/api/v1/workspaces/local/projects',
+        idempotencyKey: `xiaoguang-${crypto.randomUUID()}`,
+        body: { name, ...(args.color ? { color: String(args.color) } : {}) },
+      };
+    } else if (record.call.name === 'create_task') {
       request = {
         method: 'POST', path: `/api/v1/projects/${encodeURIComponent(projectId ?? 'inbox')}/tasks`,
         idempotencyKey: `xiaoguang-${crypto.randomUUID()}`,
@@ -210,6 +237,13 @@ export function prepareChatTool(state: PersistedAppState, record: ChatToolRecord
   if (!validToolRequest(request)) throw new ChatError('tool-arguments');
   try {
     const proposed = executeLocalRequest(state, request, { actorId: 'xiaoguang' });
+    if (request.path === '/api/v1/workspaces/local/projects') {
+      const created = proposed.state.projects.filter((p) => !state.projects.some((old) => old.id === p.id));
+      return {
+        kind: 'write', action: 'project.create', request, basis,
+        rows: created.map(projectRow), total: created.length,
+      };
+    }
     const action = String(request.body?.action ?? 'task.create');
     const affected = action === 'task.delete'
       ? state.todos.filter((old) => !proposed.state.todos.some((t) => t.id === old.id))

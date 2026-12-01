@@ -32,6 +32,7 @@ import {
   isRichTextDocument,
 } from '../utils/richText';
 import { isTaskTime, normalizeTaskTime } from '../utils/taskTime';
+import { DEFAULT_PROJECT_COLOR } from '../theme/palette';
 import { deriveStateUpdatedAt } from './appStateMerge';
 import { isLocalAutomation } from './localWorkspace';
 import {
@@ -291,7 +292,7 @@ const normalizeMilestone = (value: unknown): Milestone | null => {
       typeof milestone.color === 'string' &&
       /^#[0-9a-f]{6}$/i.test(milestone.color)
         ? milestone.color
-        : '#8B7EFF',
+        : DEFAULT_PROJECT_COLOR,
     pinned: milestone.pinned === true,
     archivedAt:
       typeof milestone.archivedAt === 'number'
@@ -383,7 +384,7 @@ export const parsePersistedAppState = (
       normalizedProjects.find((project) => project.kind === 'inbox') ?? {
         id: INBOX_PROJECT_ID,
         name: language === 'en' ? 'Inbox' : '收件箱',
-        color: '#8B7EFF',
+        color: DEFAULT_PROJECT_COLOR,
         createdAt: migrationTimestamp,
         kind: 'inbox' as const,
         sortOrder: 0,

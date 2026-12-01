@@ -856,8 +856,9 @@ export const mutateMilestoneState = ({
   return milestone;
 };
 
+export const DEFAULT_PROJECT_COLOR = '#8B7EFF';
 export const PROJECT_COLORS = [
-  '#8B7EFF',
+  DEFAULT_PROJECT_COLOR,
   '#55B9A5',
   '#EEA45E',
   '#6EA7E8',

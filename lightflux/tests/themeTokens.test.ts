@@ -5,7 +5,7 @@ import { colorTokens, shadowTokens, themeCss } from '../theme/tokens';
 
 // Interface color comes only from theme tokens, so light and dark mode stay
 // one table rather than two codebases. User data colors (Project and Milestone
-// swatches) are the exception and are listed here explicitly.
+// swatches) live in `theme/palette.ts`; the few derived exceptions are listed.
 // Vite inlines every interface source file as text at test time.
 const SOURCES = import.meta.glob<string>(
   [
@@ -16,11 +16,6 @@ const SOURCES = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?raw' },
 );
 const ALLOWED: Record<string, RegExp[]> = {
-  // Fallback swatch for a task whose Project has no stored color.
-  'components/CalendarScreen.tsx': [/\?\? '#8B7EFF'/],
-  'components/calendar/CalendarDay.tsx': [/\?\? '#8B7EFF'/],
-  // Milestone swatch choices are stored with the milestone.
-  'components/milestones/MilestoneEditorCard.tsx': [/^const COLORS = \[/],
   // Derives a tint from a stored Project color.
   'components/projects/projectProgressStats.ts': [/return `rgba\(/],
 };

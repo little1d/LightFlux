@@ -25,6 +25,7 @@ import CircleNavButton from './calendar/CircleNavButton';
 import MobileQuickAddButton from './tasks/MobileQuickAddButton';
 import { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { color, shadow } from '../theme';
+import { DEFAULT_PROJECT_COLOR } from '../theme/palette';
 
 const CalendarScreen = ({
   onAddTask,
@@ -266,7 +267,8 @@ const CalendarScreen = ({
                   <CalendarTask
                     childCount={childCountByParent.get(todo.id) ?? 0}
                     color={
-                      projectColors.get(todo.projectId ?? '') ?? '#8B7EFF'
+                      projectColors.get(todo.projectId ?? '') ??
+                      DEFAULT_PROJECT_COLOR
                     }
                     editLabel={labels.editor.title}
                     hovered={hoveredTask === todo.id}

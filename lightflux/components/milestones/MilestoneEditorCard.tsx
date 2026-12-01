@@ -24,8 +24,8 @@ import SectionLabel from './fields/SectionLabel';
 import Segment from './fields/Segment';
 import SelectField from './fields/SelectField';
 import { color, shadow } from '../../theme';
+import { MILESTONE_COLORS as COLORS } from '../../theme/palette';
 
-const COLORS = ['#F28B82', '#F2A65A', '#55B9A5', '#6D8DF5', '#8B7EFF'];
 const REMINDERS = [0, 1, 3, 7, 30];
 const TYPE_ICONS: Record<
   MilestoneType,

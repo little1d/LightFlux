@@ -26,16 +26,10 @@ import {
   isMilestoneOperation,
   milestoneOperationRisk,
 } from './milestoneCommandExecutor';
+import { DEFAULT_PROJECT_COLOR, nextProjectColor } from '../theme/palette';
 
 const MAX_OPERATIONS = 50;
 const MAX_TITLE_LENGTH = 160;
-const PROJECT_COLORS = [
-  '#8B7EFF',
-  '#55B9A5',
-  '#EEA45E',
-  '#6EA7E8',
-  '#DD7C91',
-];
 const PRIORITIES = new Set<TodoPriority>([
   'none',
   'high',
@@ -199,7 +193,7 @@ const withInboxProject = (projects: Project[]): Project[] =>
         {
           id: INBOX_PROJECT_ID,
           name: 'Inbox',
-          color: '#8B7EFF',
+          color: DEFAULT_PROJECT_COLOR,
           createdAt: 0,
           kind: 'inbox',
           sortOrder: 0,
@@ -712,7 +706,7 @@ const applyProjectCreate = (
     fail('invalid-operation', 'Project ID already exists.', operation.operationId);
   }
   const name = normalizedTitle(operation.name, operation.operationId);
-  const color = operation.color ?? PROJECT_COLORS[state.projects.length % PROJECT_COLORS.length];
+  const color = operation.color ?? nextProjectColor(state.projects.length);
   if (!/^#[0-9a-f]{6}$/i.test(color)) {
     fail('invalid-operation', 'Invalid project color.', operation.operationId);
   }

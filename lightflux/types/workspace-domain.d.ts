@@ -24,4 +24,6 @@ declare module "@lightflux/domain" {
     message: string,
     details?: object,
   ): Error & { status: number };
+  export const DEFAULT_PROJECT_COLOR: string;
+  export const PROJECT_COLORS: string[];
 }

@@ -1,27 +1,28 @@
 import { Milestone, MilestoneType } from '../types/todo';
+import { MILESTONE_TYPE_COLORS } from '../theme/palette';
 
 export const MILESTONE_TYPE_THEME: Record<
   MilestoneType,
   { color: string; icon: string }
 > = {
   anniversary: {
-    color: '#F28B82',
+    color: MILESTONE_TYPE_COLORS.anniversary,
     icon: 'heart-outline',
   },
   countdown: {
-    color: '#6D8DF5',
+    color: MILESTONE_TYPE_COLORS.countdown,
     icon: 'hourglass-outline',
   },
   birthday: {
-    color: '#F2A65A',
+    color: MILESTONE_TYPE_COLORS.birthday,
     icon: 'gift-outline',
   },
   holiday: {
-    color: '#55B9A5',
+    color: MILESTONE_TYPE_COLORS.holiday,
     icon: 'balloon-outline',
   },
   custom: {
-    color: '#8B7EFF',
+    color: MILESTONE_TYPE_COLORS.custom,
     icon: 'sparkles-outline',
   },
 };

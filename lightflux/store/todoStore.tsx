@@ -63,14 +63,7 @@ import {
   createTaskEvent,
   deriveTaskEventsFromTodoDiff,
 } from './taskEventDomain';
-
-const PROJECT_COLORS = [
-  '#8B7EFF',
-  '#55B9A5',
-  '#EEA45E',
-  '#6EA7E8',
-  '#DD7C91',
-];
+import { DEFAULT_PROJECT_COLOR, nextProjectColor } from '../theme/palette';
 
 interface TodoStore {
   localAutomation?: PersistedAppState['localAutomation'];
@@ -142,7 +135,7 @@ const createInboxProject = (
 ): Project => ({
   id: INBOX_PROJECT_ID,
   name: language === 'en' ? 'Inbox' : '收件箱',
-  color: '#8B7EFF',
+  color: DEFAULT_PROJECT_COLOR,
   createdAt: timestamp,
   kind: 'inbox',
   sortOrder: 0,
@@ -531,8 +524,7 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
       const newProject: Project = {
         id,
         name: name.trim(),
-        color:
-          PROJECT_COLORS[state.projects.length % PROJECT_COLORS.length],
+        color: nextProjectColor(state.projects.length),
         createdAt: Date.now(),
         kind: 'standard',
         sortOrder:

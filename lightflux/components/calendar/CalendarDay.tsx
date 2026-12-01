@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Language, Todo } from '../../types/todo';
 import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
 import { color } from '../../theme';
+import { DEFAULT_PROJECT_COLOR } from '../../theme/palette';
 
 export interface CalendarDayProps {
   currentMonth: number;
@@ -84,7 +85,8 @@ const CalendarDay = ({
                     styles.dayTaskDot,
                     {
                       backgroundColor:
-                        projectColors.get(todo.projectId ?? '') ?? '#8B7EFF',
+                        projectColors.get(todo.projectId ?? '') ??
+                        DEFAULT_PROJECT_COLOR,
                     },
                   ]}
                 />
@@ -110,7 +112,8 @@ const CalendarDay = ({
                 styles.compactDot,
                 {
                   backgroundColor:
-                    projectColors.get(todo.projectId ?? '') ?? '#8B7EFF',
+                    projectColors.get(todo.projectId ?? '') ??
+                    DEFAULT_PROJECT_COLOR,
                 },
               ]}
             />

@@ -5,6 +5,7 @@ import {
   Project,
   Todo,
 } from '../types/todo';
+import { DEFAULT_PROJECT_COLOR } from '../theme/palette';
 
 export const deriveStateUpdatedAt = (
   todos: Todo[],
@@ -151,7 +152,7 @@ export const mergeConcurrentAppStates = (
           base?.projects.find((project) => project.kind === 'inbox') ?? {
             id: INBOX_PROJECT_ID,
             name: localState.language === 'en' ? 'Inbox' : '收件箱',
-            color: '#8B7EFF',
+            color: DEFAULT_PROJECT_COLOR,
             createdAt: Math.min(localUpdatedAt, remoteUpdatedAt),
             kind: 'inbox',
             sortOrder: 0,

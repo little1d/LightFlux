@@ -158,6 +158,10 @@ cargo test --manifest-path lightflux/src-tauri/Cargo.toml
 
 - Route destructive actions through the shared in-app confirmation provider;
   browser-native `confirm()` is not reliable in WebView builds.
+- React Native Web 0.21 does not forward `checked`/`selected` from
+  `accessibilityState` to the DOM, and only activates Space on `role="button"`.
+  Controls with `switch` or `tab` roles must also set `aria-checked` /
+  `aria-selected` and handle Space in `onKeyDown`.
 - Web popovers use a `document.body` portal and viewport-fixed positioning
   above modal hosts. Native menus measure their trigger or intentionally use a
   bottom sheet. Composite rows must not nest interactive HTML buttons.

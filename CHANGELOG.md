@@ -5,6 +5,17 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+### Changed
+
+- Settings has a new layout: a grouped navigation on the left with a search
+  field, and one page at a time on the right — Profile, General, Data & backup,
+  and on desktop CLI & agents, Software update, and Dock & window. On narrow
+  windows and in the slide-over panel the list opens one page at a time, with a
+  back button.
+- Switches are clearer: when off they show a tinted track instead of a thin
+  outline, the thumb slides between states, and keyboard focus draws a ring.
+  Space or Enter toggles them, and screen readers now announce on/off.
+
 ## [1.1.6] - 2026-12-01
 
 ### Added

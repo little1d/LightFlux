@@ -81,6 +81,12 @@ export interface Translation {
     trashRetentionShrinkTitle: string;
     trashRetentionShrinkMessage: (count: number) => string;
     trashRetentionShrinkConfirm: string;
+    /** Settings navigation: group headings, page names, and search. */
+    groups: Record<'personal' | 'app' | 'desktop', string>;
+    pages: Record<'profile' | 'general' | 'data' | 'cli' | 'updates' | 'dock', string>;
+    searchPlaceholder: string;
+    searchEmpty: string;
+    back: string;
   };
   desktop: {
     newVersionAvailable: (version: string) => string;

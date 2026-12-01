@@ -44,4 +44,20 @@ export const settings: Translation['settings'] = {
   trashRetentionShrinkMessage: (count) =>
     `${count} ${count === 1 ? 'item is' : 'items are'} already past the new limit and will be deleted forever now.`,
   trashRetentionShrinkConfirm: 'Shorten and delete',
+  groups: {
+    personal: 'Personal',
+    app: 'App',
+    desktop: 'Desktop',
+  },
+  pages: {
+    profile: 'Profile',
+    general: 'General',
+    data: 'Data & backup',
+    cli: 'CLI & agents',
+    updates: 'Software update',
+    dock: 'Dock & window',
+  },
+  searchPlaceholder: 'Search settings',
+  searchEmpty: 'No matching settings',
+  back: 'Back to settings',
 };

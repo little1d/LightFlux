@@ -80,6 +80,24 @@ html, body { overscroll-behavior: none; }
   [data-lf-button], [data-lf-button]::after { transition: none; }
   [data-lf-button]::after { display: none; }
 }
+/*
+ * Settings switch (components/settings/SettingsSwitch.tsx): the track fades
+ * between colors and the thumb slides with a slight overshoot. Keyboard focus
+ * draws a ring as a box-shadow so it never shifts the thumb.
+ */
+[data-lf-switch] {
+  cursor: pointer;
+  outline: none !important;
+  transition: background-color 180ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+[data-lf-switch]:focus-visible { box-shadow: 0 0 0 3px var(--lf-focus); }
+[data-lf-switch] > div {
+  transition: transform 220ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+[data-lf-switch][aria-disabled="true"] { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  [data-lf-switch], [data-lf-switch] > div { transition: none; }
+}
 @keyframes lf-poem-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }

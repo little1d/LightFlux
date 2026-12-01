@@ -7,13 +7,13 @@ import {
   View,
 } from 'react-native';
 
-import { DockIconStyle } from '../../services/desktopRuntime';
 import MenuItem from '../ui/MenuItem';
 import MenuSurface, {
   MenuSurfacePosition,
 } from '../ui/MenuSurface';
 import styles from './styles';
 import { color } from '../../theme';
+import SettingsSwitch from './SettingsSwitch';
 
 export interface SettingOption<T extends string> {
   label: string;
@@ -183,54 +183,10 @@ export const SettingToggle = ({
   onFocusChange: (focused: boolean) => void;
   value: boolean;
 }) => (
-  <Pressable
-    accessibilityLabel={label}
-    accessibilityRole="switch"
-    accessibilityState={{ checked: value }}
-    onBlur={() => onFocusChange(false)}
-    onFocus={() => onFocusChange(true)}
-    onPress={() => onChange(!value)}
-    style={({ pressed }) => [
-      styles.toggle,
-      value && styles.toggleActive,
-      pressed && styles.controlPressed,
-    ]}
-  >
-    <View style={[styles.toggleThumb, value && styles.toggleThumbActive]} />
-  </Pressable>
-);
-
-export const DockIconPreview = ({
-  selected,
-  style,
-}: {
-  selected: boolean;
-  style: DockIconStyle;
-}) => (
-  <View
-    style={[
-      styles.dockIconPreview,
-      style === 'paper' && styles.dockIconPaper,
-      style === 'graphite' && styles.dockIconGraphite,
-      selected && styles.dockIconPreviewSelected,
-    ]}
-  >
-    <Ionicons
-      color={style === 'paper' ? color.dockFlux : color.dockPaper}
-      name="checkmark"
-      size={26}
-    />
-    <View
-      style={[
-        styles.dockIconLine,
-        style === 'paper' && styles.dockIconLinePaper,
-      ]}
-    />
-    <View
-      style={[
-        styles.dockIconDot,
-        style === 'paper' && styles.dockIconDotPaper,
-      ]}
-    />
-  </View>
+  <SettingsSwitch
+    label={label}
+    onChange={onChange}
+    onFocusChange={onFocusChange}
+    value={value}
+  />
 );

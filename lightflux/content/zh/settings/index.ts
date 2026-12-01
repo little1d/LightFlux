@@ -43,4 +43,20 @@ export const settings: Translation['settings'] = {
   trashRetentionShrinkTitle: '缩短保留期？',
   trashRetentionShrinkMessage: (count) => `垃圾桶里有 ${count} 项已超过新的保留期，会立即被永久删除。`,
   trashRetentionShrinkConfirm: '缩短并删除',
+  groups: {
+    personal: '个人',
+    app: '应用',
+    desktop: '桌面',
+  },
+  pages: {
+    profile: '个人资料',
+    general: '常规',
+    data: '数据与备份',
+    cli: 'CLI 与 Agent',
+    updates: '软件更新',
+    dock: 'Dock 与窗口',
+  },
+  searchPlaceholder: '搜索设置',
+  searchEmpty: '没有匹配的设置',
+  back: '返回设置',
 };

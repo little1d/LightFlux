@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import { translations } from '../../../content';
+import { useTodoStore } from '../../../store/todoStore';
+import { setAppearance, useAppearance } from '../../../theme';
+import type { Appearance } from '../../../theme';
+import { Language, OPTIONAL_NAVIGATION_ITEM_IDS } from '../../../types/todo';
+import { SettingsSection } from '../SettingsSection';
+import { SettingOption, SettingRow, SettingSelect } from '../SettingsControls';
+import SettingsSwitch from '../SettingsSwitch';
+import type { SettingsPageProps } from '../settingsPages';
+
+const GeneralPage = ({
+  compact,
+  controlWidth,
+  hiddenNavigationItems,
+  language,
+  onNavigationVisibilityChange,
+  stacked,
+}: SettingsPageProps) => {
+  const labels = translations[language];
+  const [focusedRow, setFocusedRow] = useState<string | null>(null);
+  const appearance = useAppearance();
+  const setLanguage = useTodoStore((state) => state.setLanguage);
+  const focus = (row: string) => (focused: boolean) =>
+    setFocusedRow(focused ? row : null);
+  const appearanceOptions: { label: string; value: Appearance }[] = [
+    { label: labels.settings.appearanceSystem, value: 'system' },
+    { label: labels.settings.appearanceLight, value: 'light' },
+    { label: labels.settings.appearanceDark, value: 'dark' },
+  ];
+  const languageOptions: SettingOption<Language>[] = [
+    { label: labels.settings.chinese, value: 'zh' },
+    { label: labels.settings.english, value: 'en' },
+  ];
+
+  return (
+    <>
+      <SettingsSection compact={compact}>
+        <SettingRow
+          compact={compact}
+          focused={focusedRow === 'language'}
+          stacked={stacked}
+          title={labels.settings.languageTitle}
+        >
+          <SettingSelect
+            closeLabel={labels.cancel}
+            compact={compact}
+            onFocusChange={focus('language')}
+            onSelect={setLanguage}
+            options={languageOptions}
+            value={language}
+            width={controlWidth}
+          />
+        </SettingRow>
+        <SettingRow
+          compact={compact}
+          focused={focusedRow === 'appearance'}
+          stacked={stacked}
+          title={labels.settings.appearanceTitle}
+        >
+          <SettingSelect
+            closeLabel={labels.cancel}
+            compact={compact}
+            onFocusChange={focus('appearance')}
+            onSelect={setAppearance}
+            options={appearanceOptions}
+            value={appearance}
+            width={controlWidth}
+          />
+        </SettingRow>
+      </SettingsSection>
+
+      <SettingsSection
+        compact={compact}
+        title={labels.settings.visibleViewsTitle}
+      >
+        {OPTIONAL_NAVIGATION_ITEM_IDS.map((id) => {
+          const visible = !hiddenNavigationItems.includes(id);
+          return (
+            <SettingRow
+              compact={compact}
+              focused={focusedRow === `view-${id}`}
+              key={id}
+              stacked={false}
+              title={labels.navigation[id]}
+            >
+              <SettingsSwitch
+                label={labels.navigation[id]}
+                onChange={(next) => onNavigationVisibilityChange(id, next)}
+                onFocusChange={focus(`view-${id}`)}
+                size={compact ? 'compact' : 'default'}
+                value={visible}
+              />
+            </SettingRow>
+          );
+        })}
+      </SettingsSection>
+    </>
+  );
+};
+
+export default GeneralPage;

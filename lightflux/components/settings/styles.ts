@@ -2,48 +2,6 @@ import { StyleSheet } from 'react-native';
 import { color, shadow } from '../../theme';
 
 const styles = StyleSheet.create({
-  screen: {
-    backgroundColor: color.surfaceSunken,
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-  },
-  scroll: {
-    alignSelf: 'center',
-    maxWidth: 1040,
-    width: '100%',
-  },
-  content: {
-    paddingBottom: 24,
-    paddingHorizontal: 20,
-  },
-  contentCompact: {
-    paddingBottom: 22,
-    paddingHorizontal: 18,
-  },
-  header: {
-    paddingBottom: 12,
-    paddingTop: 14,
-  },
-  headerCompact: {
-    paddingBottom: 10,
-    paddingTop: 8,
-  },
-  headerWithAction: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  title: {
-    color: color.textPrimary,
-    fontSize: 22,
-    fontWeight: '600',
-  },
-  titleCompact: {
-    fontSize: 18,
-    fontWeight: '600',
-  },
   section: {
     marginBottom: 16,
   },
@@ -178,40 +136,6 @@ const styles = StyleSheet.create({
   controlPressed: {
     opacity: 0.76,
     transform: [{ scale: 0.98 }],
-  },
-  toggle: {
-    backgroundColor: color.textQuaternary,
-    borderColor: color.borderStrong,
-    borderRadius: 12,
-    borderWidth: 1,
-    height: 24,
-    justifyContent: 'center',
-    paddingHorizontal: 2,
-    width: 44,
-  },
-  toggleActive: {
-    backgroundColor: color.accent,
-    borderColor: color.accent,
-  },
-  toggleCompact: {
-    borderRadius: 11,
-    height: 22,
-    width: 40,
-  },
-  toggleThumb: {
-    backgroundColor: color.surfaceSolid,
-    borderRadius: 9,
-    height: 18,
-    ...shadow.card,
-    width: 18,
-  },
-  toggleThumbActive: {
-    alignSelf: 'flex-end',
-  },
-  toggleThumbCompact: {
-    borderRadius: 8,
-    height: 16,
-    width: 16,
   },
   linkRow: {
     alignItems: 'center',

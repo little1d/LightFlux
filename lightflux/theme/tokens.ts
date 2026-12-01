@@ -108,6 +108,13 @@ export const colorTokens = {
   'dock-mark': ['#CFC9FF', '#CFC9FF'],
   'dock-mark-paper': ['#AAA0F2', '#AAA0F2'],
 
+  // Switch track when off. Dark enough to read as a control on a card rather
+  // than as a hairline, and light enough that the white thumb still shows.
+  'switch-track': ['rgba(32,33,54,0.26)', 'rgba(255,255,255,0.24)'],
+  'switch-track-hover': ['rgba(32,33,54,0.36)', 'rgba(255,255,255,0.34)'],
+  // Thumb on the off state, so it stays visible on the tinted track.
+  'switch-thumb': ['#FFFFFF', '#F2F1F7'],
+
   focus: ['rgba(103,89,232,0.45)', 'rgba(167,155,255,0.55)'],
   'scrollbar-thumb': ['rgba(32,33,54,0.16)', 'rgba(255,255,255,0.16)'],
   'scrollbar-thumb-active': ['rgba(32,33,54,0.32)', 'rgba(255,255,255,0.30)'],
@@ -132,6 +139,11 @@ export const shadowTokens = {
   accentHover: [
     '0 8px 22px rgba(103,89,232,0.34), inset 0 1px 0 rgba(255,255,255,0.28)',
     '0 8px 24px rgba(123,108,240,0.46), inset 0 1px 0 rgba(255,255,255,0.22)',
+  ],
+  // A switch thumb: small, tight, always legible against both track states.
+  switchThumb: [
+    '0 1px 2px rgba(20,18,40,0.22), 0 1px 1px rgba(20,18,40,0.10)',
+    '0 1px 2px rgba(0,0,0,0.40), 0 1px 1px rgba(0,0,0,0.24)',
   ],
   none: ['none', 'none'],
 } as const satisfies Record<string, Pair>;

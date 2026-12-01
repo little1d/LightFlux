@@ -350,23 +350,19 @@ fn valid_history_tool(value: &Value) -> bool {
     let Some(status) = value["status"].as_str() else {
         return false;
     };
-    if !matches!(
+    matches!(
         status,
         "pending" | "confirmed" | "done" | "cancelled" | "undone"
-    ) || value
+    ) && !value
         .get("request")
         .is_some_and(|request| !valid_local_request(request))
-        || value
+        && !value
             .get("output")
             .is_some_and(|output| !output.as_str().is_some_and(|text| text.len() <= 100_000))
-        || value.get("mutationId").is_some_and(|id| !id.is_string())
-        || (status == "confirmed" && value.get("request").is_none())
-        || (matches!(status, "done" | "cancelled" | "undone")
+        && !value.get("mutationId").is_some_and(|id| !id.is_string())
+        && !(status == "confirmed" && value.get("request").is_none())
+        && !(matches!(status, "done" | "cancelled" | "undone")
             && !value.get("output").is_some_and(Value::is_string))
-    {
-        return false;
-    }
-    true
 }
 
 fn valid_request_body(body: &Value) -> bool {

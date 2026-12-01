@@ -62,11 +62,13 @@ jobs:
             patchelf
       - uses: dtolnay/rust-toolchain@stable
         with:
-          components: rustfmt
+          components: rustfmt, clippy
       - uses: swatinem/rust-cache@v2
         with:
           workspaces: lightflux/src-tauri -> target
       - name: Check formatting
         run: cargo fmt --manifest-path lightflux/src-tauri/Cargo.toml --check
+      - name: Lint
+        run: cargo clippy --manifest-path lightflux/src-tauri/Cargo.toml --all-targets -- -D warnings
       - name: Run Rust tests
         run: cargo test --manifest-path lightflux/src-tauri/Cargo.toml

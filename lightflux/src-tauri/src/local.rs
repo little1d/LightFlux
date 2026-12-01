@@ -99,12 +99,11 @@ pub fn start_api(app: &AppHandle) -> Result<(), String> {
                 } else {
                     serde_json::from_slice(&bytes)
                 };
-                if read.is_err() || bytes.len() > 16 * 1024 * 1024 || body.is_err() {
-                    ApiReply {
-                        status: 400,
-                        body: json!({"error": "Invalid JSON request."}),
-                    }
-                } else {
+                let body = match body {
+                    Ok(body) if read.is_ok() && bytes.len() <= 16 * 1024 * 1024 => Some(body),
+                    _ => None,
+                };
+                if let Some(body) = body {
                     let id = uuid::Uuid::new_v4().to_string();
                     let (sender, receiver) = mpsc::channel();
                     let api = app.state::<LocalApi>();
@@ -116,7 +115,7 @@ pub fn start_api(app: &AppHandle) -> Result<(), String> {
                             id: id.clone(),
                             method,
                             path,
-                            body: body.unwrap(),
+                            body,
                             idempotency_key,
                         },
                     );
@@ -125,6 +124,11 @@ pub fn start_api(app: &AppHandle) -> Result<(), String> {
                     });
                     api.pending.lock().unwrap().remove(&id);
                     reply
+                } else {
+                    ApiReply {
+                        status: 400,
+                        body: json!({"error": "Invalid JSON request."}),
+                    }
                 }
             };
             let response = tiny_http::Response::from_string(reply.body.to_string())

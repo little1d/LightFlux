@@ -612,6 +612,9 @@ fn network_error(error: reqwest::Error) -> String {
 }
 
 #[tauri::command]
+// Tauri forwards each command argument from the webview by name, so the
+// parameter list is the IPC contract rather than a style choice.
+#[allow(clippy::too_many_arguments)]
 pub async fn stream_chat(
     app: AppHandle,
     requests: State<'_, ChatRequests>,

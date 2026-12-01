@@ -3,7 +3,8 @@ FROM node:22-alpine
 WORKDIR /shared
 COPY shared/package.json shared/package-lock.json ./
 RUN npm ci --omit=dev
-COPY shared/workspace.mjs ./
+# The workspace rules are split into modules; workspace.mjs is the entry point.
+COPY shared/*.mjs ./
 
 WORKDIR /app
 COPY server/package.json server/package-lock.json ./

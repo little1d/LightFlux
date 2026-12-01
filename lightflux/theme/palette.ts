@@ -5,7 +5,7 @@
  * belong to the user's data and look the same in light and dark mode. This file
  * has no side effects so that store, agent and service code can import it.
  *
- * `PROJECT_COLORS` must match `PROJECT_COLORS` in `shared/workspace.mjs`;
+ * `PROJECT_COLORS` must match `PROJECT_COLORS` in `shared/projects.mjs`;
  * `tests/palette.test.ts` enforces that.
  */
 

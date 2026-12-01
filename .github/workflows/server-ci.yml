@@ -1,15 +1,7 @@
-name: Server CI
+name: Archived server CI (manual recovery only)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "server/**"
-      - ".github/workflows/server-ci.yml"
-  pull_request:
-    paths:
-      - "server/**"
-      - ".github/workflows/server-ci.yml"
+  workflow_dispatch:
 
 concurrency:
   group: server-ci-${{ github.ref }}

@@ -5,6 +5,8 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-12-02
+
 ### Changed
 
 - Settings has a new layout: a grouped navigation on the left with a search

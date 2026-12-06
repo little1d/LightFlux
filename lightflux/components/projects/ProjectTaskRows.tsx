@@ -17,7 +17,7 @@ import {
   useTaskContextMenu,
 } from '../tasks/useTaskContextMenu';
 import { Todo } from '../../types/todo';
-import { color } from '../../theme';
+import { color, shadow } from '../../theme';
 
 export const InlineTaskComposer = ({
   draft,
@@ -37,7 +37,14 @@ export const InlineTaskComposer = ({
   <View
     className={`${nested ? 'ml-6 min-h-[34px]' : 'min-h-[40px]'} my-0.5 flex-row items-center rounded-[10px] border px-2`}
     nativeID="inline-task-composer"
-    style={{ backgroundColor: color.accentSoft, borderColor: color.accentBorder }}
+    // The composer must not look like a selected row: it uses an input fill
+    // (solid surface) with the accent only on its border, so an open composer
+    // and the task open in the details pane never read as two selections.
+    style={{
+      backgroundColor: color.surfaceSolid,
+      borderColor: color.accentBorder,
+      ...shadow.card,
+    }}
     testID="lf-composer"
   >
     {nested ? (

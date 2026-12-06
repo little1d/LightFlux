@@ -193,7 +193,10 @@ const AppShell = () => {
   const usesDesktopLayout = width >= DESKTOP_LAYOUT_BREAKPOINT;
   const compactMobileHeight =
     !usesDesktopLayout && height < COMPACT_MOBILE_HEIGHT_BREAKPOINT;
-  const selectedTaskId = taskMenu?.todoId ?? selectedTask?.id ?? null;
+  // The highlight marks the task open in the details pane only. Letting an open
+  // context menu take over `selectedTaskId` moved the highlight off the task
+  // whose details were showing, so two rows could look selected in turn.
+  const selectedTaskId = selectedTask?.id ?? null;
   const availableDesktopWidth = width - DESKTOP_NAV_WIDTH;
   const maximumListWidth = Math.max(
     MIN_LIST_WIDTH,

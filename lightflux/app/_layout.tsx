@@ -372,6 +372,7 @@ const AppShell = () => {
     onOpenSearch: openSearch,
     onOpenSettings: () => changeView('settings'),
     onReset: resetOverlays,
+    onSwitchView: changeView,
   });
 
   useEffect(() => {

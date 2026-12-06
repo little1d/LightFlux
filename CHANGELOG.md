@@ -5,6 +5,24 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+### Added
+
+- Statistics is now in the sidebar instead of two levels deep in Settings. The
+  page opens with a one-line summary — what you finished, what is overdue, and
+  which project has the most waiting — and says so plainly when there is not
+  enough data yet.
+- `Command/Ctrl + 1–6` jump to Today, Projects, Calendar, Milestones, Xiaoguang
+  and Statistics.
+
+### Changed
+
+- The statistics chart now labels the axis with even whole numbers and sizes
+  itself to the window instead of a fixed height; weeks without data show a
+  faint baseline instead of a misleading stub.
+- The "more" button on a task row only appears when the row is hovered or
+  focused, so a list reads as titles first.
+- The empty Today screen offers a way forward: a button to open Projects.
+
 ## [1.1.7] - 2026-12-02
 
 ### Changed

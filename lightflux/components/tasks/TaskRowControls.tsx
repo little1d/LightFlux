@@ -88,7 +88,10 @@ export const TaskMoreButton = ({
   const narrow = width < DESKTOP_LAYOUT_BREAKPOINT;
 
   return (
-    <View style={styles.moreButtonPosition}>
+    <View
+      {...({ dataSet: { lfMore: '' } } as object)}
+      style={styles.moreButtonPosition}
+    >
       <IconButton
         icon={narrow ? 'options-outline' : 'ellipsis-horizontal'}
         label={label}

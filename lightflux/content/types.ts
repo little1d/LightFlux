@@ -299,6 +299,8 @@ export interface Translation {
   clearCompleted: string;
   emptyTitle: Record<TodoFilter, string>;
   emptyDescription: Record<TodoFilter, string>;
+  /** CTA in the empty Today state, pointing at Projects. */
+  emptyAction: string;
   deleteTask: string;
   deleteTitle: string;
   deleteMessage: string;

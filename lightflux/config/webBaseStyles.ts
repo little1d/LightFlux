@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 
 import { installTheme } from '../theme';
+import { DESKTOP_LAYOUT_BREAKPOINT } from './layout';
 
 // Premium cross-platform UI stack. Latin and CJK are paired so every desktop
 // platform resolves to its refined native faces:
@@ -101,6 +102,24 @@ html, body { overscroll-behavior: none; }
 @keyframes lf-poem-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+/*
+ * Task rows: the "more" button fades out at rest so a list of rows reads as
+ * titles, and comes back when the pointer or keyboard is on that row. The
+ * button keeps its space, so nothing shifts.
+ */
+@media (min-width: ${DESKTOP_LAYOUT_BREAKPOINT}px) {
+  [data-lf-task-row] [data-lf-more] {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  [data-lf-task-row]:hover [data-lf-more],
+  [data-lf-task-row]:focus-within [data-lf-more] {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lf-task-row] [data-lf-more] { transition: none; }
 }
 `;
 

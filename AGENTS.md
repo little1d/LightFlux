@@ -93,6 +93,9 @@ subdirectory overrides it for that subtree.
   Do not reintroduce a persistent search navigation item.
 - Match the existing compact, minimal visual language and reuse local
   components and tokens before adding new primitives.
+- Page titles go through `components/ui/PageHeader.tsx` and sizes come from
+  `theme/typography.ts`. Do not hand-roll a header row or introduce a new font
+  size for a heading; add a role to the scale instead.
 - Violet is the functional accent. Do not introduce default blue controls that
   conflict with the established palette.
 - Define hover, pressed, focus, disabled, loading, empty, error, and narrow

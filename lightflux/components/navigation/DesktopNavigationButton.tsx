@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import Tooltip from '../ui/Tooltip';
 import { color, shadow } from '../../theme';
@@ -11,14 +11,17 @@ interface DesktopNavigationButtonProps {
   isActive: boolean;
   label: string;
   onPress: () => void;
+  /** Show the name under the icon instead of relying on the tooltip alone. */
+  showLabel?: boolean;
 }
 
-/** One icon button in the desktop sidebar, with its tooltip. */
+/** One button in the desktop sidebar, with its label and tooltip. */
 const DesktopNavigationButton = ({
   icon,
   isActive,
   label,
   onPress,
+  showLabel = false,
 }: DesktopNavigationButtonProps) => {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -38,6 +41,7 @@ const DesktopNavigationButton = ({
         onPress={onPress}
         style={({ pressed }) => [
           styles.navigationButton,
+          showLabel && styles.navigationButtonWithLabel,
           isActive && styles.navigationButtonActive,
           hovered && !isActive && styles.navigationButtonHovered,
           focused && styles.navigationButtonFocused,
@@ -47,13 +51,25 @@ const DesktopNavigationButton = ({
         <Ionicons
           color={isActive ? color.accentText : hovered ? color.textSecondary : color.textTertiary}
           name={icon}
-          size={22}
+          size={showLabel ? 19 : 22}
         />
+        {showLabel ? (
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.label,
+              isActive && styles.labelActive,
+              hovered && !isActive && styles.labelHovered,
+            ]}
+          >
+            {label}
+          </Text>
+        ) : null}
       </Pressable>
       <Tooltip
         label={label}
         position="right"
-        visible={(hovered || focused) && !isActive}
+        visible={!showLabel && (hovered || focused) && !isActive}
       />
     </View>
   );
@@ -73,6 +89,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 48,
   },
+  navigationButtonWithLabel: {
+    height: 56,
+    width: 56,
+  },
   navigationButtonActive: {
     backgroundColor: color.accentSoftHover,
   },
@@ -87,6 +107,20 @@ const styles = StyleSheet.create({
   navigationButtonPressed: {
     opacity: 0.72,
     transform: [{ scale: 0.93 }],
+  },
+  label: {
+    color: color.textTertiary,
+    fontSize: 10,
+    fontWeight: '500',
+    marginTop: 2,
+    maxWidth: 56,
+  },
+  labelActive: {
+    color: color.accentText,
+    fontWeight: '600',
+  },
+  labelHovered: {
+    color: color.textSecondary,
   },
 });
 

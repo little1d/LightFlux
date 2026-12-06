@@ -29,6 +29,7 @@ interface DesktopSidebarProps {
   onOpenStatistics: () => void;
   onSelect: (id: NavigationView) => void;
   onUpdatePress: () => void;
+  showLabels: boolean;
   showUpdate: boolean;
   statisticsActive: boolean;
   statisticsLabel: string;
@@ -50,6 +51,7 @@ const DesktopSidebar = ({
   onOpenStatistics,
   onSelect,
   onUpdatePress,
+  showLabels,
   showUpdate,
   statisticsActive,
   statisticsLabel,
@@ -82,6 +84,7 @@ const DesktopSidebar = ({
             isActive={item.id === activeView}
             label={labels[item.id]}
             onPress={() => onSelect(item.id)}
+            showLabel={showLabels}
           />
         </DraggableNavigationItem>
       ))}
@@ -93,6 +96,7 @@ const DesktopSidebar = ({
           isActive={statisticsActive}
           label={statisticsLabel}
           onPress={onOpenStatistics}
+          showLabel={showLabels}
         />
       </View>
     </View>

@@ -524,6 +524,8 @@ const AppShell = () => {
           onOpenStatistics={() => changeView('statistics')}
           onSelect={selectNavigationView}
           onUpdatePress={() => setUpdateMenuOpen(true)}
+          // Names under the icons when the window is tall enough for them.
+          showLabels={height >= 620}
           showUpdate={showSidebarUpdate}
           statisticsActive={activeView === 'statistics'}
           statisticsLabel={labels.statistics.title}

@@ -5,6 +5,8 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-12-06
+
 ### Added
 
 - Statistics is now in the sidebar instead of two levels deep in Settings. The
@@ -13,15 +15,27 @@ written for people using LightFlux rather than for repository maintainers.
   enough data yet.
 - `Command/Ctrl + 1–6` jump to Today, Projects, Calendar, Milestones, Xiaoguang
   and Statistics.
+- On a tall window the sidebar shows each view's name under its icon, so the
+  rail no longer relies on hover tooltips alone.
 
 ### Changed
 
-- The statistics chart now labels the axis with even whole numbers and sizes
-  itself to the window instead of a fixed height; weeks without data show a
-  faint baseline instead of a misleading stub.
+- Every page title now sits on the same baseline and size, and stays visible on
+  narrow windows instead of disappearing. Calendar gained a title.
+- The statistics chart labels its axis with even whole numbers and follows the
+  window size; weeks without data show a faint baseline.
 - The "more" button on a task row only appears when the row is hovered or
   focused, so a list reads as titles first.
 - The empty Today screen offers a way forward: a button to open Projects.
+- Switching views fades the new page in briefly, and does nothing if the system
+  asks for reduced motion.
+
+### Fixed
+
+- Text that was hard to read is now above WCAG AA contrast in both themes:
+  success text on light backgrounds, and secondary metadata on dark cards.
+- The task composer and an open task no longer highlight at the same time, and
+  opening a task's menu no longer moves the highlight off the open task.
 
 ## [1.1.7] - 2026-12-02
 

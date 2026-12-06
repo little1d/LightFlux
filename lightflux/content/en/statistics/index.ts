@@ -52,4 +52,11 @@ export const statistics: Translation['statistics'] = {
   ],
   definition: 'Planned completion = completed planned tasks in the period ÷ all planned tasks in the period. Trashed tasks are excluded and aggregation stays local.',
   estimatedDefinition: 'This range includes migrated history. Older reopen and reschedule activity may be incomplete; events after the upgrade are recorded accurately.',
+  summaryCompleted: (count) => `${count} completed this period`,
+  summaryOnTrack: 'Nothing overdue right now',
+  summaryOverdue: (count) => `${count} overdue`,
+  summaryPressure: (project, pending) => `"${project}" has the most pending (${pending})`,
+  lowDataTitle: 'Not much data yet',
+  lowDataBody: 'Finish a few more tasks and patterns will appear here. See what is waiting in your projects.',
+  lowDataAction: 'Open projects',
 };

@@ -26,9 +26,12 @@ interface DesktopSidebarProps {
   onAccountPress: () => void;
   onDragStateChange: (state: NavigationDragState | null) => void;
   onMove: (id: NavigationView, targetIndex: number) => void;
+  onOpenStatistics: () => void;
   onSelect: (id: NavigationView) => void;
   onUpdatePress: () => void;
   showUpdate: boolean;
+  statisticsActive: boolean;
+  statisticsLabel: string;
   updateLabel: string;
   updateReady: boolean;
 }
@@ -44,9 +47,12 @@ const DesktopSidebar = ({
   onAccountPress,
   onDragStateChange,
   onMove,
+  onOpenStatistics,
   onSelect,
   onUpdatePress,
   showUpdate,
+  statisticsActive,
+  statisticsLabel,
   updateLabel,
   updateReady,
 }: DesktopSidebarProps) => (
@@ -79,6 +85,16 @@ const DesktopSidebar = ({
           />
         </DraggableNavigationItem>
       ))}
+      {/* Statistics is a fixed view rather than a reorderable navigation item,
+          so it sits apart from the draggable list. */}
+      <View style={styles.statisticsPosition}>
+        <DesktopNavigationButton
+          icon="stats-chart-outline"
+          isActive={statisticsActive}
+          label={statisticsLabel}
+          onPress={onOpenStatistics}
+        />
+      </View>
     </View>
     <View style={styles.agentButtonPosition}>
       {showUpdate ? (
@@ -115,6 +131,9 @@ const styles = StyleSheet.create({
   },
   desktopAccountPosition: {
     marginBottom: 28,
+  },
+  statisticsPosition: {
+    marginTop: 10,
   },
   agentButtonPosition: {
     alignItems: 'center',

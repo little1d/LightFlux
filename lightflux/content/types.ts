@@ -230,6 +230,14 @@ export interface Translation {
     weekdays: string[];
     definition: string;
     estimatedDefinition: string;
+    /** One-line summary under the title, built from the current period. */
+    summaryCompleted: (count: number) => string;
+    summaryOnTrack: string;
+    summaryOverdue: (count: number) => string;
+    summaryPressure: (project: string, pending: number) => string;
+    lowDataTitle: string;
+    lowDataBody: string;
+    lowDataAction: string;
   };
   signedOut: {
     title: string;

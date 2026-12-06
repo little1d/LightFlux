@@ -104,6 +104,20 @@ html, body { overscroll-behavior: none; }
   to { opacity: 1; transform: translateY(0); }
 }
 /*
+ * View change: the incoming page fades in and lifts a few pixels. Short and
+ * transform-only, and skipped when the system asks for reduced motion.
+ */
+[data-lf-page] {
+  animation: lf-page-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lf-page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lf-page] { animation: none; }
+}
+/*
  * Task rows: the "more" button fades out at rest so a list of rows reads as
  * titles, and comes back when the pointer or keyboard is on that row. The
  * button keeps its space, so nothing shifts.

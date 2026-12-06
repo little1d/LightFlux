@@ -561,7 +561,17 @@ const AppShell = () => {
                 </Text>
                 <IconButton icon="settings-outline" label={labels.settings.title} onPress={() => changeView('settings')} />
               </View>
-            ) : <Slot />}
+            ) : (
+              // Keyed on the route so a view change replays the short fade in
+              // webBaseStyles.ts (and does nothing under reduce motion).
+              <View
+                key={pathname}
+                {...({ dataSet: { lfPage: '' } } as object)}
+                style={styles.fullPane}
+              >
+                <Slot />
+              </View>
+            )}
           </AppShellProvider>
         </View>
 

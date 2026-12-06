@@ -59,7 +59,7 @@ export const colorTokens = {
   // quaternary (placeholders, disabled, done) >= 3:1.
   'text-primary': ['#1F2033', '#F2F1F7'],
   'text-secondary': ['#4E4D62', '#AAA9BB'],
-  'text-tertiary': ['#6A6784', '#8D8BA4'],
+  'text-tertiary': ['#6A6784', '#9C99B3'],
   'text-quaternary': ['#8986A0', '#706E8B'],
   'text-on-accent': ['#FFFFFF', '#FFFFFF'],
   'text-on-inverse': ['#FFFFFF', '#1F2033'],
@@ -84,7 +84,7 @@ export const colorTokens = {
   'warning-text': ['#9A6500', '#F5C55A'],
   'warning-soft': ['rgba(233,164,0,0.13)', 'rgba(242,182,48,0.15)'],
   success: ['#20B986', '#34C79A'],
-  'success-text': ['#178A64', '#62D8B1'],
+  'success-text': ['#12795A', '#62D8B1'],
   'success-soft': ['rgba(32,185,134,0.11)', 'rgba(52,199,154,0.15)'],
   info: ['#547CF2', '#7C9BFF'],
   'info-soft': ['rgba(84,124,242,0.11)', 'rgba(124,155,255,0.15)'],

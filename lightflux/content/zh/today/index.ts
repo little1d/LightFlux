@@ -1,5 +1,5 @@
 import type { Translation } from '../../types';
-type TodayContent = Pick<Translation, 'inputPlaceholder' | 'addTask' | 'filters' | 'clearCompleted' | 'emptyTitle' | 'emptyDescription' | 'deleteTask' | 'deleteTitle' | 'deleteMessage' | 'clearTitle' | 'clearMessage' | 'markComplete' | 'markActive' | 'taskMenu'>;
+type TodayContent = Pick<Translation, 'inputPlaceholder' | 'addTask' | 'filters' | 'clearCompleted' | 'emptyTitle' | 'emptyDescription' | 'emptyAction' | 'deleteTask' | 'deleteTitle' | 'deleteMessage' | 'clearTitle' | 'clearMessage' | 'markComplete' | 'markActive' | 'taskMenu'>;
 export const today: TodayContent = {
   inputPlaceholder: '写下要完成的事情…',
   addTask: '添加任务',
@@ -19,6 +19,7 @@ export const today: TodayContent = {
     active: '做得不错，可以放松一下了。',
     completed: '完成任务后，它们会出现在这里。',
   },
+  emptyAction: '查看项目',
   deleteTask: '删除任务',
   deleteTitle: '删除这项任务？',
   deleteMessage: '删除后无法恢复。',

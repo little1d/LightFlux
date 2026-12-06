@@ -173,6 +173,8 @@ const TodoRow = React.memo(({
   return (
     <View
       accessibilityState={{ selected }}
+      // Hovering a row reveals its "more" button (see webBaseStyles.ts).
+      {...({ dataSet: { lfTaskRow: '' } } as object)}
       className={`${nested ? 'ml-6 min-h-[34px]' : 'min-h-[40px]'} flex-row items-center rounded-[10px] border-b px-2`}
       nativeID={`today-task-${todo.id}`}
       ref={targetRef}
@@ -225,6 +227,7 @@ const TodoScreen = ({
   onEditTask,
   onOpenTaskMenu,
   onOpenMilestones,
+  onOpenProjects,
   onNotify,
   selectedTaskId,
 }: {
@@ -232,6 +235,7 @@ const TodoScreen = ({
   onEditTask: (id: string) => void;
   onOpenTaskMenu: OpenTaskMenu;
   onOpenMilestones: () => void;
+  onOpenProjects: () => void;
   onNotify: (message: string, variant?: ToastVariant) => void;
   selectedTaskId: string | null;
 }) => {
@@ -503,6 +507,14 @@ const TodoScreen = ({
                 <Text className="max-w-[310px] text-center text-[13px] leading-5" style={{ color: color.textTertiary }}>
                   {labels.emptyDescription.active}
                 </Text>
+                <View className="mt-5">
+                  <Button
+                    label={labels.emptyAction}
+                    onPress={onOpenProjects}
+                    size="small"
+                    variant="secondary"
+                  />
+                </View>
               </View>
               <View className="w-full pb-2">
                 <DailyPoemCard dateKey={dateKey} />

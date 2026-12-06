@@ -1,5 +1,5 @@
 import type { Translation } from '../../types';
-type TodayContent = Pick<Translation, 'inputPlaceholder' | 'addTask' | 'filters' | 'clearCompleted' | 'emptyTitle' | 'emptyDescription' | 'deleteTask' | 'deleteTitle' | 'deleteMessage' | 'clearTitle' | 'clearMessage' | 'markComplete' | 'markActive' | 'taskMenu'>;
+type TodayContent = Pick<Translation, 'inputPlaceholder' | 'addTask' | 'filters' | 'clearCompleted' | 'emptyTitle' | 'emptyDescription' | 'emptyAction' | 'deleteTask' | 'deleteTitle' | 'deleteMessage' | 'clearTitle' | 'clearMessage' | 'markComplete' | 'markActive' | 'taskMenu'>;
 export const today: TodayContent = {
   inputPlaceholder: 'What needs to be done?',
   addTask: 'Add task',
@@ -19,6 +19,7 @@ export const today: TodayContent = {
     active: 'Everything is done. Take a well-earned break.',
     completed: 'Finished tasks will show up here.',
   },
+  emptyAction: 'Open projects',
   deleteTask: 'Delete task',
   deleteTitle: 'Delete this task?',
   deleteMessage: 'This action cannot be undone.',

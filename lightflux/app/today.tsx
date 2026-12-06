@@ -10,6 +10,7 @@ export default function TodayRoute() {
       onEditTask={shell.openActiveTask}
       onNotify={shell.notify}
       onOpenMilestones={() => shell.changeView('milestones')}
+      onOpenProjects={() => shell.changeView('projects')}
       selectedTaskId={shell.selectedTaskId}
     />
   );

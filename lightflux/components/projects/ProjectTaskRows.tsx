@@ -115,6 +115,8 @@ export const ProjectTask = ({
   return (
     <View
       accessibilityState={{ selected }}
+      // Hovering a row reveals its "more" button (see webBaseStyles.ts).
+      {...({ dataSet: { lfTaskRow: '' } } as object)}
       className={`${nested ? 'ml-6 min-h-[34px] px-2' : 'min-h-[40px] px-2'} flex-row items-center border-b ${
         selected ? (nested ? 'rounded-[8px]' : 'rounded-[12px]') : ''
       }`}

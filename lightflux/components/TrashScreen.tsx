@@ -20,6 +20,7 @@ import { fromDateKey } from '../utils/date';
 import { useConfirmation } from './ui/ConfirmationProvider';
 import { color } from '../theme';
 import Button from './ui/Button';
+import PageHeader from './ui/PageHeader';
 
 const TrashScreen = ({
   onPreviewTask,
@@ -112,26 +113,20 @@ const TrashScreen = ({
           style={styles.scroll}
         >
           {!compact || hasTrash ? (
-            <View className="flex-row items-center justify-between pb-5 pt-4">
-              {!compact ? (
-                <View>
-                  <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
-                    {labels.trash.title}
-                  </Text>
-                </View>
-              ) : (
-                <View />
-              )}
-              <View className="flex-row items-center">
-                {hasTrash ? (
+            <PageHeader
+              actions={
+                hasTrash ? (
                   <Button
                     label={labels.trash.emptyTrash}
                     onPress={requestEmptyTrash}
                     variant="danger"
                   />
-                ) : null}
-              </View>
-            </View>
+                ) : null
+              }
+              compact={compact}
+              style={{ paddingBottom: 20, paddingTop: 16 }}
+              title={labels.trash.title}
+            />
           ) : null}
 
           {hasTrash ? (

@@ -18,6 +18,7 @@ import ProjectActionMenu from './projects/ProjectActionMenu';
 import ProjectSectionCard from './projects/ProjectSectionCard';
 import { useProjectsController } from './projects/useProjectsController';
 import { OpenTaskMenu } from './tasks/useTaskContextMenu';
+import PageHeader from './ui/PageHeader';
 import { useToast } from './ui/ToastProvider';
 import { INBOX_PROJECT_ID } from '../types/todo';
 import { color, shadow } from '../theme';
@@ -57,13 +58,14 @@ const ProjectsScreen = ({
           showsVerticalScrollIndicator={false}
           style={[styles.scroll, { maxWidth: listContentMaxWidth(width) }]}
         >
-          {!compact ? (
-            <View className="flex-row items-center justify-between pb-5 pt-4">
-              <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
-                {controller.labels.projects.title}
-              </Text>
-            </View>
-          ) : null}
+          <PageHeader
+            compact={compact}
+            style={{
+              paddingBottom: 20,
+              paddingTop: compact ? 4 : 16,
+            }}
+            title={controller.labels.projects.title}
+          />
 
           <View
             className="mb-5 flex-row items-center rounded-[18px] border p-1.5 pl-4"

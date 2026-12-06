@@ -26,6 +26,7 @@ import MobileQuickAddButton from './tasks/MobileQuickAddButton';
 import { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { color, shadow } from '../theme';
 import { DEFAULT_PROJECT_COLOR } from '../theme/palette';
+import PageHeader from './ui/PageHeader';
 
 const CalendarScreen = ({
   onAddTask,
@@ -156,6 +157,11 @@ const CalendarScreen = ({
           showsVerticalScrollIndicator={false}
           style={styles.scroll}
         >
+          <PageHeader
+            compact={compact}
+            style={{ paddingBottom: 16, paddingTop: compact ? 4 : 14 }}
+            title={labels.navigation.calendar}
+          />
           <View style={styles.workspace}>
             <View
               nativeID="calendar-month-panel"

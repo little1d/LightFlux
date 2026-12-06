@@ -13,11 +13,14 @@ import styles from './styles';
 
 export const TrendChart = ({
   analytics,
+  height,
   labels,
   language,
   range,
 }: {
   analytics: TaskAnalytics;
+  /** Plot height in points; the screen derives it from the available width. */
+  height: number;
   labels: Translation['statistics'];
   language: 'zh' | 'en';
   range: StatisticsRange;
@@ -29,41 +32,50 @@ export const TrendChart = ({
       bucket.completed,
     ]),
   );
-  const chartMaximum = Math.max(4, Math.ceil(maximum / 4) * 4);
+  // Four equal steps, so the labels are whole, evenly spaced numbers
+  // (0 / 2 / 4 / 6 / 8) instead of rounded fractions of the maximum.
+  const step = Math.max(1, Math.ceil(maximum / 4));
+  const chartMaximum = step * 4;
+  const labelSpace = 32;
+  const plotHeight = Math.max(90, height - labelSpace);
+  const ticks = [4, 3, 2, 1, 0].map((index) => index * step);
 
   return (
-    <View accessibilityLabel={labels.trendTitle} style={styles.chart}>
-      {[1, 0.66, 0.33, 0].map((ratio) => (
+    <View accessibilityLabel={labels.trendTitle} style={[styles.chart, { height }]}>
+      {ticks.map((tick) => (
         <View
-          key={ratio}
-          style={[styles.chartGridLine, { bottom: 28 + ratio * 150 }]}
+          key={tick}
+          style={[
+            styles.chartGridLine,
+            { bottom: labelSpace + (tick / chartMaximum) * plotHeight },
+          ]}
         >
-          <Text style={styles.chartGridLabel}>
-            {Math.round(chartMaximum * ratio)}
-          </Text>
+          <Text style={styles.chartGridLabel}>{tick}</Text>
         </View>
       ))}
       <View style={styles.chartBuckets}>
         {analytics.trend.map((bucket) => {
-          const plannedHeight =
-            bucket.planned === 0
-              ? 2
-              : Math.max(6, (bucket.planned / chartMaximum) * 150);
-          const completedHeight =
-            bucket.completed === 0
-              ? 2
-              : Math.max(6, (bucket.completed / chartMaximum) * 150);
+          const barHeight = (value: number) =>
+            value === 0 ? 2 : Math.max(6, (value / chartMaximum) * plotHeight);
           return (
             <View
               key={`${bucket.start.getTime()}-${bucket.end.getTime()}`}
               style={styles.chartBucket}
             >
-              <View style={styles.chartBars}>
+              <View style={[styles.chartBars, { height: plotHeight }]}>
                 <View
-                  style={[styles.plannedBar, { height: plannedHeight }]}
+                  style={[
+                    styles.plannedBar,
+                    { height: barHeight(bucket.planned) },
+                    bucket.planned === 0 && styles.barEmpty,
+                  ]}
                 />
                 <View
-                  style={[styles.completedBar, { height: completedHeight }]}
+                  style={[
+                    styles.completedBar,
+                    { height: barHeight(bucket.completed) },
+                    bucket.completed === 0 && styles.barEmpty,
+                  ]}
                 />
               </View>
               <Text numberOfLines={1} style={styles.chartBucketLabel}>

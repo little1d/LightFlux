@@ -119,6 +119,47 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     marginHorizontal: -6,
   },
+  summary: {
+    color: color.textSecondary,
+    fontSize: 13,
+    lineHeight: 20,
+    marginBottom: 12,
+    marginTop: 2,
+    paddingHorizontal: 2,
+  },
+  lowDataCard: {
+    alignItems: 'center',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
+    borderRadius: 14,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 18,
+    padding: 16,
+  },
+  lowDataIcon: {
+    alignItems: 'center',
+    backgroundColor: color.surfaceSolid,
+    borderRadius: 9,
+    height: 32,
+    justifyContent: 'center',
+    width: 32,
+  },
+  lowDataBody: {
+    flex: 1,
+  },
+  lowDataTitle: {
+    color: color.textPrimary,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  lowDataText: {
+    color: color.textSecondary,
+    fontSize: 11,
+    lineHeight: 17,
+    marginTop: 3,
+  },
   metricCell: {
     padding: 6,
   },
@@ -275,6 +316,11 @@ const styles = StyleSheet.create({
     maxWidth: 24,
     width: '28%',
   },
+  // An empty bucket keeps a faint baseline mark so the axis stays readable
+  // without pretending there was data.
+  barEmpty: {
+    opacity: 0.35,
+  },
   chartBucketLabel: {
     color: color.textTertiary,
     fontSize: 9,
@@ -308,8 +354,12 @@ const styles = StyleSheet.create({
     padding: 13,
   },
   insightWarning: {
-    backgroundColor: color.warningSoft,
-    borderColor: color.warning,
+    // A warning reads as a thin accent on the left rather than a loud yellow
+    // block: this is a suggestion, not an error.
+    backgroundColor: color.surfaceSunken,
+    borderColor: 'transparent',
+    borderLeftColor: color.warning,
+    borderLeftWidth: 3,
   },
   insightIcon: {
     alignItems: 'center',

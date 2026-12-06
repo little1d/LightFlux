@@ -33,6 +33,7 @@ import {
 } from './statistics/StatisticsPrimitives';
 import styles from './statistics/styles';
 import { color } from '../theme';
+import Button from './ui/Button';
 
 const RANGES: StatisticsRange[] = ['7d', '30d', '90d', 'year'];
 
@@ -98,6 +99,24 @@ const StatisticsScreen = ({
     analytics.completionRateDelta === null
       ? labels.rateNoComparison
       : labels.rateDelta(analytics.completionRateDelta);
+  // The chart grows with the window but stays between readable and compact.
+  const chartHeight = Math.max(150, Math.min(230, Math.round(width * 0.2)));
+  const topPressure = [...analytics.pressure].sort(
+    (left, right) => right.pending - left.pending,
+  )[0];
+  const summary = [
+    labels.summaryCompleted(analytics.completedCount),
+    analytics.currentOverdue > 0
+      ? labels.summaryOverdue(analytics.currentOverdue)
+      : labels.summaryOnTrack,
+    topPressure && topPressure.pending > 0
+      ? labels.summaryPressure(topPressure.name, topPressure.pending)
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const lowData = analytics.completedCount < 3 && analytics.createdCount < 3;
+  const overdueActive = analytics.currentOverdue > 0;
 
   return (
     <View style={styles.screen}>
@@ -177,12 +196,15 @@ const StatisticsScreen = ({
             ) : null}
           </View>
 
+          <Text style={styles.summary}>{summary}</Text>
+
           <View style={styles.metricGrid}>
             <MetricCard
               accent={color.accentText}
               detail={labels.completedDetail(analytics.completedCount)}
               label={labels.completedTasks}
               value={`${analytics.completedCount}`}
+              valueColor={color.textPrimary}
               width={metricWidth}
             />
             <MetricCard
@@ -190,25 +212,28 @@ const StatisticsScreen = ({
               detail={rateDetail}
               label={labels.completionRate}
               value={rateValue}
+              valueColor={color.textPrimary}
               width={metricWidth}
             />
             <MetricCard
-              accent={color.warningText}
+              accent={color.borderStrong}
               detail={labels.pendingDetail(
                 analytics.createdCount,
                 analytics.completedCount,
               )}
               label={labels.pendingChange}
               value={pendingValue}
+              valueColor={color.textPrimary}
               width={metricWidth}
             />
             <MetricCard
-              accent={color.dangerText}
+              accent={overdueActive ? color.dangerText : color.borderStrong}
               detail={labels.overdueDetail(
                 analytics.highPriorityOverdue,
               )}
               label={labels.currentOverdue}
               value={`${analytics.currentOverdue}`}
+              valueColor={overdueActive ? color.dangerText : color.textPrimary}
               width={metricWidth}
             />
           </View>
@@ -234,11 +259,34 @@ const StatisticsScreen = ({
             </View>
             <TrendChart
               analytics={analytics}
+              height={chartHeight}
               labels={labels}
               language={language}
               range={range}
             />
           </View>
+
+          {lowData ? (
+            <View style={styles.lowDataCard}>
+              <View style={styles.lowDataIcon}>
+                <Ionicons
+                  color={color.accentText}
+                  name="sparkles-outline"
+                  size={16}
+                />
+              </View>
+              <View style={styles.lowDataBody}>
+                <Text style={styles.lowDataTitle}>{labels.lowDataTitle}</Text>
+                <Text style={styles.lowDataText}>{labels.lowDataBody}</Text>
+              </View>
+              <Button
+                label={labels.lowDataAction}
+                onPress={onOpenProjects}
+                size="small"
+                variant="secondary"
+              />
+            </View>
+          ) : null}
 
           <StatisticsInsights
             analytics={analytics}

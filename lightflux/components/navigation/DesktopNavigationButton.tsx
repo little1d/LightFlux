@@ -29,6 +29,8 @@ const DesktopNavigationButton = ({
         accessibilityLabel={label}
         accessibilityRole="tab"
         accessibilityState={{ selected: isActive }}
+        // React Native Web does not forward `selected` from accessibilityState.
+        {...({ 'aria-selected': isActive } as object)}
         onBlur={() => setFocused(false)}
         onFocus={() => setFocused(true)}
         onHoverIn={() => setHovered(true)}

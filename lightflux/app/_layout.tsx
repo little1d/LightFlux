@@ -509,9 +509,9 @@ const AppShell = () => {
     >
       {showAppShell && usesDesktopLayout ? (
         <DesktopSidebar
-          accountActive={
-            activeView === 'settings' || activeView === 'statistics'
-          }
+          // Statistics has its own rail button now, so only Settings lights up
+          // the account trigger.
+          accountActive={activeView === 'settings'}
           accountLabel={labels.account.settings}
           activeView={activeView}
           items={navigationItems}
@@ -520,9 +520,12 @@ const AppShell = () => {
           onAccountPress={() => changeView('settings')}
           onDragStateChange={setNavigationDrag}
           onMove={moveNavigationItem}
+          onOpenStatistics={() => changeView('statistics')}
           onSelect={selectNavigationView}
           onUpdatePress={() => setUpdateMenuOpen(true)}
           showUpdate={showSidebarUpdate}
+          statisticsActive={activeView === 'statistics'}
+          statisticsLabel={labels.statistics.title}
           updateLabel={labels.desktop.updateToVersion(
             updateInfo?.version ?? '',
           )}

@@ -44,4 +44,11 @@ export const statistics: Translation['statistics'] = {
   weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
   definition: '计划完成率 = 统计周期内已完成的计划任务 ÷ 该周期计划任务总数。回收站任务不计入，数据仅在本地聚合。',
   estimatedDefinition: '当前周期包含升级前的迁移数据，反复完成、重开或改期的旧历史可能不完整；升级后的事件会被准确记录。',
+  summaryCompleted: (count) => `本周期完成 ${count} 件`,
+  summaryOnTrack: '当前没有逾期任务',
+  summaryOverdue: (count) => `${count} 件已逾期`,
+  summaryPressure: (project, pending) => `「${project}」积压最多，还有 ${pending} 件`,
+  lowDataTitle: '数据还很少',
+  lowDataBody: '再完成几件任务，这里才会出现规律。先去项目里看看还有什么在等你。',
+  lowDataAction: '查看项目',
 };

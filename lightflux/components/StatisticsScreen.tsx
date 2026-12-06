@@ -34,6 +34,7 @@ import {
 import styles from './statistics/styles';
 import { color } from '../theme';
 import Button from './ui/Button';
+import PageHeader from './ui/PageHeader';
 
 const RANGES: StatisticsRange[] = ['7d', '30d', '90d', 'year'];
 
@@ -130,30 +131,31 @@ const StatisticsScreen = ({
           showsVerticalScrollIndicator={false}
           style={styles.scroll}
         >
-          <View style={[styles.header, compact && styles.headerCompact]}>
-            {usesDesktopLayout ? null : (
-              <Pressable
-                accessibilityLabel={labels.back}
-                accessibilityRole="button"
-                onPress={onBack}
-                style={({ pressed }) => [
-                  styles.backButton,
-                  pressed && styles.backButtonPressed,
-                ]}
-              >
-                <Ionicons color={color.textSecondary} name="chevron-back" size={20} />
-              </Pressable>
-            )}
-            <View style={styles.headerText}>
-              {labels.eyebrow ? (
-                <Text style={[styles.eyebrow, compact && styles.eyebrowCompact]}>{labels.eyebrow}</Text>
-              ) : null}
-              <Text style={[styles.title, compact && styles.titleCompact]}>{labels.title}</Text>
-              {!compact ? (
-                <Text style={styles.subtitle}>{labels.subtitle}</Text>
-              ) : null}
-            </View>
-          </View>
+          <PageHeader
+            compact={compact}
+            leading={
+              usesDesktopLayout ? null : (
+                <Pressable
+                  accessibilityLabel={labels.back}
+                  accessibilityRole="button"
+                  onPress={onBack}
+                  style={({ pressed }) => [
+                    styles.backButton,
+                    pressed && styles.backButtonPressed,
+                  ]}
+                >
+                  <Ionicons
+                    color={color.textSecondary}
+                    name="chevron-back"
+                    size={20}
+                  />
+                </Pressable>
+              )
+            }
+            style={[styles.header, compact && styles.headerCompact]}
+            subtitle={compact ? null : labels.subtitle}
+            title={labels.title}
+          />
 
           <View style={styles.rangeSelector}>
             {RANGES.map((item) => {

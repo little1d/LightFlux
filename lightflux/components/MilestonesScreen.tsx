@@ -29,6 +29,7 @@ import { OpenMilestoneMenu } from './milestones/useMilestoneContextMenu';
 import MenuItem from './ui/MenuItem';
 import MenuSurface, { MenuSurfacePosition } from './ui/MenuSurface';
 import IconButton from './ui/IconButton';
+import PageHeader from './ui/PageHeader';
 import { useToast } from './ui/ToastProvider';
 import { color } from '../theme';
 
@@ -176,57 +177,47 @@ const MilestonesScreen = () => {
           showsVerticalScrollIndicator={false}
           style={styles.scroll}
         >
-          <View
-            style={[
-              styles.header,
-              compactHeader && styles.headerCompact,
-            ]}
-          >
-            {!compactHeader ? (
-              <View>
-                <Text style={styles.title}>{labels.title}</Text>
-                {milestones.length > 0 ? (
-                  <Text style={styles.count}>
-                    {labels.count(milestones.length)}
-                  </Text>
-                ) : null}
-              </View>
-            ) : null}
-            <View
-              style={[
-                styles.headerActions,
-                compactHeader && styles.headerActionsCompact,
-              ]}
-            >
-              <View
-                style={[
-                  styles.search,
-                  compactHeader && styles.searchCompact,
-                ]}
-              >
-                <Ionicons color={color.textTertiary} name="search" size={15} />
-                <TextInput
-                  {...inputAccentProps}
-                  accessibilityLabel={translations[language].search.placeholder}
-                  onChangeText={setQuery}
-                  placeholder={translations[language].search.placeholder}
-                  placeholderTextColor={color.textTertiary}
-                  style={styles.searchInput}
-                  value={query}
-                />
-              </View>
-              <View ref={addButtonRef} style={styles.addButtonPosition}>
-                <IconButton
-                  icon="add"
-                  label={labels.add}
-                  onPress={openTemplateMenu}
-                  size="large"
-                  tooltipPosition="bottom"
-                  variant="neutral"
-                />
-              </View>
-            </View>
-          </View>
+          <PageHeader
+            actions={
+              <>
+                <View
+                  style={[
+                    styles.search,
+                    compactHeader && styles.searchCompact,
+                  ]}
+                >
+                  <Ionicons color={color.textTertiary} name="search" size={15} />
+                  <TextInput
+                    {...inputAccentProps}
+                    accessibilityLabel={translations[language].search.placeholder}
+                    onChangeText={setQuery}
+                    placeholder={translations[language].search.placeholder}
+                    placeholderTextColor={color.textTertiary}
+                    style={styles.searchInput}
+                    value={query}
+                  />
+                </View>
+                <View ref={addButtonRef} style={styles.addButtonPosition}>
+                  <IconButton
+                    icon="add"
+                    label={labels.add}
+                    onPress={openTemplateMenu}
+                    size="large"
+                    tooltipPosition="bottom"
+                    variant="neutral"
+                  />
+                </View>
+              </>
+            }
+            compact={compactHeader}
+            style={[styles.header, compactHeader && styles.headerCompact]}
+            subtitle={
+              milestones.length > 0
+                ? labels.count(milestones.length)
+                : null
+            }
+            title={labels.title}
+          />
 
           <ScrollView
             contentContainerStyle={styles.filterContent}

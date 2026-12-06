@@ -31,6 +31,7 @@ import {
 } from './tasks/useTaskContextMenu';
 import { color } from '../theme';
 import Button from './ui/Button';
+import PageHeader from './ui/PageHeader';
 
 interface CompletedSection {
   data: Todo[];
@@ -221,24 +222,23 @@ const CompletedScreen = ({
             </View>
           }
           ListHeaderComponent={
-            <View
-              className={`flex-row items-center justify-between pb-5 ${
-                compact ? 'pt-1' : 'pt-4'
-              }`}
-            >
-              {compact ? null : (
-                <Text className="text-[24px] font-semibold" style={{ color: color.textPrimary }}>
-                  {labels.completed.title}
-                </Text>
-              )}
-              {completedTodos.length > 0 ? (
-                <Button
-                  label={`${labels.completed.trashAll} · ${completedTodos.length}`}
-                  onPress={handleTrashAll}
-                  variant="secondary"
-                />
-              ) : null}
-            </View>
+            <PageHeader
+              actions={
+                completedTodos.length > 0 ? (
+                  <Button
+                    label={`${labels.completed.trashAll} · ${completedTodos.length}`}
+                    onPress={handleTrashAll}
+                    variant="secondary"
+                  />
+                ) : null
+              }
+              compact={compact}
+              style={{
+                paddingBottom: 20,
+                paddingTop: compact ? 4 : 16,
+              }}
+              title={labels.completed.title}
+            />
           }
           renderItem={({ item }) => (
             <CompletedTaskRow

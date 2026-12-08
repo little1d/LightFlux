@@ -49,13 +49,29 @@ macOS 为首选平台，Windows 次之，Linux 为 best effort。Expo Web 是 Ta
 
 ### 安装
 
-桌面安装包发布在 [GitHub Releases](https://github.com/little1d/LightFlux/releases)：
+macOS 可以用 Homebrew 安装和升级：
+
+```bash
+brew install --cask little1d/tap/lightflux
+brew upgrade --cask lightflux
+```
+
+其他平台从 [GitHub Releases](https://github.com/little1d/LightFlux/releases) 下载：
 
 - macOS Apple Silicon / Intel（`.dmg`）
 - Windows x64
 - Linux x86_64
 
 应用离线可用。启动时会在后台静默检查更新，也可以随时在设置中手动检查。
+
+macOS 构建使用 ad-hoc 签名而非 Apple Developer ID，首次打开会被系统拦截：在「应用程序」中右键选择「打开」，或执行 `xattr -dr com.apple.quarantine /Applications/LightFlux.app`。
+
+CLI 发布在 npm 上，需要 Node.js 22+，并与本机的桌面版配合（桌面未运行时会自动拉起）：
+
+```bash
+npx lightflux@latest context --json
+npm install --global lightflux   # 也可以全局安装
+```
 
 ### 开发
 
@@ -82,15 +98,21 @@ npx tauri build          # 打桌面安装包
 CLI 与同一份 checkout 的桌面端配合；桌面未运行时它会自动拉起。
 
 ```bash
-npm --prefix cli ci
-npm --prefix cli link
-
-lightflux context --json
-lightflux projects --json
-lightflux project create "工作计划" --color '#8B7EFF'
-lightflux task create "整理计划" --date 2026-09-12 --content "本地备注"
-lightflux task list --json
+npx lightflux@latest context --json
+npx lightflux@latest projects --json
+npx lightflux@latest project create "工作计划" --color '#8B7EFF'
+npx lightflux@latest task create "整理计划" --date 2026-09-12 --content "本地备注"
+npx lightflux@latest task list --json
 ```
+
+全局安装后可以直接用 `lightflux`：
+
+```bash
+npm install --global lightflux
+lightflux context --json
+```
+
+在仓库里改 CLI 时，用 `npm --prefix cli link` 链接本地的 checkout。
 
 不需要 `login`。运行 `lightflux` 可选择默认 Project；未选择时使用保留的 Inbox，Inbox 不可改名或删除。删除 Project 会把其下任务回收至 Inbox，不会丢数据。CLI 从不直接改写数据文件。
 
@@ -177,13 +199,29 @@ See the [feature tour](docs/screenshots.md) for more, all captured from a real b
 
 ### Install
 
-Desktop builds are published on [GitHub Releases](https://github.com/little1d/LightFlux/releases):
+On macOS, install and upgrade with Homebrew:
+
+```bash
+brew install --cask little1d/tap/lightflux
+brew upgrade --cask lightflux
+```
+
+Otherwise download from [GitHub Releases](https://github.com/little1d/LightFlux/releases):
 
 - macOS Apple Silicon and Intel (`.dmg`)
 - Windows x64
 - Linux x86_64
 
 The app works offline. It checks for updates quietly in the background at startup, and you can check manually from Settings at any time.
+
+macOS builds are signed ad hoc rather than with an Apple Developer ID, so the first launch is blocked. Right-click the app in Applications and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/LightFlux.app`.
+
+The CLI is on npm. It needs Node.js 22+ and works with the desktop app installed on the same machine, launching it on demand:
+
+```bash
+npx lightflux@latest context --json
+npm install --global lightflux   # or install it globally
+```
 
 ### Development
 
@@ -207,18 +245,24 @@ Desktop builds read no `.env` and need no environment variables: `desktop:web`, 
 
 ### CLI and agents
 
-The CLI works with a desktop build from the same checkout, and launches it on demand.
+The CLI works with the desktop app installed on this machine, and launches it on demand.
 
 ```bash
-npm --prefix cli ci
-npm --prefix cli link
-
-lightflux context --json
-lightflux projects --json
-lightflux project create "Work" --color '#8B7EFF'
-lightflux task create "Draft the plan" --date 2026-09-12 --content "Local note"
-lightflux task list --json
+npx lightflux@latest context --json
+npx lightflux@latest projects --json
+npx lightflux@latest project create "Work" --color '#8B7EFF'
+npx lightflux@latest task create "Draft the plan" --date 2026-09-12 --content "Local note"
+npx lightflux@latest task list --json
 ```
+
+Installed globally, the command is `lightflux`:
+
+```bash
+npm install --global lightflux
+lightflux context --json
+```
+
+When changing the CLI in this repository, link the local checkout with `npm --prefix cli link`.
 
 There is no `login`. Running `lightflux` lets you pick a default Project; without one it uses the reserved Inbox, which cannot be renamed or deleted. Deleting a Project returns its tasks to the Inbox instead of discarding them. The CLI never rewrites data files directly.
 

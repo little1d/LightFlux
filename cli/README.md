@@ -6,7 +6,18 @@ No account, email code, hosted API or database is required.
 
 ## Install
 
-From this checkout:
+The CLI is published on npm:
+
+```bash
+npx lightflux@latest context --json   # try it without installing
+npm install --global lightflux        # or install it
+```
+
+The desktop app is a separate download:
+[GitHub Releases](https://github.com/little1d/LightFlux/releases), or on macOS
+`brew install --cask little1d/tap/lightflux`.
+
+Working on the CLI in this checkout instead:
 
 ```bash
 npm --prefix cli ci

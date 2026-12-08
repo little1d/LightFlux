@@ -157,6 +157,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -195,3 +197,28 @@ jobs:
             --repo little1d/LightFlux \
             --draft=false \
             --latest
+
+      # Regenerates Casks/lightflux.rb in little1d/homebrew-tap from the
+      # checksums GitHub recorded for this release. Skipped until a token with
+      # write access to the tap repository is stored as HOMEBREW_TAP_TOKEN.
+      - name: Update the Homebrew cask
+        if: env.HOMEBREW_TAP_TOKEN != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(jq -r '.version' lightflux/src-tauri/tauri.conf.json)"
+          TAP_DIR="${RUNNER_TEMP}/homebrew-tap"
+          git clone --depth 1 \
+            "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/little1d/homebrew-tap.git" \
+            "${TAP_DIR}"
+          node lightflux/scripts/homebrew-cask.mjs "${VERSION}" --tap "${TAP_DIR}"
+          cd "${TAP_DIR}"
+          if git diff --quiet -- Casks/lightflux.rb; then
+            echo "Cask already at ${VERSION}."
+            exit 0
+          fi
+          git config user.name "LightFlux Release"
+          git config user.email "lightflux-release@users.noreply.github.com"
+          git add Casks/lightflux.rb
+          git commit -m "Update LightFlux to ${VERSION}"
+          git push

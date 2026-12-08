@@ -5,6 +5,14 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+### Added
+
+- Homebrew install on macOS: `brew install --cask little1d/tap/lightflux`. The
+  cask is generated from the release checksums, so it always installs the build
+  that shipped.
+- The CLI is published on npm as `lightflux`, so `npx lightflux@latest` works
+  without a checkout.
+
 ## [1.1.8] - 2026-12-06
 
 ### Added

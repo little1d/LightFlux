@@ -2,43 +2,83 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 /**
- * Whether the app schedules due-date reminders. This is a device preference
- * like appearance, not task data: it stays out of the persisted workspace and
- * backups, so enabling reminders on one machine does not turn them on
- * everywhere. The desktop and browser preview both run on web storage.
+ * Whether the app schedules due-date reminders, and how early. These are
+ * device preferences like appearance, not task data: they stay out of the
+ * persisted workspace and backups, so enabling reminders on one machine does
+ * not turn them on everywhere. The desktop and browser preview both run on
+ * web storage.
  */
 
-const STORAGE_KEY = 'lightflux.task-reminders';
+const ENABLED_KEY = 'lightflux.task-reminders';
+const LEAD_KEY = 'lightflux.task-reminder-lead';
 const listeners = new Set<() => void>();
 
-const read = (): boolean => {
+export const REMINDER_LEAD_OPTIONS = [5, 10, 15, 30, 60] as const;
+export type ReminderLeadMinutes = (typeof REMINDER_LEAD_OPTIONS)[number];
+export const DEFAULT_REMINDER_LEAD_MINUTES: ReminderLeadMinutes = 30;
+
+const readEnabled = (): boolean => {
   if (Platform.OS !== 'web') {
     return false;
   }
   try {
-    return globalThis.localStorage?.getItem(STORAGE_KEY) === 'on';
+    return globalThis.localStorage?.getItem(ENABLED_KEY) === 'on';
   } catch {
     return false;
   }
 };
 
-let taskReminders = read();
+const readLead = (): ReminderLeadMinutes => {
+  if (Platform.OS !== 'web') {
+    return DEFAULT_REMINDER_LEAD_MINUTES;
+  }
+  try {
+    const stored = Number(globalThis.localStorage?.getItem(LEAD_KEY));
+    return (REMINDER_LEAD_OPTIONS as readonly number[]).includes(stored)
+      ? (stored as ReminderLeadMinutes)
+      : DEFAULT_REMINDER_LEAD_MINUTES;
+  } catch {
+    return DEFAULT_REMINDER_LEAD_MINUTES;
+  }
+};
+
+let taskReminders = readEnabled();
+let reminderLead = readLead();
+
+const write = (key: string, value: string | null) => {
+  if (Platform.OS !== 'web') {
+    return;
+  }
+  try {
+    if (value === null) {
+      globalThis.localStorage?.removeItem(key);
+    } else {
+      globalThis.localStorage?.setItem(key, value);
+    }
+  } catch {
+    // The choice still applies to this session.
+  }
+};
 
 export const isTaskRemindersEnabled = (): boolean => taskReminders;
 
+export const getTaskReminderLeadMinutes = (): ReminderLeadMinutes =>
+  reminderLead;
+
 export const setTaskRemindersEnabled = (value: boolean): void => {
   taskReminders = value;
-  if (Platform.OS === 'web') {
-    try {
-      if (value) {
-        globalThis.localStorage?.setItem(STORAGE_KEY, 'on');
-      } else {
-        globalThis.localStorage?.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // The choice still applies to this session.
-    }
-  }
+  write(ENABLED_KEY, value ? 'on' : null);
+  listeners.forEach((listener) => listener());
+};
+
+export const setTaskReminderLeadMinutes = (
+  value: ReminderLeadMinutes,
+): void => {
+  reminderLead = value;
+  write(
+    LEAD_KEY,
+    value === DEFAULT_REMINDER_LEAD_MINUTES ? null : String(value),
+  );
   listeners.forEach((listener) => listener());
 };
 
@@ -52,4 +92,11 @@ export const useTaskRemindersEnabled = (): boolean =>
     subscribe,
     () => taskReminders,
     () => false,
+  );
+
+export const useTaskReminderLeadMinutes = (): ReminderLeadMinutes =>
+  useSyncExternalStore(
+    subscribe,
+    () => reminderLead,
+    () => DEFAULT_REMINDER_LEAD_MINUTES,
   );

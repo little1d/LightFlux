@@ -21,6 +21,7 @@ export const projects: Translation['projects'] = {
   boardView: 'Board',
   boardEmpty: 'No tasks',
   addCard: 'New task',
+  movedTo: (project) => `Moved to ${project}`,
   dueOverdue: 'Overdue',
   dueToday: 'Today',
   dueTomorrow: 'Tomorrow',

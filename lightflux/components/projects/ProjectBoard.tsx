@@ -14,6 +14,10 @@ import { color, shadow } from '../../theme';
 import type { Language, Todo } from '../../types/todo';
 import { dueCardLabel, type DueStatus } from '../../utils/dueStatus';
 import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
+import {
+  boardDragSuppressedClick,
+  useBoardCardDrag,
+} from './useBoardCardDrag.web';
 import type { ProjectSection } from './types';
 
 const COLUMN_WIDTH = 280;
@@ -56,28 +60,43 @@ const AddCardButton = ({
 const Card = ({
   childCount,
   language,
+  onMove,
   onOpen,
   onToggle,
+  projectId,
   selected,
   today,
   todo,
 }: {
   childCount: number;
   language: Language;
+  onMove: (todoId: string, projectId: string) => void;
   onOpen: (id: string) => void;
   onToggle: (id: string) => void;
+  projectId: string;
   selected: boolean;
   today: string;
   todo: Todo;
 }) => {
   const [hovered, setHovered] = useState(false);
   const due = dueCardLabel(todo.scheduledDate, today, language);
+  const drag = useBoardCardDrag({
+    onMove,
+    projectId,
+    title: todo.title,
+    todoId: todo.id,
+  });
   return (
     <Pressable
       accessibilityRole="button"
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
-      onPress={() => onOpen(todo.id)}
+      onPress={() => {
+        if (boardDragSuppressedClick()) {
+          return;
+        }
+        onOpen(todo.id);
+      }}
       style={[
         styles.card,
         hovered && styles.cardHover,
@@ -96,12 +115,17 @@ const Card = ({
             <Ionicons color={color.textOnAccent} name="checkmark" size={11} />
           ) : null}
         </Pressable>
-        <Text
-          numberOfLines={3}
-          style={[styles.cardTitle, todo.completed && styles.cardTitleDone]}
+        <View
+          {...({ onPointerDown: drag.bind.onPointerDown } as object)}
+          style={styles.cardDragHandle}
         >
-          {todo.title}
-        </Text>
+          <Text
+            numberOfLines={3}
+            style={[styles.cardTitle, todo.completed && styles.cardTitleDone]}
+          >
+            {todo.title}
+          </Text>
+        </View>
       </View>
       <View style={styles.cardMeta}>
         <View style={styles.metaItem}>
@@ -142,6 +166,7 @@ const ProjectBoard = ({
   labels,
   language,
   onAddTask,
+  onMoveTask,
   onOpenTask,
   onToggleTask,
   sections,
@@ -152,6 +177,7 @@ const ProjectBoard = ({
   labels: Translation['projects'];
   language: Language;
   onAddTask: (title: string, projectId: string) => void;
+  onMoveTask: (todoId: string, projectId: string) => void;
   onOpenTask: (id: string) => void;
   onToggleTask: (id: string) => void;
   sections: ProjectSection[];
@@ -182,6 +208,7 @@ const ProjectBoard = ({
         return (
           <View
             key={section.id}
+            {...({ dataSet: { lfBoardColumn: section.id } } as object)}
             style={[
               styles.column,
               { backgroundColor: tint(section.color, 0.07) },
@@ -215,7 +242,9 @@ const ProjectBoard = ({
                     childCount={childCountByParent.get(todo.id) ?? 0}
                     key={todo.id}
                     language={language}
+                    onMove={onMoveTask}
                     onOpen={onOpenTask}
+                    projectId={section.id}
                     onToggle={onToggleTask}
                     selected={selectedTaskId === todo.id}
                     today={today}
@@ -343,6 +372,12 @@ const styles = StyleSheet.create({
   checkDone: {
     backgroundColor: color.accent,
     borderColor: color.accent,
+  },
+  cardDragHandle: {
+    flex: 1,
+    minWidth: 0,
+    // Web-only affordance; React Native's CursorValue union predates "grab".
+    ...({ cursor: 'grab' } as object),
   },
   cardTitle: {
     color: color.textPrimary,

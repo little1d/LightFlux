@@ -3,7 +3,10 @@ import { Platform } from 'react-native';
 import type { Language, Milestone, Todo } from '../types/todo';
 import { buildMilestoneReminderSchedules } from '../utils/milestoneReminder';
 import { buildTaskReminderSchedules } from '../utils/taskReminder';
-import { isTaskRemindersEnabled } from './reminderSettings';
+import {
+  getTaskReminderLeadMinutes,
+  isTaskRemindersEnabled,
+} from './reminderSettings';
 
 /**
  * OS notifications for scheduled reminders. Two sources share the plumbing:
@@ -394,7 +397,12 @@ export const reconcileTaskNotifications = (
   // Turned off: reconcile against nothing so reminders already handed to the
   // OS are cancelled rather than left to fire.
   const schedules = (isTaskRemindersEnabled()
-    ? buildTaskReminderSchedules(todos, language, from)
+    ? buildTaskReminderSchedules(
+        todos,
+        language,
+        from,
+        getTaskReminderLeadMinutes(),
+      )
     : []
   )
     .slice(0, MAX_SCHEDULES)

@@ -8,9 +8,13 @@ import {
   requestNotificationPermission,
 } from '../../../services/reminderNotifications';
 import {
+  REMINDER_LEAD_OPTIONS,
+  setTaskReminderLeadMinutes,
   setTaskRemindersEnabled,
+  useTaskReminderLeadMinutes,
   useTaskRemindersEnabled,
 } from '../../../services/reminderSettings';
+import type { ReminderLeadMinutes } from '../../../services/reminderSettings';
 import { useToast } from '../../ui/ToastProvider';
 import { SettingsSection } from '../SettingsSection';
 import { SettingOption, SettingRow, SettingSelect } from '../SettingsControls';
@@ -28,6 +32,13 @@ const GeneralPage = ({
   const labels = translations[language];
   const notify = useToast();
   const taskReminders = useTaskRemindersEnabled();
+  const reminderLead = useTaskReminderLeadMinutes();
+  const leadOptions: SettingOption<string>[] = REMINDER_LEAD_OPTIONS.map(
+    (minutes) => ({
+      label: labels.reminders.leadOption(minutes),
+      value: String(minutes),
+    }),
+  );
   const [focusedRow, setFocusedRow] = useState<string | null>(null);
   const appearance = useAppearance();
   const setLanguage = useTodoStore((state) => state.setLanguage);
@@ -107,6 +118,28 @@ const GeneralPage = ({
             value={taskReminders}
           />
         </SettingRow>
+        {taskReminders ? (
+          <SettingRow
+            compact={compact}
+            focused={focusedRow === 'reminder-lead'}
+            stacked={stacked}
+            title={labels.reminders.leadTitle}
+          >
+            <SettingSelect
+              closeLabel={labels.cancel}
+              compact={compact}
+              onFocusChange={focus('reminder-lead')}
+              onSelect={(value) =>
+                setTaskReminderLeadMinutes(
+                  Number(value) as ReminderLeadMinutes,
+                )
+              }
+              options={leadOptions}
+              value={String(reminderLead)}
+              width={controlWidth}
+            />
+          </SettingRow>
+        ) : null}
       </SettingsSection>
 
       <SettingsSection

@@ -21,6 +21,7 @@ export const projects: Translation['projects'] = {
   boardView: '看板',
   boardEmpty: '没有任务',
   addCard: '新建任务',
+  movedTo: (project) => `已移至「${project}」`,
   dueOverdue: '已逾期',
   dueToday: '今天',
   dueTomorrow: '明天',

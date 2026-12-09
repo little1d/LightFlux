@@ -6,7 +6,7 @@ import { translations } from '../../../content';
 import { DesktopPreferences } from '../../../services/desktopRuntime';
 import { flushChatState } from '../../../store/chatStore';
 import { useDesktopStore } from '../../../store/desktopStore';
-import { flushAppState } from '../../../store/todoStore';
+import { flushAppState } from '../../../store/todoLifecycle';
 import { color } from '../../../theme';
 import Button from '../../ui/Button';
 import { useToast } from '../../ui/ToastProvider';

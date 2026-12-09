@@ -4,6 +4,14 @@ import { useTodoStore } from '../../../store/todoStore';
 import { setAppearance, useAppearance } from '../../../theme';
 import type { Appearance } from '../../../theme';
 import { Language, OPTIONAL_NAVIGATION_ITEM_IDS } from '../../../types/todo';
+import {
+  requestNotificationPermission,
+} from '../../../services/reminderNotifications';
+import {
+  setTaskRemindersEnabled,
+  useTaskRemindersEnabled,
+} from '../../../services/reminderSettings';
+import { useToast } from '../../ui/ToastProvider';
 import { SettingsSection } from '../SettingsSection';
 import { SettingOption, SettingRow, SettingSelect } from '../SettingsControls';
 import SettingsSwitch from '../SettingsSwitch';
@@ -18,9 +26,22 @@ const GeneralPage = ({
   stacked,
 }: SettingsPageProps) => {
   const labels = translations[language];
+  const notify = useToast();
+  const taskReminders = useTaskRemindersEnabled();
   const [focusedRow, setFocusedRow] = useState<string | null>(null);
   const appearance = useAppearance();
   const setLanguage = useTodoStore((state) => state.setLanguage);
+  // Ask the OS first; only store "on" once permission is actually granted.
+  const toggleTaskReminders = async (next: boolean) => {
+    if (next) {
+      const granted = await requestNotificationPermission();
+      if (!granted) {
+        notify(labels.reminders.permissionDenied, 'error');
+        return;
+      }
+    }
+    setTaskRemindersEnabled(next);
+  };
   const focus = (row: string) => (focused: boolean) =>
     setFocusedRow(focused ? row : null);
   const appearanceOptions: { label: string; value: Appearance }[] = [
@@ -66,6 +87,24 @@ const GeneralPage = ({
             options={appearanceOptions}
             value={appearance}
             width={controlWidth}
+          />
+        </SettingRow>
+      </SettingsSection>
+
+      <SettingsSection compact={compact}>
+        <SettingRow
+          compact={compact}
+          description={labels.reminders.settingDescription}
+          focused={focusedRow === 'reminders'}
+          stacked={stacked}
+          title={labels.reminders.settingTitle}
+        >
+          <SettingsSwitch
+            label={labels.reminders.settingTitle}
+            onChange={(next) => void toggleTaskReminders(next)}
+            onFocusChange={focus('reminders')}
+            size={compact ? 'compact' : 'default'}
+            value={taskReminders}
           />
         </SettingRow>
       </SettingsSection>

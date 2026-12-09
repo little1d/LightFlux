@@ -17,4 +17,11 @@ export const projects: Translation['projects'] = {
   count: (count) => `${count} ${count === 1 ? 'task' : 'tasks'}`,
   expand: 'Expand project',
   collapse: 'Collapse project',
+  listView: 'List',
+  boardView: 'Board',
+  boardEmpty: 'No tasks',
+  addCard: 'New task',
+  dueOverdue: 'Overdue',
+  dueToday: 'Today',
+  dueTomorrow: 'Tomorrow',
 };

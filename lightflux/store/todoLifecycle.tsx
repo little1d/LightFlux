@@ -2,9 +2,11 @@ import React, { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import {
-  clearRuntimeMilestoneNotifications,
+  clearRuntimeReminders,
   reconcileMilestoneNotifications,
-} from '../services/milestoneNotifications';
+  reconcileTaskNotifications,
+} from '../services/reminderNotifications';
+import { useTaskRemindersEnabled } from '../services/reminderSettings';
 import {
   createAppStateBackup,
   parseAppStateBackup,
@@ -78,6 +80,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
   const purgeExpiredTrash = useTodoStore((state) => state.purgeExpiredTrash);
   const trashRetentionDays = useTodoStore((state) => state.trashRetentionDays);
   const profile = useTodoStore((state) => state.profile);
+  const taskRemindersEnabled = useTaskRemindersEnabled();
 
   useEffect(() => {
     void hydrate();
@@ -120,7 +123,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
     return () => {
       clearInterval(interval);
       appStateSubscription.remove();
-      clearRuntimeMilestoneNotifications();
+      clearRuntimeReminders();
       if (Platform.OS === 'web') {
         document.removeEventListener(
           'visibilitychange',
@@ -135,6 +138,36 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
     persistenceReady,
     purgeExpiredTrash,
     trashRetentionDays,
+  ]);
+
+  // Due reminders depend on the clock, not only on data: a task enters its
+  // lead window while the app is open. The short delay keeps typing from
+  // rescheduling the whole list on every edit; the interval keeps reminders
+  // fresh without waiting for the next change.
+  useEffect(() => {
+    if (!isHydrated || !persistenceReady) {
+      return undefined;
+    }
+    const reconcileTasks = () => {
+      const state = useTodoStore.getState();
+      reconcileTaskNotifications(state.allTodos, state.language).catch(
+        (error: unknown) => {
+          console.warn('Unable to schedule task reminders.', error);
+        },
+      );
+    };
+    const timer = setTimeout(reconcileTasks, 1500);
+    const interval = setInterval(reconcileTasks, 5 * 60 * 1000);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
+  }, [
+    allTodos,
+    isHydrated,
+    language,
+    persistenceReady,
+    taskRemindersEnabled,
   ]);
 
   useEffect(() => {

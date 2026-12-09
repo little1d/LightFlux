@@ -280,6 +280,14 @@ export const useProjectsController = (
     setActiveComposer(null);
     setTaskDraft('');
   };
+  // Board columns add without switching the list's composer state.
+  const addTaskToProject = (title: string, projectId: string) => {
+    const trimmed = title.trim();
+    if (!trimmed) {
+      return;
+    }
+    addTodo({ title: trimmed, scheduledDate: todayKey(), projectId });
+  };
   const submitTask = (sectionId: string) => {
     if (!taskDraft.trim()) {
       return;
@@ -381,6 +389,7 @@ export const useProjectsController = (
 
   return {
     activeComposer,
+    addTaskToProject,
     activeMenuSection,
     addProjectNear,
     cancelInlineComposer,

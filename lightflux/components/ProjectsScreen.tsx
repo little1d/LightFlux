@@ -1,8 +1,8 @@
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   useWindowDimensions,
   View,
@@ -14,15 +14,21 @@ import {
   DESKTOP_LAYOUT_BREAKPOINT,
   listContentMaxWidth,
 } from '../config/layout';
+import { useCurrentDateKey } from '../hooks/useCurrentDateKey';
+import { useTodoStore } from '../store/todoStore';
 import ProjectActionMenu from './projects/ProjectActionMenu';
+import ProjectBoard from './projects/ProjectBoard';
 import ProjectSectionCard from './projects/ProjectSectionCard';
 import { useProjectsController } from './projects/useProjectsController';
-import { OpenTaskMenu } from './tasks/useTaskContextMenu';
+import type { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import PageHeader from './ui/PageHeader';
+import SegmentedControl from './ui/SegmentedControl';
 import { useToast } from './ui/ToastProvider';
 import { INBOX_PROJECT_ID } from '../types/todo';
 import { color, shadow } from '../theme';
 import Button from './ui/Button';
+
+type ProjectsLayout = 'list' | 'board';
 
 const ProjectsScreen = ({
   onCloseTask,
@@ -43,99 +49,138 @@ const ProjectsScreen = ({
   );
   const { width } = useWindowDimensions();
   const compact = width < DESKTOP_LAYOUT_BREAKPOINT;
+  const today = useCurrentDateKey();
+  const language = useTodoStore((state) => state.language);
+  const [layout, setLayout] = useState<ProjectsLayout>('list');
   const canAddProject = controller.projectDraft.trim().length > 0;
+
+  const header = (
+    <PageHeader
+      actions={
+        <SegmentedControl
+          onChange={setLayout}
+          options={[
+            { label: controller.labels.projects.listView, value: 'list' },
+            { label: controller.labels.projects.boardView, value: 'board' },
+          ]}
+          value={layout}
+        />
+      }
+      compact={compact}
+      style={{
+        paddingBottom: layout === 'board' ? 14 : 20,
+        paddingTop: compact ? 4 : 16,
+      }}
+      title={controller.labels.projects.title}
+    />
+  );
+
+  const composer = (
+    <View
+      className="mb-5 flex-row items-center rounded-[18px] border p-1.5 pl-4"
+      nativeID="project-name-composer"
+      style={[styles.composer, styles.cardShadow]}
+    >
+      <TextInput
+        {...inputAccentProps}
+        accessibilityLabel={controller.labels.projects.projectPlaceholder}
+        className="h-11 flex-1 text-[14px]"
+        style={{ color: color.textPrimary }}
+        onChangeText={controller.setProjectDraft}
+        onSubmitEditing={controller.submitProject}
+        placeholder={controller.labels.projects.projectPlaceholder}
+        placeholderTextColor={color.textTertiary}
+        returnKeyType="done"
+        value={controller.projectDraft}
+      />
+      <Button
+        disabled={!canAddProject}
+        icon="add"
+        label={controller.labels.projects.addProject}
+        onPress={controller.submitProject}
+      />
+    </View>
+  );
 
   return (
     <View style={styles.screen}>
       <ExpoStatusBar style="dark" />
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            compact && styles.contentCompact,
-          ]}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-          style={[styles.scroll, { maxWidth: listContentMaxWidth(width) }]}
-        >
-          <PageHeader
-            compact={compact}
-            style={{
-              paddingBottom: 20,
-              paddingTop: compact ? 4 : 16,
-            }}
-            title={controller.labels.projects.title}
-          />
-
-          <View
-            className="mb-5 flex-row items-center rounded-[18px] border p-1.5 pl-4"
-            nativeID="project-name-composer"
-            style={[styles.composer, styles.cardShadow]}
-          >
-            <TextInput
-              {...inputAccentProps}
-              accessibilityLabel={
-                controller.labels.projects.projectPlaceholder
-              }
-              className="h-11 flex-1 text-[14px]" style={{ color: color.textPrimary }}
-              onChangeText={controller.setProjectDraft}
-              onSubmitEditing={controller.submitProject}
-              placeholder={controller.labels.projects.projectPlaceholder}
-              placeholderTextColor={color.textTertiary}
-              returnKeyType="done"
-              value={controller.projectDraft}
-            />
-            <Button
-              disabled={!canAddProject}
-              icon="add"
-              label={controller.labels.projects.addProject}
-              onPress={controller.submitProject}
-            />
+        {layout === 'board' ? (
+          <View style={[styles.boardLayout, compact && styles.contentCompact]}>
+            {header}
+            {composer}
+            <View style={styles.boardWrap}>
+              <ProjectBoard
+                childCountByParent={controller.childCountByParent}
+                labels={controller.labels.projects}
+                language={language}
+                onAddTask={controller.addTaskToProject}
+                onOpenTask={onEditTask}
+                onToggleTask={controller.toggleTodo}
+                sections={controller.sections}
+                selectedTaskId={selectedTaskId}
+                today={today}
+              />
+            </View>
           </View>
+        ) : (
+          <ScrollView
+            contentContainerStyle={[
+              styles.content,
+              compact && styles.contentCompact,
+            ]}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            style={[styles.scroll, { maxWidth: listContentMaxWidth(width) }]}
+          >
+            {header}
+            {composer}
 
-          {controller.sections.map((section, sectionIndex) => (
-            <ProjectSectionCard
-              activeComposer={controller.activeComposer}
-              childCountByParent={controller.childCountByParent}
-              expanded={controller.expanded[section.id] ?? false}
-              inlineComposer={controller.inlineComposer}
-              inlineDraft={controller.inlineDraft}
-              key={section.id}
-              labels={controller.labels}
-              onCancelInlineComposer={controller.cancelInlineComposer}
-              onCancelTaskComposer={controller.cancelTaskComposer}
-              onEditTask={onEditTask}
-              onInlineDraftChange={controller.setInlineDraft}
-              onMoveTask={controller.moveTask}
-              onOpenProjectMenu={controller.openProjectMenu}
-              onOpenInlineComposer={controller.openInlineComposer}
-              onOpenTaskComposer={() => controller.openComposer(section.id)}
-              onOpenTaskMenu={onOpenTaskMenu}
-              onReorderProject={(targetIndex) =>
-                controller.reorderProject(section.id, targetIndex)
-              }
-              onRenameTask={controller.renameTask}
-              onSubmitInlineTask={() => {
-                const newId = controller.submitInlineTask();
-                // 新任务生成后，焦点立即落到新任务（在右侧打开它）。
-                if (newId) {
-                  onEditTask(newId);
+            {controller.sections.map((section, sectionIndex) => (
+              <ProjectSectionCard
+                activeComposer={controller.activeComposer}
+                childCountByParent={controller.childCountByParent}
+                expanded={controller.expanded[section.id] ?? false}
+                inlineComposer={controller.inlineComposer}
+                inlineDraft={controller.inlineDraft}
+                key={section.id}
+                labels={controller.labels}
+                onCancelInlineComposer={controller.cancelInlineComposer}
+                onCancelTaskComposer={controller.cancelTaskComposer}
+                onEditTask={onEditTask}
+                onInlineDraftChange={controller.setInlineDraft}
+                onMoveTask={controller.moveTask}
+                onOpenProjectMenu={controller.openProjectMenu}
+                onOpenInlineComposer={controller.openInlineComposer}
+                onOpenTaskComposer={() => controller.openComposer(section.id)}
+                onOpenTaskMenu={onOpenTaskMenu}
+                onReorderProject={(targetIndex) =>
+                  controller.reorderProject(section.id, targetIndex)
                 }
-              }}
-              onSubmitTask={() => controller.submitTask(section.id)}
-              onTaskDraftChange={controller.setTaskDraft}
-              onToggle={() => controller.toggleProject(section.id)}
-              onToggleTask={controller.toggleTodo}
-              projectCount={controller.sections.length}
-              projectIndex={sectionIndex}
-              section={section}
-              selected={controller.projectMenu?.sectionId === section.id}
-              selectedTaskId={selectedTaskId}
-              siblingIndexById={controller.siblingIndexById}
-              taskDraft={controller.taskDraft}
-            />
-          ))}
-        </ScrollView>
+                onRenameTask={controller.renameTask}
+                onSubmitInlineTask={() => {
+                  const newId = controller.submitInlineTask();
+                  // 新任务生成后，焦点立即落到新任务（在右侧打开它）。
+                  if (newId) {
+                    onEditTask(newId);
+                  }
+                }}
+                onSubmitTask={() => controller.submitTask(section.id)}
+                onTaskDraftChange={controller.setTaskDraft}
+                onToggle={() => controller.toggleProject(section.id)}
+                onToggleTask={controller.toggleTodo}
+                projectCount={controller.sections.length}
+                projectIndex={sectionIndex}
+                section={section}
+                selected={controller.projectMenu?.sectionId === section.id}
+                selectedTaskId={selectedTaskId}
+                siblingIndexById={controller.siblingIndexById}
+                taskDraft={controller.taskDraft}
+              />
+            ))}
+          </ScrollView>
+        )}
       </SafeAreaView>
 
       {controller.projectMenu && controller.activeMenuSection ? (
@@ -154,8 +199,10 @@ const ProjectsScreen = ({
 };
 
 const styles = StyleSheet.create({
-  composer: { backgroundColor: color.surfaceCard, borderColor: color.borderSubtle },
-  // Concentric with the composer: 18px outer radius minus 6px padding.
+  composer: {
+    backgroundColor: color.surfaceCard,
+    borderColor: color.borderSubtle,
+  },
   screen: {
     backgroundColor: 'transparent',
     flex: 1,
@@ -173,6 +220,15 @@ const styles = StyleSheet.create({
   },
   contentCompact: {
     paddingTop: 70,
+  },
+  boardLayout: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+  },
+  boardWrap: {
+    flex: 1,
+    minHeight: 0,
   },
   cardShadow: {
     ...shadow.card,

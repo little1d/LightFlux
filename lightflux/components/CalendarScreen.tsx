@@ -27,33 +27,13 @@ import MobileQuickAddButton from './tasks/MobileQuickAddButton';
 import type { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { color, shadow } from '../theme';
 import PageHeader from './ui/PageHeader';
+import SegmentedControl from './ui/SegmentedControl';
 
 type CalendarMode = 'month' | 'week';
 
 // The time grid shows the work week by default, like Notion's "5 days", and
 // a single day on narrow windows where five columns leave no room for titles.
 const DAY_COUNT_OPTIONS = [1, 5, 7] as const;
-
-const Segment = ({
-  active,
-  label,
-  onPress,
-}: {
-  active: boolean;
-  label: string;
-  onPress: () => void;
-}) => (
-  <Pressable
-    accessibilityRole="button"
-    accessibilityState={{ selected: active }}
-    onPress={onPress}
-    style={[styles.segment, active && styles.segmentActive]}
-  >
-    <Text style={[styles.segmentText, active && styles.segmentTextActive]}>
-      {label}
-    </Text>
-  </Pressable>
-);
 
 const CalendarScreen = ({
   onAddTask,
@@ -194,29 +174,23 @@ const CalendarScreen = ({
         <Text style={styles.monthYear}>{displayMonth.getFullYear()}</Text>
       </View>
       <View style={styles.headerControls}>
-        <View style={styles.segments}>
-          <Segment
-            active={mode === 'month'}
-            label={labels.calendar.monthView}
-            onPress={() => switchMode('month')}
-          />
-          <Segment
-            active={mode === 'week'}
-            label={labels.calendar.weekView}
-            onPress={() => switchMode('week')}
-          />
-        </View>
+        <SegmentedControl
+          onChange={switchMode}
+          options={[
+            { label: labels.calendar.monthView, value: 'month' as const },
+            { label: labels.calendar.weekView, value: 'week' as const },
+          ]}
+          value={mode}
+        />
         {mode === 'week' ? (
-          <View style={styles.segments}>
-            {DAY_COUNT_OPTIONS.map((count) => (
-              <Segment
-                active={dayCount === count}
-                key={count}
-                label={labels.calendar.daysInView(count)}
-                onPress={() => changeDayCount(count)}
-              />
-            ))}
-          </View>
+          <SegmentedControl
+            onChange={changeDayCount}
+            options={DAY_COUNT_OPTIONS.map((count) => ({
+              label: labels.calendar.daysInView(count),
+              value: count,
+            }))}
+            value={dayCount}
+          />
         ) : null}
         {!isAtToday ? (
           <Pressable
@@ -426,29 +400,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-  },
-  segments: {
-    backgroundColor: color.surfaceSunken,
-    borderRadius: 9,
-    flexDirection: 'row',
-    padding: 2,
-  },
-  segment: {
-    borderRadius: 7,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-  },
-  segmentActive: {
-    backgroundColor: color.surfaceSolid,
-    ...shadow.card,
-  },
-  segmentText: {
-    color: color.textTertiary,
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  segmentTextActive: {
-    color: color.textPrimary,
   },
   todayPill: {
     backgroundColor: color.accentSoft,

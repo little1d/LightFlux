@@ -6,6 +6,7 @@ import { settings } from './settings';
 import { desktop } from './desktop';
 import { statistics } from './statistics';
 import { calendar } from './calendar';
+import { reminders } from './reminders';
 import { projects } from './projects';
 import { editor } from './editor';
 import { agent } from './agent';
@@ -19,6 +20,7 @@ export const zh: Translation = {
   desktop,
   statistics,
   calendar,
+  reminders,
   projects,
   editor,
   agent,

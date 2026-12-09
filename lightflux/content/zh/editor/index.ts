@@ -29,6 +29,7 @@ export const editor: Translation['editor'] = {
   metadataTitle: '任务信息',
   dateLabel: '日期',
   timeLabel: '时间',
+  endTimeLabel: '结束时间',
   allDay: '全天',
   projectLabel: '项目',
   milestoneLabel: '重要节点',

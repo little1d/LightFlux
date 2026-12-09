@@ -33,10 +33,14 @@ type Picker = 'date' | 'project' | 'priority' | null;
 
 const QuickAddTaskSheet = ({
   initialDate,
+  initialEndTime,
+  initialTime,
   onClose,
   visible,
 }: {
   initialDate?: string;
+  initialEndTime?: string;
+  initialTime?: string;
   onClose: () => void;
   visible: boolean;
 }) => {
@@ -58,6 +62,8 @@ const QuickAddTaskSheet = ({
   const labels = translations[language];
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(todayKey());
+  const [time, setTime] = useState<string | null>(null);
+  const [endTime, setEndTime] = useState<string | null>(null);
   const [projectId, setProjectId] = useState(INBOX_PROJECT_ID);
   const [priority, setPriority] = useState<TodoPriority>('none');
   const [picker, setPicker] = useState<Picker>(null);
@@ -71,7 +77,9 @@ const QuickAddTaskSheet = ({
     }
 
     setDate(initialDate ?? todayKey());
-  }, [initialDate, visible]);
+    setTime(initialTime ?? null);
+    setEndTime(initialEndTime ?? null);
+  }, [initialDate, initialEndTime, initialTime, visible]);
 
   if (!visible) {
     return null;
@@ -80,6 +88,8 @@ const QuickAddTaskSheet = ({
   const resetAndClose = () => {
     setTitle('');
     setDate(todayKey());
+    setTime(null);
+    setEndTime(null);
     setProjectId(INBOX_PROJECT_ID);
     setPriority('none');
     setPicker(null);
@@ -93,6 +103,8 @@ const QuickAddTaskSheet = ({
     addTodo({
       title,
       scheduledDate: date,
+      scheduledTime: time,
+      scheduledEndTime: endTime,
       projectId,
       priority,
     });
@@ -202,6 +214,18 @@ const QuickAddTaskSheet = ({
                       : TASK_PRIORITY_THEME[priority].color
                   }
                 />
+                {time ? (
+                  <View style={styles.timeChip}>
+                    <Ionicons
+                      color={color.accentText}
+                      name="time-outline"
+                      size={15}
+                    />
+                    <Text style={styles.timeChipText}>
+                      {endTime ? `${time}–${endTime}` : time}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
 
               {picker === 'date' ? (
@@ -391,6 +415,22 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 6,
     marginTop: 10,
+  },
+  timeChip: {
+    alignItems: 'center',
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
+    borderRadius: 9,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 8,
+  },
+  timeChipText: {
+    color: color.accentText,
+    fontSize: 12,
+    fontWeight: '600',
   },
   pickerButton: {
     alignItems: 'center',

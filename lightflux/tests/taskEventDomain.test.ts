@@ -23,6 +23,7 @@ const todo = (
   priority: 'none',
   scheduledDate: '2026-08-10',
   scheduledTime: null,
+  scheduledEndTime: null,
   sortOrder: 0,
   trashedAt: null,
   updatedAt: 10,
@@ -71,6 +72,7 @@ describe('task event domain', () => {
         completedAt: 100,
         scheduledDate: '2026-08-11',
         scheduledTime: '09:30',
+        scheduledEndTime: null,
         trashedAt: 100,
       }),
     ];

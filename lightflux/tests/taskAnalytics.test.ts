@@ -28,6 +28,7 @@ const todo = (
   priority: 'none',
   scheduledDate,
   scheduledTime: null,
+  scheduledEndTime: null,
   sortOrder: 0,
   trashedAt: null,
   updatedAt: timestamp(1),

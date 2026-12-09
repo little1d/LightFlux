@@ -59,6 +59,12 @@ export const useAppShellController = () => {
   const [quickAddInitialDate, setQuickAddInitialDate] = useState<string | null>(
     null,
   );
+  const [quickAddInitialTime, setQuickAddInitialTime] = useState<string | null>(
+    null,
+  );
+  const [quickAddInitialEndTime, setQuickAddInitialEndTime] = useState<
+    string | null
+  >(null);
   const [updateMenuOpen, setUpdateMenuOpen] = useState(false);
   const [settingsPanelOpen, setSettingsPanelOpen] = useState(false);
   const { height, width } = useWindowDimensions();
@@ -260,10 +266,15 @@ export const useAppShellController = () => {
   const closeSelectedTask = useCallback(() => {
     setSelectedTask(null);
   }, []);
-  const openCalendarAdd = useCallback((dateKey: string) => {
-    setQuickAddInitialDate(dateKey);
-    setQuickAddOpen(true);
-  }, []);
+  const openCalendarAdd = useCallback(
+    (dateKey: string, startTime?: string, endTime?: string) => {
+      setQuickAddInitialDate(dateKey);
+      setQuickAddInitialTime(startTime ?? null);
+      setQuickAddInitialEndTime(endTime ?? null);
+      setQuickAddOpen(true);
+    },
+    [],
+  );
   useEffect(() => {
     Animated.timing(settingsSlideAnim, {
       toValue: settingsPanelOpen ? 0 : -width,
@@ -472,6 +483,8 @@ export const useAppShellController = () => {
     pathname,
     persistenceReady,
     quickAddInitialDate,
+    quickAddInitialEndTime,
+    quickAddInitialTime,
     quickAddOpen,
     relaunchWithFlush,
     resolvedListPaneWidth,
@@ -483,6 +496,8 @@ export const useAppShellController = () => {
     setNavigationDrag,
     setNavigationVisible,
     setQuickAddInitialDate,
+    setQuickAddInitialEndTime,
+    setQuickAddInitialTime,
     setQuickAddOpen,
     setSearchOpen,
     setSelectedTask,

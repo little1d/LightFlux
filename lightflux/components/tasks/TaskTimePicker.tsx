@@ -11,33 +11,53 @@ import MenuItem from '../ui/MenuItem';
 import { color } from '../../theme';
 
 const TaskTimePicker = ({
+  allowAllDay = true,
   labels,
+  minTime = null,
   onSelect,
   value,
 }: {
+  allowAllDay?: boolean;
   labels: Translation;
+  /** Only offer times after this one (used for an end time). */
+  minTime?: string | null;
   onSelect: (value: string | null) => void;
   value: string | null;
 }) => {
+  const base = minTime
+    ? TASK_TIME_OPTIONS.filter((time) => time > minTime)
+    : TASK_TIME_OPTIONS;
   const options =
-    value && !TASK_TIME_OPTIONS.includes(value)
-      ? [...TASK_TIME_OPTIONS, value].sort()
-      : TASK_TIME_OPTIONS;
+    value && !base.includes(value) ? [...base, value].sort() : base;
 
   return (
     <View style={styles.container}>
-      <MenuItem
-        icon={<Ionicons color={color.textTertiary} name="sunny-outline" size={17} />}
-        label={labels.editor.allDay}
-        onPress={() => onSelect(null)}
-        selected={value === null}
-        trailing={
-          value === null ? (
-            <Ionicons color={color.accentText} name="checkmark" size={17} />
-          ) : null
-        }
-      />
-      <View style={styles.divider} />
+      {allowAllDay ? (
+        <>
+          <MenuItem
+            icon={
+              <Ionicons
+                color={color.textTertiary}
+                name="sunny-outline"
+                size={17}
+              />
+            }
+            label={labels.editor.allDay}
+            onPress={() => onSelect(null)}
+            selected={value === null}
+            trailing={
+              value === null ? (
+                <Ionicons
+                  color={color.accentText}
+                  name="checkmark"
+                  size={17}
+                />
+              ) : null
+            }
+          />
+          <View style={styles.divider} />
+        </>
+      ) : null}
       <FlatList
         contentContainerStyle={styles.options}
         data={options}

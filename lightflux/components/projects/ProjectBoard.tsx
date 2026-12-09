@@ -136,7 +136,11 @@ const Card = ({
           />
           <Text style={[styles.metaText, { color: dueColor(due.status) }]}>
             {due.text}
-            {todo.scheduledTime ? ` ${todo.scheduledTime}` : ''}
+            {todo.scheduledTime
+              ? ` ${todo.scheduledTime}${
+                  todo.scheduledEndTime ? `–${todo.scheduledEndTime}` : ''
+                }`
+              : ''}
           </Text>
         </View>
         {todo.priority !== 'none' ? (

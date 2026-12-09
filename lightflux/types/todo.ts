@@ -57,6 +57,8 @@ export interface Todo {
   updatedAt: number;
   scheduledDate: string;
   scheduledTime: string | null;
+  /** Optional end of a time range; null means a point in time. */
+  scheduledEndTime: string | null;
   projectId: string;
   milestoneId: string | null;
   parentId: string | null;
@@ -214,6 +216,7 @@ export interface NewTodo {
   title: string;
   scheduledDate: string;
   scheduledTime?: string | null;
+  scheduledEndTime?: string | null;
   projectId?: string;
   milestoneId?: string | null;
   parentId?: string | null;
@@ -255,6 +258,7 @@ export type TodoUpdate = Partial<
     | 'title'
     | 'scheduledDate'
     | 'scheduledTime'
+    | 'scheduledEndTime'
     | 'projectId'
     | 'milestoneId'
     | 'parentId'

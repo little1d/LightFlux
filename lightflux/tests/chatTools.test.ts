@@ -30,7 +30,7 @@ const record = (name: string, args: object): ChatToolRecord => ({
 });
 const task = (id: string, title: string, projectId = 'inbox'): Todo => ({
   id, title, projectId, completed: false, completedAt: null, createdAt: 10, updatedAt: 10,
-  scheduledDate: '2026-10-06', scheduledTime: null, milestoneId: null, parentId: null, priority: 'none',
+  scheduledDate: '2026-10-06', scheduledTime: null, scheduledEndTime: null, milestoneId: null, parentId: null, priority: 'none',
   sortOrder: 0, trashedAt: null, content: { type: 'doc', content: [{ type: 'paragraph' }] },
 });
 

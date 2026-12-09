@@ -7,6 +7,11 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Calendar: press and drag across a day's time grid to pick a span, then add a
+  task for exactly those hours; a plain click picks a 30-minute slot. Tasks now
+  carry an optional end time, shown as "14:00–15:30" in the calendar, the board
+  and the task details, and a block is as tall as its span. The details pane
+  gained an end-time chip for adjusting a span after creating it.
 - Projects can be shown as a board: one column per project with a card for each
   task, its due date (overdue in red, today in amber), priority and subtask
   count. Click a card to open it, tick it to complete it, drag it to another
@@ -28,6 +33,10 @@ written for people using LightFlux rather than for repository maintainers.
   that shipped.
 - The CLI is published on npm as `lightflux`, so `npx lightflux@latest` works
   without a checkout.
+
+### Removed
+
+- Settings no longer has a CLI & agents page; the CLI is set up outside the app.
 
 ## [1.1.8] - 2026-12-06
 

@@ -3,7 +3,7 @@ import type { StoreApi } from 'zustand';
 import type { TodoStore } from '../todoStore';
 import { INBOX_PROJECT_ID, Todo } from '../../types/todo';
 import { emptyRichTextDocument } from '../../utils/richText';
-import { normalizeTaskTime } from '../../utils/taskTime';
+import { normalizeEndTime, normalizeTaskTime } from '../../utils/taskTime';
 import { milestoneState } from '../milestoneDomain';
 import {
   byTodoOrder,
@@ -49,6 +49,10 @@ export const createTaskActions = (
         updatedAt: timestamp,
         scheduledDate: todo.scheduledDate,
         scheduledTime: normalizeTaskTime(todo.scheduledTime),
+        scheduledEndTime: normalizeEndTime(
+          normalizeTaskTime(todo.scheduledTime),
+          todo.scheduledEndTime,
+        ),
         projectId: todo.projectId ?? INBOX_PROJECT_ID,
         milestoneId: todo.milestoneId ?? null,
         parentId: todo.parentId ?? null,
@@ -148,13 +152,26 @@ export const createTaskActions = (
         return state;
       }
       const timestamp = Date.now();
-      const normalizedChanges =
+      // Start and end are normalized together: an end without a start, or one
+      // at or before it, is dropped rather than stored as an impossible range.
+      const start =
         changes.scheduledTime === undefined
-          ? changes
-          : {
-              ...changes,
-              scheduledTime: normalizeTaskTime(changes.scheduledTime),
-            };
+          ? target.scheduledTime
+          : normalizeTaskTime(changes.scheduledTime);
+      const end =
+        changes.scheduledEndTime === undefined
+          ? target.scheduledEndTime
+          : changes.scheduledEndTime;
+      const normalizedChanges = {
+        ...changes,
+        ...(changes.scheduledTime === undefined
+          ? {}
+          : { scheduledTime: start }),
+        ...(changes.scheduledTime === undefined &&
+        changes.scheduledEndTime === undefined
+          ? {}
+          : { scheduledEndTime: normalizeEndTime(start, end) }),
+      };
       const scheduleChanged =
         (normalizedChanges.scheduledDate !== undefined &&
           normalizedChanges.scheduledDate !== target.scheduledDate) ||

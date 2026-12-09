@@ -20,7 +20,6 @@ import { useTodoStore } from '../store/todoStore';
 import type { OptionalNavigationItemId } from '../types/todo';
 import { color } from '../theme';
 import IconButton from './ui/IconButton';
-import CliPage from './settings/pages/CliPage';
 import DataPage from './settings/pages/DataPage';
 import DockPage from './settings/pages/DockPage';
 import GeneralPage from './settings/pages/GeneralPage';
@@ -40,7 +39,6 @@ const PAGE_COMPONENTS: Record<SettingsPageId, ComponentType<SettingsPageProps>> 
   profile: ProfilePage,
   general: GeneralPage,
   data: DataPage,
-  cli: CliPage,
   updates: UpdatesPage,
   dock: DockPage,
 };

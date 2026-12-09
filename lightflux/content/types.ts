@@ -348,6 +348,7 @@ export interface Translation {
     boardView: string;
     boardEmpty: string;
     addCard: string;
+    movedTo: (project: string) => string;
     dueOverdue: string;
     dueToday: string;
     dueTomorrow: string;
@@ -357,6 +358,8 @@ export interface Translation {
     dueOn: (date: string) => string;
     settingTitle: string;
     settingDescription: string;
+    leadTitle: string;
+    leadOption: (minutes: number) => string;
     permissionDenied: string;
   };
   editor: {

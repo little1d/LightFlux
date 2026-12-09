@@ -116,6 +116,7 @@ const ProjectsScreen = ({
                 labels={controller.labels.projects}
                 language={language}
                 onAddTask={controller.addTaskToProject}
+                onMoveTask={controller.moveTaskToProject}
                 onOpenTask={onEditTask}
                 onToggleTask={controller.toggleTodo}
                 sections={controller.sections}

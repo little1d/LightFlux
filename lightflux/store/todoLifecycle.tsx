@@ -6,7 +6,10 @@ import {
   reconcileMilestoneNotifications,
   reconcileTaskNotifications,
 } from '../services/reminderNotifications';
-import { useTaskRemindersEnabled } from '../services/reminderSettings';
+import {
+  useTaskReminderLeadMinutes,
+  useTaskRemindersEnabled,
+} from '../services/reminderSettings';
 import {
   createAppStateBackup,
   parseAppStateBackup,
@@ -81,6 +84,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
   const trashRetentionDays = useTodoStore((state) => state.trashRetentionDays);
   const profile = useTodoStore((state) => state.profile);
   const taskRemindersEnabled = useTaskRemindersEnabled();
+  const reminderLead = useTaskReminderLeadMinutes();
 
   useEffect(() => {
     void hydrate();
@@ -167,6 +171,7 @@ export const TodoProvider = ({ children }: { children: React.ReactNode }) => {
     isHydrated,
     language,
     persistenceReady,
+    reminderLead,
     taskRemindersEnabled,
   ]);
 

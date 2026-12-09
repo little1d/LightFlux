@@ -91,6 +91,26 @@ describe('buildTaskReminderSchedules', () => {
     ).toEqual([]);
   });
 
+  it('uses a configurable lead time', () => {
+    const [schedule] = buildTaskReminderSchedules(
+      [task({ scheduledDate: '2026-12-09', scheduledTime: '14:30' })],
+      'zh',
+      from,
+      10,
+    );
+    expect(schedule.fireDate).toEqual(new Date(2026, 11, 9, 14, 20));
+  });
+
+  it('handles a lead time that crosses back over midnight', () => {
+    const [schedule] = buildTaskReminderSchedules(
+      [task({ scheduledDate: '2026-12-10', scheduledTime: '00:10' })],
+      'zh',
+      from,
+      30,
+    );
+    expect(schedule.fireDate).toEqual(new Date(2026, 11, 9, 23, 40));
+  });
+
   it('sorts by fire time', () => {
     const schedules = buildTaskReminderSchedules(
       [

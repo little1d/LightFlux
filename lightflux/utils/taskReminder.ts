@@ -9,6 +9,7 @@ import { fromDateKey, toDateKey } from './date';
  */
 
 export const TASK_REMINDER_LEAD_MINUTES = 30;
+/** Options offered in Settings; the scheduler accepts any value. */
 export const TASK_REMINDER_HORIZON_DAYS = 7;
 export const ALL_DAY_REMINDER_HOUR = 9;
 
@@ -53,6 +54,7 @@ export const buildTaskReminderSchedules = (
   todos: Todo[],
   language: Language,
   from = new Date(),
+  leadMinutes = TASK_REMINDER_LEAD_MINUTES,
 ): TaskReminderSchedule[] => {
   const labels = translations[language].reminders;
   const fromTime = from.getTime();
@@ -79,13 +81,7 @@ export const buildTaskReminderSchedules = (
     if (todo.scheduledTime) {
       const [hours, minutes] = todo.scheduledTime.split(':').map(Number);
       dueDate = new Date(year, month, day, hours, minutes);
-      fireDate = new Date(
-        year,
-        month,
-        day,
-        hours,
-        minutes - TASK_REMINDER_LEAD_MINUTES,
-      );
+      fireDate = new Date(year, month, day, hours, minutes - leadMinutes);
     } else {
       // All-day tasks are due at the end of their day; remind in the morning.
       dueDate = new Date(year, month, day, 23, 59);

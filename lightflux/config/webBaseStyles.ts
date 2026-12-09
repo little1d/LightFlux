@@ -118,6 +118,23 @@ html, body { overscroll-behavior: none; }
   [data-lf-page] { animation: none; }
 }
 /*
+ * Board drag: the column under the pointer gets an accent outline so the drop
+ * target is unambiguous. Set from the pointer handler, not React state, so
+ * moving across columns does not re-render the board.
+ */
+[data-lf-board-column] {
+  transition: outline-color 120ms ease;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+[data-lf-board-column][data-lf-board-over] {
+  outline-color: var(--lf-accent);
+  box-shadow: 0 0 0 3px var(--lf-accent-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lf-board-column] { transition: none; }
+}
+/*
  * Task rows: the "more" button fades out at rest so a list of rows reads as
  * titles, and comes back when the pointer or keyboard is on that row. The
  * button keeps its space, so nothing shifts.

@@ -61,6 +61,7 @@ export const useProjectsController = (
     projects,
     language,
     renameProject,
+    moveTodoToProject,
     reorderProject,
     reorderTask,
     todos,
@@ -71,6 +72,7 @@ export const useProjectsController = (
       addProject: state.addProject,
       addTodo: state.addTodo,
       deleteProject: state.deleteProject,
+      moveTodoToProject: state.moveTodoToProject,
       projects: state.projects,
       language: state.language,
       renameProject: state.renameProject,
@@ -175,6 +177,17 @@ export const useProjectsController = (
       });
     },
     [closeActiveTask, sections],
+  );
+  const moveTaskToProject = useCallback(
+    (todoId: string, projectId: string) => {
+      const target = sections.find((section) => section.id === projectId);
+      if (!target) {
+        return;
+      }
+      moveTodoToProject(todoId, projectId);
+      notify(labels.projects.movedTo(target.name), 'success');
+    },
+    [labels.projects, moveTodoToProject, notify, sections],
   );
   const moveTask = useCallback(
     (id: string, targetIndex: number) => {
@@ -404,6 +417,7 @@ export const useProjectsController = (
     inlineDraft,
     labels,
     moveTask,
+    moveTaskToProject,
     openComposer,
     openProjectMenu,
     openInlineComposer,

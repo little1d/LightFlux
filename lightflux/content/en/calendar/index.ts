@@ -10,4 +10,10 @@ export const calendar: Translation['calendar'] = {
   nextMonth: 'Next month',
   today: 'Today',
   tasksForDate: (count) => `${count} ${count === 1 ? 'task' : 'tasks'}`,
+  allDay: 'All day',
+  monthView: 'Month',
+  weekView: 'Week',
+  daysInView: (count) => `${count} ${count === 1 ? 'day' : 'days'}`,
+  previousWeek: 'Previous week',
+  nextWeek: 'Next week',
 };

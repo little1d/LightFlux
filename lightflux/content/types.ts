@@ -319,6 +319,12 @@ export interface Translation {
     nextMonth: string;
     today: string;
     tasksForDate: (count: number) => string;
+    allDay: string;
+    monthView: string;
+    weekView: string;
+    daysInView: (count: number) => string;
+    previousWeek: string;
+    nextWeek: string;
   };
   projects: {
     title: string;

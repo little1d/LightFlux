@@ -7,6 +7,11 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Calendar has a week view: a time grid with an all-day row, each task placed
+  at its time, overlapping tasks side by side, and a line at the current time.
+  It opens on the work week and can show 1, 5 or 7 days; a narrow window starts
+  on a single day. Clicking an empty slot adds a task for that day, and
+  clicking a task opens it.
 - Homebrew install on macOS: `brew install --cask little1d/tap/lightflux`. The
   cask is generated from the release checksums, so it always installs the build
   that shipped.

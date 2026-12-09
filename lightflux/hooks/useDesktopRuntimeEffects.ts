@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
-import { flushAppState } from '../store/todoStore';
+import { flushAppState } from '../store/todoLifecycle';
 import { flushChatState } from '../store/chatStore';
 import { listenForLocalApi } from '../services/localApiBridge';
 import {

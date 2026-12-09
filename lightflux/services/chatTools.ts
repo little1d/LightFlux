@@ -2,7 +2,8 @@ import { ChatError } from '../agent/chat';
 import type { ChatToolRecord } from '../agent/chat';
 import { prepareChatTool, projectRow, taskRow, validToolRequest } from '../agent/chatTools';
 import type { ToolPreview } from '../agent/chatTools';
-import { flushAppState, persistedState, persistedStoreSlice, useTodoStore } from '../store/todoStore';
+import { flushAppState } from '../store/todoLifecycle';
+import { persistedState, persistedStoreSlice, useTodoStore } from '../store/todoStore';
 import type { Project, Todo } from '../types/todo';
 import { executeLocalRequest, stateFingerprint } from './localWorkspace';
 

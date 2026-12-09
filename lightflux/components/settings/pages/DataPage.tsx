@@ -9,11 +9,8 @@ import {
 } from '../../../services/desktopRuntime';
 import { useDesktopStore } from '../../../store/desktopStore';
 import { selectExpiredTrashIds, trashRetentionMs } from '../../../store/todoDomain';
-import {
-  exportAppStateBackup,
-  restoreAppStateBackup,
-  useTodoStore,
-} from '../../../store/todoStore';
+import { exportAppStateBackup, restoreAppStateBackup } from '../../../store/todoLifecycle';
+import { useTodoStore } from '../../../store/todoStore';
 import {
   TRASH_RETENTION_DAY_OPTIONS,
   TrashRetentionDays,

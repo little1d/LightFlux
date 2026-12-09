@@ -8,6 +8,10 @@ const mocks = vi.hoisted(() => ({
   flush: vi.fn(),
 }));
 
+vi.mock('../store/todoLifecycle', () => ({
+  flushAppState: mocks.flush,
+}));
+
 vi.mock('../store/todoStore', () => ({
   useTodoStore: {
     getState: () => ({

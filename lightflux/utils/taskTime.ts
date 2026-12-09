@@ -14,3 +14,22 @@ export const isTaskTime = (value: unknown): value is string =>
 
 export const normalizeTaskTime = (value: unknown): string | null =>
   isTaskTime(value) ? value : null;
+
+/**
+ * An end time only makes sense with a start, and only after it. "HH:MM"
+ * strings compare correctly as text, so a plain comparison is enough.
+ */
+export const normalizeEndTime = (
+  start: string | null,
+  end: unknown,
+): string | null =>
+  start && isTaskTime(end) && end > start ? end : null;
+
+/** 570 → "09:30", clamped to a real clock time. */
+export const timeFromMinutes = (minutes: number): string => {
+  const bounded = Math.max(0, Math.min(23 * 60 + 59, Math.round(minutes)));
+  const hours = Math.floor(bounded / 60);
+  return `${hours.toString().padStart(2, '0')}:${(bounded % 60)
+    .toString()
+    .padStart(2, '0')}`;
+};

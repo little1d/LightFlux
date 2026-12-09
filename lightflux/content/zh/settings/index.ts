@@ -52,7 +52,6 @@ export const settings: Translation['settings'] = {
     profile: '个人资料',
     general: '常规',
     data: '数据与备份',
-    cli: 'CLI 与 Agent',
     updates: '软件更新',
     dock: 'Dock 与窗口',
   },

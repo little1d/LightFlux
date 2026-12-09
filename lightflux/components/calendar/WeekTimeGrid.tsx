@@ -18,6 +18,8 @@ import {
   minutesFromTaskTime,
 } from '../../utils/calendarWeek';
 import { fromDateKey } from '../../utils/date';
+import { timeFromMinutes } from '../../utils/taskTime';
+import { useSlotSelection } from './useSlotSelection.web';
 
 const HOUR_HEIGHT = 52;
 const GUTTER_WIDTH = 56;
@@ -38,6 +40,152 @@ const currentMinutes = (): number => {
   return now.getHours() * 60 + now.getMinutes();
 };
 
+/**
+ * One day of the grid. Selecting a range here is the point of the time axis:
+ * press at 14:00 and release at 15:30 to add a task for that span.
+ */
+const DayColumn = ({
+  addTaskLabel,
+  dateKey,
+  language,
+  nowMinutes,
+  onAddTask,
+  onOpenTask,
+  placements,
+  projectColors,
+  selectedTaskId,
+  timed,
+  today,
+}: {
+  addTaskLabel: string;
+  dateKey: string;
+  language: Language;
+  nowMinutes: number;
+  onAddTask: (dateKey: string, startTime?: string, endTime?: string) => void;
+  onOpenTask: (id: string) => void;
+  placements: Map<string, { lane: number; lanes: number }>;
+  projectColors: Map<string, string>;
+  selectedTaskId: string | null;
+  timed: Todo[];
+  today: string;
+}) => {
+  const slot = useSlotSelection({
+    dateKey,
+    hourHeight: HOUR_HEIGHT,
+    onSelect: (key, start, end) =>
+      onAddTask(key, timeFromMinutes(start), timeFromMinutes(end)),
+  });
+
+  return (
+    <View
+      {...({
+        dataSet: { lfDayColumn: dateKey },
+        onPointerDown: slot.bind.onPointerDown,
+      } as object)}
+      style={styles.dayColumn}
+    >
+      {HOURS.map((hour) => (
+        <View
+          key={hour}
+          style={[
+            styles.hourCell,
+            { top: hour * HOUR_HEIGHT, height: HOUR_HEIGHT },
+          ]}
+        >
+          <View style={styles.halfHourLine} />
+        </View>
+      ))}
+
+      {slot.selection ? (
+        <View
+          pointerEvents="none"
+          style={[
+            styles.selection,
+            {
+              top: (slot.selection.start / 60) * HOUR_HEIGHT,
+              height:
+                ((slot.selection.end - slot.selection.start) / 60) *
+                  HOUR_HEIGHT -
+                2,
+            },
+          ]}
+        >
+          <Text style={styles.selectionText}>
+            {timeFromMinutes(slot.selection.start)}–
+            {timeFromMinutes(slot.selection.end)}
+          </Text>
+        </View>
+      ) : null}
+
+      {timed.map((todo) => {
+        const start = minutesFromTaskTime(todo.scheduledTime) ?? 0;
+        const end =
+          minutesFromTaskTime(todo.scheduledEndTime) ??
+          start + DEFAULT_DURATION_MINUTES;
+        const placement = placements.get(todo.id) ?? { lane: 0, lanes: 1 };
+        const width = 100 / placement.lanes;
+        const projectColor =
+          projectColors.get(todo.projectId) ?? color.accent;
+        const height = Math.max(
+          MIN_BLOCK_HEIGHT,
+          ((end - start) / 60) * HOUR_HEIGHT - 2,
+        );
+        const timeLabel = todo.scheduledEndTime
+          ? `${todo.scheduledTime}–${todo.scheduledEndTime}`
+          : todo.scheduledTime ?? '';
+        return (
+          <Pressable
+            {...({ dataSet: { lfEventBlock: '' } } as object)}
+            accessibilityRole="button"
+            key={todo.id}
+            onPress={() => onOpenTask(todo.id)}
+            style={[
+              styles.blockSlot,
+              {
+                height,
+                left: `${placement.lane * width}%`,
+                top: (start / 60) * HOUR_HEIGHT,
+                width: `${width}%`,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.block,
+                { backgroundColor: tint(projectColor, 0.15) },
+                selectedTaskId === todo.id && styles.blockSelected,
+                todo.completed && styles.taskCompleted,
+              ]}
+            >
+              <View
+                style={[styles.blockBar, { backgroundColor: projectColor }]}
+              />
+              <View style={styles.blockBody}>
+                <Text numberOfLines={2} style={styles.blockTitle}>
+                  {todo.title}
+                </Text>
+                <Text numberOfLines={1} style={styles.blockTime}>
+                  {timeLabel}
+                </Text>
+              </View>
+            </View>
+          </Pressable>
+        );
+      })}
+
+      {dateKey === today ? (
+        <View
+          pointerEvents="none"
+          style={[styles.nowLine, { top: (nowMinutes / 60) * HOUR_HEIGHT }]}
+        >
+          <View style={styles.nowDot} />
+          <View style={styles.nowBar} />
+        </View>
+      ) : null}
+    </View>
+  );
+};
+
 const WeekTimeGrid = ({
   addTaskLabel,
   days,
@@ -54,7 +202,11 @@ const WeekTimeGrid = ({
   days: string[];
   labels: Translation['calendar'];
   language: Language;
-  onAddTask: (dateKey: string) => void;
+  onAddTask: (
+    dateKey: string,
+    startTime?: string,
+    endTime?: string,
+  ) => void;
   onOpenTask: (id: string) => void;
   projects: Project[];
   selectedTaskId: string | null;
@@ -205,98 +357,27 @@ const WeekTimeGrid = ({
               timed.map((todo) => {
                 const start =
                   minutesFromTaskTime(todo.scheduledTime) ?? 0;
-                return {
-                  id: todo.id,
-                  start,
-                  end: start + DEFAULT_DURATION_MINUTES,
-                };
+                const end =
+                  minutesFromTaskTime(todo.scheduledEndTime) ??
+                  start + DEFAULT_DURATION_MINUTES;
+                return { id: todo.id, start, end };
               }),
             );
             return (
-              <View key={dateKey} style={styles.dayColumn}>
-                {HOURS.map((hour) => (
-                  <Pressable
-                    accessibilityLabel={`${addTaskLabel}: ${dateKey}`}
-                    accessibilityRole="button"
-                    key={hour}
-                    onPress={() => onAddTask(dateKey)}
-                    style={[
-                      styles.hourCell,
-                      { top: hour * HOUR_HEIGHT, height: HOUR_HEIGHT },
-                    ]}
-                  >
-                    <View style={styles.halfHourLine} />
-                  </Pressable>
-                ))}
-
-                {timed.map((todo) => {
-                  const start = minutesFromTaskTime(todo.scheduledTime) ?? 0;
-                  const placement = placements.get(todo.id) ?? {
-                    lane: 0,
-                    lanes: 1,
-                  };
-                  const width = 100 / placement.lanes;
-                  const projectColor =
-                    projectColors.get(todo.projectId) ?? color.accent;
-                  const height = Math.max(
-                    MIN_BLOCK_HEIGHT,
-                    (DEFAULT_DURATION_MINUTES / 60) * HOUR_HEIGHT - 2,
-                  );
-                  return (
-                    <Pressable
-                      accessibilityRole="button"
-                      key={todo.id}
-                      onPress={() => onOpenTask(todo.id)}
-                      style={[
-                        styles.blockSlot,
-                        {
-                          height,
-                          left: `${placement.lane * width}%`,
-                          top: (start / 60) * HOUR_HEIGHT,
-                          width: `${width}%`,
-                        },
-                      ]}
-                    >
-                      <View
-                        style={[
-                          styles.block,
-                          { backgroundColor: tint(projectColor, 0.15) },
-                          selectedTaskId === todo.id && styles.blockSelected,
-                          todo.completed && styles.taskCompleted,
-                        ]}
-                      >
-                        <View
-                          style={[
-                            styles.blockBar,
-                            { backgroundColor: projectColor },
-                          ]}
-                        />
-                        <View style={styles.blockBody}>
-                          <Text numberOfLines={2} style={styles.blockTitle}>
-                            {todo.title}
-                          </Text>
-                          <Text numberOfLines={1} style={styles.blockTime}>
-                            {todo.scheduledTime}
-                          </Text>
-                        </View>
-                      </View>
-                    </Pressable>
-                  );
-                })}
-
-                {dateKey === today ? (
-                  <View
-                    pointerEvents="none"
-                    style={[
-                      styles.nowLine,
-                      { top: (nowMinutes / 60) * HOUR_HEIGHT },
-                    ]}
-                  >
-                    <View style={styles.nowDot} />
-                    <View style={styles.nowBar} />
-                  </View>
-                ) : null}
-              </View>
+              <DayColumn
+                addTaskLabel={addTaskLabel}
+                dateKey={dateKey}
+                key={dateKey}
+                language={language}
+                nowMinutes={nowMinutes}
+                onAddTask={onAddTask}
+                onOpenTask={onOpenTask}
+                placements={placements}
+                projectColors={projectColors}
+                selectedTaskId={selectedTaskId}
+                timed={timed}
+                today={today}
+              />
             );
           })}
         </View>
@@ -445,6 +526,23 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: HOUR_HEIGHT / 2,
+  },
+  selection: {
+    backgroundColor: color.accentSoft,
+    borderColor: color.accentBorder,
+    borderRadius: 6,
+    borderWidth: 1,
+    left: 2,
+    paddingHorizontal: 3,
+    paddingTop: 2,
+    position: 'absolute',
+    right: 2,
+    zIndex: 1,
+  },
+  selectionText: {
+    color: color.accentText,
+    fontSize: 10,
+    fontWeight: '600',
   },
   blockSlot: {
     paddingBottom: 2,

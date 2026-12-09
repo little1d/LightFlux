@@ -397,6 +397,7 @@ const applyCreate = (
       operation.scheduledTime ?? null,
       operation.operationId,
     ),
+    scheduledEndTime: null,
     projectId,
     milestoneId: null,
     parentId: parent?.id ?? null,

@@ -28,7 +28,13 @@ import {
 import TaskTimePicker from '../tasks/TaskTimePicker';
 import { color } from '../../theme';
 
-type PickerKind = 'date' | 'time' | 'milestone' | 'project' | 'priority';
+type PickerKind =
+  | 'date'
+  | 'time'
+  | 'endTime'
+  | 'milestone'
+  | 'project'
+  | 'priority';
 
 const MetadataChip = ({
   active,
@@ -134,6 +140,10 @@ const TaskEditorMetadata = ({
     updateTodo(todo.id, { scheduledTime });
     closePicker();
   };
+  const setEndTime = (scheduledEndTime: string | null) => {
+    updateTodo(todo.id, { scheduledEndTime });
+    closePicker();
+  };
   const setPriority = (priority: TodoPriority) => {
     updateTodo(todo.id, { priority });
     closePicker();
@@ -158,10 +168,25 @@ const TaskEditorMetadata = ({
       <MetadataChip
         active={picker === 'time'}
         icon="time-outline"
-        label={todo.scheduledTime ?? labels.editor.allDay}
+        label={
+          todo.scheduledTime
+            ? todo.scheduledEndTime
+              ? `${todo.scheduledTime}–${todo.scheduledEndTime}`
+              : todo.scheduledTime
+            : labels.editor.allDay
+        }
         onPress={openPicker('time')}
         tint={todo.scheduledTime ? color.accentText : undefined}
       />
+      {todo.scheduledTime ? (
+        <MetadataChip
+          active={picker === 'endTime'}
+          icon="arrow-forward-outline"
+          label={todo.scheduledEndTime ?? labels.editor.endTimeLabel}
+          onPress={openPicker('endTime')}
+          tint={todo.scheduledEndTime ? color.accentText : undefined}
+        />
+      ) : null}
       <MetadataChip
         active={picker === 'project'}
         icon="folder-outline"
@@ -224,6 +249,24 @@ const TaskEditorMetadata = ({
               }
             />
           ))}
+        </MenuSurface>
+      ) : null}
+
+      {picker === 'endTime' ? (
+        <MenuSurface
+          closeLabel={labels.cancel}
+          estimatedHeight={330}
+          onClose={closePicker}
+          position={position}
+          width={240}
+        >
+          <TaskTimePicker
+            allowAllDay={false}
+            labels={labels}
+            minTime={todo.scheduledTime}
+            onSelect={setEndTime}
+            value={todo.scheduledEndTime}
+          />
         </MenuSurface>
       ) : null}
 

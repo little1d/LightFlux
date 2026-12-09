@@ -23,7 +23,6 @@ describe('settings navigation', () => {
       'profile',
       'general',
       'data',
-      'cli',
       'updates',
     ]);
     expect(visible({ isDesktop: true, isMacos: true })).toContain('dock');

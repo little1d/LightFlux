@@ -29,7 +29,11 @@ export interface AppShellValue {
   openActiveTask: (id: string) => void;
   closeActiveTask: () => void;
   openTrashedTask: (id: string) => void;
-  openCalendarAdd: (dateKey: string) => void;
+  openCalendarAdd: (
+    dateKey: string,
+    startTime?: string,
+    endTime?: string,
+  ) => void;
   notify: (message: string, variant?: ToastVariant) => void;
   changeView: (view: AppView) => void;
   hiddenNavigationItems: OptionalNavigationItemId[];

@@ -83,7 +83,7 @@ export interface Translation {
     trashRetentionShrinkConfirm: string;
     /** Settings navigation: group headings, page names, and search. */
     groups: Record<'personal' | 'app' | 'desktop', string>;
-    pages: Record<'profile' | 'general' | 'data' | 'cli' | 'updates' | 'dock', string>;
+    pages: Record<'profile' | 'general' | 'data' | 'updates' | 'dock', string>;
     searchPlaceholder: string;
     searchEmpty: string;
     back: string;
@@ -392,6 +392,7 @@ export interface Translation {
     metadataTitle: string;
     dateLabel: string;
     timeLabel: string;
+    endTimeLabel: string;
     allDay: string;
     projectLabel: string;
     milestoneLabel: string;

@@ -31,7 +31,11 @@ import {
   emptyRichTextDocument,
   isRichTextDocument,
 } from '../utils/richText';
-import { isTaskTime, normalizeTaskTime } from '../utils/taskTime';
+import {
+  isTaskTime,
+  normalizeEndTime,
+  normalizeTaskTime,
+} from '../utils/taskTime';
 import { DEFAULT_PROJECT_COLOR } from '../theme/palette';
 import { deriveStateUpdatedAt } from './appStateMerge';
 import { isLocalAutomation } from './localWorkspace';
@@ -111,6 +115,10 @@ const normalizeTodo = (value: unknown, fallbackOrder: number): Todo | null => {
         ? todo.scheduledDate
         : todayKey(),
     scheduledTime: normalizeTaskTime(todo.scheduledTime),
+    scheduledEndTime: normalizeEndTime(
+      normalizeTaskTime(todo.scheduledTime),
+      todo.scheduledEndTime,
+    ),
     projectId:
       typeof todo.projectId === 'string'
         ? todo.projectId

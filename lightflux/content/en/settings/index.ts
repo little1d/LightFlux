@@ -53,7 +53,6 @@ export const settings: Translation['settings'] = {
     profile: 'Profile',
     general: 'General',
     data: 'Data & backup',
-    cli: 'CLI & agents',
     updates: 'Software update',
     dock: 'Dock & window',
   },

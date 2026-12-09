@@ -46,6 +46,8 @@ export const AppShellView = ({ model }: { model: AppShellModel }) => {
     pathname,
     persistenceReady,
     quickAddInitialDate,
+    quickAddInitialEndTime,
+    quickAddInitialTime,
     quickAddOpen,
     relaunchWithFlush,
     resolvedListPaneWidth,
@@ -57,6 +59,8 @@ export const AppShellView = ({ model }: { model: AppShellModel }) => {
     setNavigationDrag,
     setNavigationVisible,
     setQuickAddInitialDate,
+    setQuickAddInitialEndTime,
+    setQuickAddInitialTime,
     setQuickAddOpen,
     setSearchOpen,
     setSelectedTask,
@@ -264,9 +268,13 @@ export const AppShellView = ({ model }: { model: AppShellModel }) => {
         />
         <QuickAddTaskSheet
           initialDate={quickAddInitialDate ?? undefined}
+          initialEndTime={quickAddInitialEndTime ?? undefined}
+          initialTime={quickAddInitialTime ?? undefined}
           onClose={() => {
             setQuickAddOpen(false);
             setQuickAddInitialDate(null);
+            setQuickAddInitialTime(null);
+            setQuickAddInitialEndTime(null);
           }}
           visible={quickAddOpen}
         />

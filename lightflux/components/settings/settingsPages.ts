@@ -8,7 +8,6 @@ export type SettingsPageId =
   | 'profile'
   | 'general'
   | 'data'
-  | 'cli'
   | 'updates'
   | 'dock';
 
@@ -87,13 +86,6 @@ export const SETTINGS_PAGES: SettingsPageDefinition[] = [
       'statistics',
     ],
     available: () => true,
-  },
-  {
-    id: 'cli',
-    group: 'desktop',
-    icon: 'terminal-outline',
-    keywords: ['cli', 'agent', '命令', 'terminal', 'audit', '撤销', 'undo'],
-    available: ({ isDesktop }) => isDesktop,
   },
   {
     id: 'updates',

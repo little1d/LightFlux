@@ -29,6 +29,7 @@ export const editor: Translation['editor'] = {
   metadataTitle: 'Task info',
   dateLabel: 'Date',
   timeLabel: 'Time',
+  endTimeLabel: 'End time',
   allDay: 'All day',
   projectLabel: 'Project',
   milestoneLabel: 'Milestone',

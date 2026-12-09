@@ -7,6 +7,16 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Projects can be shown as a board: one column per project with a card for each
+  task, its due date (overdue in red, today in amber), priority and subtask
+  count. Click a card to open it, tick it to complete it, and add a card at the
+  bottom of any column. Switch between List and Board at the top right; the
+  list is still the default.
+- Due reminders: turn on "Task reminders" in Settings → General and LightFlux
+  sends a system notification 30 minutes before a timed task is due, and at
+  9:00 for an all-day task. Tasks that are already inside that window notify as
+  soon as the app opens, once. Completed, trashed and past tasks never notify,
+  and turning the setting off cancels notifications that were already queued.
 - Calendar has a week view: a time grid with an all-day row, each task placed
   at its time, overlapping tasks side by side, and a line at the current time.
   It opens on the work week and can show 1, 5 or 7 days; a narrow window starts

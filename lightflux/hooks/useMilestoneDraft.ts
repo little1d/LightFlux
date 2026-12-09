@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Keyboard } from 'react-native';
 
 import type { Translation } from '../content';
-import { requestMilestoneNotificationPermission } from '../services/milestoneNotifications';
+import { requestNotificationPermission } from '../services/reminderNotifications';
 import { MILESTONE_TYPE_THEME } from '../store/milestoneDomain';
 import type {
   Milestone,
@@ -113,7 +113,7 @@ const useMilestoneDraft = ({
     }
     if (reminderOffsets.length > 0) {
       setIsRequestingPermission(true);
-      const permissionGranted = await requestMilestoneNotificationPermission();
+      const permissionGranted = await requestNotificationPermission();
       setIsRequestingPermission(false);
       if (!permissionGranted) {
         setError(labels.notificationPermissionDenied);

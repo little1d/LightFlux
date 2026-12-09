@@ -1,0 +1,408 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useState } from 'react';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+
+import type { Translation } from '../../content/types';
+import { color, shadow } from '../../theme';
+import type { Language, Todo } from '../../types/todo';
+import { dueCardLabel, type DueStatus } from '../../utils/dueStatus';
+import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
+import type { ProjectSection } from './types';
+
+const COLUMN_WIDTH = 280;
+
+const dueColor = (status: DueStatus): string =>
+  status === 'overdue'
+    ? color.dangerText
+    : status === 'today'
+      ? color.warningText
+      : color.textTertiary;
+
+/** Project colors are user data (6-digit hex); tint them for column fills. */
+const tint = (hex: string, alpha: number): string =>
+  `${hex}${Math.round(Math.max(0, Math.min(1, alpha)) * 255)
+    .toString(16)
+    .padStart(2, '0')}`;
+
+const AddCardButton = ({
+  label,
+  onPress,
+}: {
+  label: string;
+  onPress: () => void;
+}) => {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      onPress={onPress}
+      style={[styles.addCard, hovered && styles.addCardHover]}
+    >
+      <Ionicons color={color.textTertiary} name="add" size={14} />
+      <Text style={styles.addCardText}>{label}</Text>
+    </Pressable>
+  );
+};
+
+const Card = ({
+  childCount,
+  language,
+  onOpen,
+  onToggle,
+  selected,
+  today,
+  todo,
+}: {
+  childCount: number;
+  language: Language;
+  onOpen: (id: string) => void;
+  onToggle: (id: string) => void;
+  selected: boolean;
+  today: string;
+  todo: Todo;
+}) => {
+  const [hovered, setHovered] = useState(false);
+  const due = dueCardLabel(todo.scheduledDate, today, language);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      onPress={() => onOpen(todo.id)}
+      style={[
+        styles.card,
+        hovered && styles.cardHover,
+        selected && styles.cardSelected,
+      ]}
+    >
+      <View style={styles.cardTop}>
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: todo.completed }}
+          hitSlop={6}
+          onPress={() => onToggle(todo.id)}
+          style={[styles.check, todo.completed && styles.checkDone]}
+        >
+          {todo.completed ? (
+            <Ionicons color={color.textOnAccent} name="checkmark" size={11} />
+          ) : null}
+        </Pressable>
+        <Text
+          numberOfLines={3}
+          style={[styles.cardTitle, todo.completed && styles.cardTitleDone]}
+        >
+          {todo.title}
+        </Text>
+      </View>
+      <View style={styles.cardMeta}>
+        <View style={styles.metaItem}>
+          <Ionicons
+            color={dueColor(due.status)}
+            name={due.status === 'overdue' ? 'alert-circle' : 'calendar-outline'}
+            size={12}
+          />
+          <Text style={[styles.metaText, { color: dueColor(due.status) }]}>
+            {due.text}
+            {todo.scheduledTime ? ` ${todo.scheduledTime}` : ''}
+          </Text>
+        </View>
+        {todo.priority !== 'none' ? (
+          <TaskPriorityIcon priority={todo.priority} size={13} />
+        ) : null}
+        {childCount > 0 ? (
+          <View style={styles.metaItem}>
+            <Ionicons
+              color={color.textTertiary}
+              name="git-merge-outline"
+              size={12}
+            />
+            <Text style={styles.metaText}>{childCount}</Text>
+          </View>
+        ) : null}
+      </View>
+    </Pressable>
+  );
+};
+
+/**
+ * One column per Project, cards for its top-level tasks. Subtasks stay inside
+ * their parent (shown as a count) so a column reads as a list of outcomes.
+ */
+const ProjectBoard = ({
+  childCountByParent,
+  labels,
+  language,
+  onAddTask,
+  onOpenTask,
+  onToggleTask,
+  sections,
+  selectedTaskId,
+  today,
+}: {
+  childCountByParent: Map<string, number>;
+  labels: Translation['projects'];
+  language: Language;
+  onAddTask: (title: string, projectId: string) => void;
+  onOpenTask: (id: string) => void;
+  onToggleTask: (id: string) => void;
+  sections: ProjectSection[];
+  selectedTaskId: string | null;
+  today: string;
+}) => {
+  const [composerProject, setComposerProject] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const submit = (projectId: string) => {
+    if (!draft.trim()) {
+      return;
+    }
+    onAddTask(draft, projectId);
+    // Stay open: adding several tasks to one column is the common case.
+    setDraft('');
+  };
+
+  return (
+    <ScrollView
+      horizontal
+      contentContainerStyle={styles.board}
+      showsHorizontalScrollIndicator={false}
+      style={styles.boardScroll}
+    >
+      {sections.map((section) => {
+        const cards = section.todos.filter((todo) => todo.parentId === null);
+        const composing = composerProject === section.id;
+        return (
+          <View
+            key={section.id}
+            style={[
+              styles.column,
+              { backgroundColor: tint(section.color, 0.07) },
+            ]}
+          >
+            <View style={styles.columnHeader}>
+              <View
+                style={[
+                  styles.columnPill,
+                  { backgroundColor: tint(section.color, 0.16) },
+                ]}
+              >
+                <View style={[styles.dot, { backgroundColor: section.color }]} />
+                <Text numberOfLines={1} style={styles.columnName}>
+                  {section.name}
+                </Text>
+              </View>
+              <Text style={styles.columnCount}>{cards.length}</Text>
+            </View>
+            <ScrollView
+              nestedScrollEnabled
+              contentContainerStyle={styles.cards}
+              showsVerticalScrollIndicator={false}
+              style={styles.cardsScroll}
+            >
+              {cards.length === 0 && !composing ? (
+                <Text style={styles.empty}>{labels.boardEmpty}</Text>
+              ) : (
+                cards.map((todo) => (
+                  <Card
+                    childCount={childCountByParent.get(todo.id) ?? 0}
+                    key={todo.id}
+                    language={language}
+                    onOpen={onOpenTask}
+                    onToggle={onToggleTask}
+                    selected={selectedTaskId === todo.id}
+                    today={today}
+                    todo={todo}
+                  />
+                ))
+              )}
+              {composing ? (
+                <TextInput
+                  autoFocus
+                  blurOnSubmit={false}
+                  onChangeText={setDraft}
+                  onBlur={() => {
+                    if (!draft.trim()) {
+                      setComposerProject(null);
+                    }
+                  }}
+                  onSubmitEditing={() => submit(section.id)}
+                  placeholder={labels.addCard}
+                  placeholderTextColor={color.textQuaternary}
+                  returnKeyType="done"
+                  style={styles.addInput}
+                  value={draft}
+                />
+              ) : (
+                <AddCardButton
+                  label={labels.addCard}
+                  onPress={() => {
+                    setDraft('');
+                    setComposerProject(section.id);
+                  }}
+                />
+              )}
+            </ScrollView>
+          </View>
+        );
+      })}
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  boardScroll: {
+    flex: 1,
+  },
+  board: {
+    alignItems: 'flex-start',
+    gap: 12,
+    paddingBottom: 24,
+  },
+  column: {
+    borderRadius: 14,
+    maxHeight: '100%',
+    padding: 8,
+    width: COLUMN_WIDTH,
+  },
+  columnHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingBottom: 8,
+    paddingHorizontal: 2,
+  },
+  columnPill: {
+    alignItems: 'center',
+    borderRadius: 999,
+    flexDirection: 'row',
+    gap: 6,
+    maxWidth: COLUMN_WIDTH - 60,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  dot: {
+    borderRadius: 4,
+    height: 8,
+    width: 8,
+  },
+  columnName: {
+    color: color.textPrimary,
+    flexShrink: 1,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  columnCount: {
+    color: color.textTertiary,
+    fontSize: 12,
+    fontWeight: '500',
+  },
+  cardsScroll: {
+    flexGrow: 0,
+  },
+  cards: {
+    gap: 8,
+  },
+  card: {
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.borderSubtle,
+    borderRadius: 10,
+    borderWidth: 1,
+    gap: 8,
+    padding: 10,
+    ...shadow.card,
+  },
+  cardHover: {
+    borderColor: color.borderDefault,
+  },
+  cardSelected: {
+    borderColor: color.accentBorder,
+  },
+  cardTop: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  check: {
+    alignItems: 'center',
+    borderColor: color.borderStrong,
+    borderRadius: 5,
+    borderWidth: 1.5,
+    height: 16,
+    justifyContent: 'center',
+    marginTop: 1,
+    width: 16,
+  },
+  checkDone: {
+    backgroundColor: color.accent,
+    borderColor: color.accent,
+  },
+  cardTitle: {
+    color: color.textPrimary,
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  cardTitleDone: {
+    color: color.textQuaternary,
+    textDecorationLine: 'line-through',
+  },
+  cardMeta: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 10,
+    paddingLeft: 24,
+  },
+  metaItem: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 3,
+  },
+  metaText: {
+    color: color.textTertiary,
+    fontSize: 11,
+    fontWeight: '500',
+  },
+  empty: {
+    color: color.textQuaternary,
+    fontSize: 12,
+    paddingVertical: 6,
+    textAlign: 'center',
+  },
+  addInput: {
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.accentBorder,
+    borderRadius: 8,
+    borderWidth: 1,
+    color: color.textPrimary,
+    fontSize: 13,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  addCard: {
+    alignItems: 'center',
+    borderRadius: 8,
+    flexDirection: 'row',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 7,
+  },
+  addCardHover: {
+    backgroundColor: color.surfaceHover,
+  },
+  addCardText: {
+    color: color.textTertiary,
+    fontSize: 12,
+    fontWeight: '500',
+  },
+});
+
+export default ProjectBoard;

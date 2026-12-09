@@ -10,9 +10,14 @@ vi.mock('react-native', () => ({
   Platform: { OS: 'web' },
 }));
 
-vi.mock('../services/milestoneNotifications', () => ({
-  clearRuntimeMilestoneNotifications: vi.fn(),
+vi.mock('../services/reminderNotifications', () => ({
+  clearRuntimeReminders: vi.fn(),
   reconcileMilestoneNotifications: vi.fn().mockResolvedValue(undefined),
+  reconcileTaskNotifications: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock('../services/reminderSettings', () => ({
+  useTaskRemindersEnabled: () => false,
 }));
 
 vi.mock('../services/todoStorage', () => ({

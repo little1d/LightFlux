@@ -17,4 +17,11 @@ export const projects: Translation['projects'] = {
   count: (count) => `${count} 项`,
   expand: '展开项目',
   collapse: '收起项目',
+  listView: '列表',
+  boardView: '看板',
+  boardEmpty: '没有任务',
+  addCard: '新建任务',
+  dueOverdue: '已逾期',
+  dueToday: '今天',
+  dueTomorrow: '明天',
 };

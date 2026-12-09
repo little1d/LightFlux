@@ -344,6 +344,20 @@ export interface Translation {
     count: (count: number) => string;
     expand: string;
     collapse: string;
+    listView: string;
+    boardView: string;
+    boardEmpty: string;
+    addCard: string;
+    dueOverdue: string;
+    dueToday: string;
+    dueTomorrow: string;
+  };
+  reminders: {
+    dueAt: (date: string, time: string) => string;
+    dueOn: (date: string) => string;
+    settingTitle: string;
+    settingDescription: string;
+    permissionDenied: string;
   };
   editor: {
     title: string;

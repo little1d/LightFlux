@@ -6,8 +6,8 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  View,
   useWindowDimensions,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
@@ -17,16 +17,43 @@ import { translations } from '../content';
 import { useCurrentDateKey } from '../hooks/useCurrentDateKey';
 import { buildChildCountByParent } from '../store/todoDomain';
 import { useTodoStore } from '../store/todoStore';
-import { Todo } from '../types/todo';
-import { addMonths, fromDateKey, monthGrid, toDateKey } from '../utils/date';
-import CalendarDay from './calendar/CalendarDay';
-import CalendarTask from './calendar/CalendarTask';
+import type { Todo } from '../types/todo';
+import { addDays, startOfWeek, weekDayKeys } from '../utils/calendarWeek';
+import { addMonths, fromDateKey, toDateKey } from '../utils/date';
 import CircleNavButton from './calendar/CircleNavButton';
+import MonthCalendar from './calendar/MonthCalendar';
+import WeekTimeGrid from './calendar/WeekTimeGrid';
 import MobileQuickAddButton from './tasks/MobileQuickAddButton';
-import { OpenTaskMenu } from './tasks/useTaskContextMenu';
+import type { OpenTaskMenu } from './tasks/useTaskContextMenu';
 import { color, shadow } from '../theme';
-import { DEFAULT_PROJECT_COLOR } from '../theme/palette';
 import PageHeader from './ui/PageHeader';
+
+type CalendarMode = 'month' | 'week';
+
+// The time grid shows the work week by default, like Notion's "5 days", and
+// a single day on narrow windows where five columns leave no room for titles.
+const DAY_COUNT_OPTIONS = [1, 5, 7] as const;
+
+const Segment = ({
+  active,
+  label,
+  onPress,
+}: {
+  active: boolean;
+  label: string;
+  onPress: () => void;
+}) => (
+  <Pressable
+    accessibilityRole="button"
+    accessibilityState={{ selected: active }}
+    onPress={onPress}
+    style={[styles.segment, active && styles.segmentActive]}
+  >
+    <Text style={[styles.segmentText, active && styles.segmentTextActive]}>
+      {label}
+    </Text>
+  </Pressable>
+);
 
 const CalendarScreen = ({
   onAddTask,
@@ -51,33 +78,27 @@ const CalendarScreen = ({
   const today = useCurrentDateKey();
   const { width } = useWindowDimensions();
   const [viewportWidth, setViewportWidth] = useState(0);
-  const [hoveredTask, setHoveredTask] = useState<string | null>(null);
-  const [visibleMonth, setVisibleMonth] = useState(
-    () => new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+  const [mode, setMode] = useState<CalendarMode>(() =>
+    width >= DESKTOP_LAYOUT_BREAKPOINT ? 'week' : 'month',
   );
+  const [dayCount, setDayCount] = useState<1 | 5 | 7>(() =>
+    width < 700 ? 1 : 5,
+  );
+  const [visibleMonth, setVisibleMonth] = useState(() => {
+    const now = fromDateKey(today);
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
   const [selectedDate, setSelectedDate] = useState(today);
+  const [weekStart, setWeekStart] = useState(() =>
+    startOfWeek(fromDateKey(today)),
+  );
 
-  // Density follows the measured viewport width (the ScrollView's own width,
-  // capped at maxWidth). We deliberately measure the viewport rather than the
-  // padded inner content: the inner content width depends on `compact` (which
-  // toggles the horizontal padding), so measuring it would create a feedback
-  // loop — shrinking past the threshold flips padding, which changes the inner
-  // width back across the threshold, and the layout jitters. The viewport width
-  // is independent of that decision, so the thresholds stay stable.
-  const showTaskTitles = viewportWidth >= 600;
   const compact = viewportWidth > 0 && viewportWidth < 560;
   const mobileFab = width < DESKTOP_LAYOUT_BREAKPOINT;
-  const days = useMemo(() => monthGrid(visibleMonth), [visibleMonth]);
-  // Chunk the flat day list into weeks so each row is a flex container whose
-  // seven cells split the measured width evenly. Flex sizing (rather than a
-  // hardcoded `${100/7}%`) keeps the grid within the viewport at every width.
-  const weeks = useMemo(() => {
-    const result: Date[][] = [];
-    for (let index = 0; index < days.length; index += 7) {
-      result.push(days.slice(index, index + 7));
-    }
-    return result;
-  }, [days]);
+  const weekDays = useMemo(
+    () => weekDayKeys(weekStart, dayCount),
+    [dayCount, weekStart],
+  );
   const tasksByDate = useMemo(() => {
     const result = new Map<string, Todo[]>();
     todos.forEach((todo) => {
@@ -95,17 +116,54 @@ const CalendarScreen = ({
     () => buildChildCountByParent(todos),
     [todos],
   );
-  const selectedTodos = tasksByDate.get(selectedDate) ?? [];
-  const currentMonthKey = `${visibleMonth.getFullYear()}-${visibleMonth.getMonth()}`;
+
   const now = fromDateKey(today);
-  const todayMonthKey = `${now.getFullYear()}-${now.getMonth()}`;
   const isAtToday =
-    selectedDate === today && currentMonthKey === todayMonthKey;
+    mode === 'week'
+      ? toDateKey(weekStart) ===
+        toDateKey(dayCount === 1 ? now : startOfWeek(now))
+      : selectedDate === today &&
+        `${visibleMonth.getFullYear()}-${visibleMonth.getMonth()}` ===
+          `${now.getFullYear()}-${now.getMonth()}`;
 
   const changeMonth = (amount: number) => {
     const nextMonth = addMonths(visibleMonth, amount);
     setVisibleMonth(nextMonth);
     setSelectedDate(toDateKey(nextMonth));
+  };
+
+  const changeWeek = (amount: number) => {
+    const next = addDays(weekStart, amount * (dayCount === 1 ? 1 : 7));
+    setWeekStart(next);
+    setVisibleMonth(new Date(next.getFullYear(), next.getMonth(), 1));
+    setSelectedDate(toDateKey(next));
+  };
+
+  const goToday = () => {
+    setVisibleMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+    setSelectedDate(today);
+    setWeekStart(startOfWeek(now));
+  };
+
+  // One day follows the selected date; 5 and 7 days snap back to the week.
+  const changeDayCount = (count: 1 | 5 | 7) => {
+    setDayCount(count);
+    const anchor = fromDateKey(selectedDate);
+    setWeekStart(count === 1 ? anchor : startOfWeek(anchor));
+  };
+
+  const switchMode = (next: CalendarMode) => {
+    if (next === mode) {
+      return;
+    }
+    if (next === 'week') {
+      const date = fromDateKey(selectedDate);
+      setWeekStart(dayCount === 1 ? date : startOfWeek(date));
+    } else {
+      const date = fromDateKey(selectedDate);
+      setVisibleMonth(new Date(date.getFullYear(), date.getMonth(), 1));
+    }
+    setMode(next);
   };
 
   const selectDate = (date: Date) => {
@@ -118,200 +176,177 @@ const CalendarScreen = ({
     }
   };
 
-  const goToday = () => {
-    setVisibleMonth(new Date(now.getFullYear(), now.getMonth(), 1));
-    setSelectedDate(today);
-  };
-
   const selectedDateLabel = fromDateKey(selectedDate).toLocaleDateString(
     language === 'zh' ? 'zh-CN' : 'en-US',
     { month: 'long', day: 'numeric', weekday: 'long' },
   );
-  const selectedDateObject = fromDateKey(selectedDate);
-  const agendaDateTitle =
-    language === 'zh'
-      ? `${selectedDateObject.getMonth() + 1}月${selectedDateObject.getDate()}日 ${selectedDateObject.toLocaleDateString('zh-CN', { weekday: 'short' })}`
-      : selectedDateObject.toLocaleDateString('en-US', {
-          day: 'numeric',
-          month: 'short',
-          weekday: 'short',
-        });
+
+  const displayMonth = mode === 'week' ? weekStart : visibleMonth;
+  const monthLabel = displayMonth.toLocaleDateString(
+    language === 'zh' ? 'zh-CN' : 'en-US',
+    { month: language === 'zh' ? 'numeric' : 'long' },
+  );
+
+  const header = (
+    <View style={[styles.header, compact && styles.headerCompact]}>
+      <View style={styles.monthTitleGroup}>
+        <Text style={styles.monthTitleBig}>{monthLabel}</Text>
+        <Text style={styles.monthYear}>{displayMonth.getFullYear()}</Text>
+      </View>
+      <View style={styles.headerControls}>
+        <View style={styles.segments}>
+          <Segment
+            active={mode === 'month'}
+            label={labels.calendar.monthView}
+            onPress={() => switchMode('month')}
+          />
+          <Segment
+            active={mode === 'week'}
+            label={labels.calendar.weekView}
+            onPress={() => switchMode('week')}
+          />
+        </View>
+        {mode === 'week' ? (
+          <View style={styles.segments}>
+            {DAY_COUNT_OPTIONS.map((count) => (
+              <Segment
+                active={dayCount === count}
+                key={count}
+                label={labels.calendar.daysInView(count)}
+                onPress={() => changeDayCount(count)}
+              />
+            ))}
+          </View>
+        ) : null}
+        {!isAtToday ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={goToday}
+            style={({ pressed }) => [
+              styles.todayPill,
+              pressed && styles.todayPillPressed,
+            ]}
+          >
+            <Text style={styles.todayPillText}>{labels.calendar.today}</Text>
+          </Pressable>
+        ) : null}
+        <CircleNavButton
+          icon="chevron-back"
+          label={
+            mode === 'week'
+              ? labels.calendar.previousWeek
+              : labels.calendar.previousMonth
+          }
+          onPress={() => (mode === 'week' ? changeWeek(-1) : changeMonth(-1))}
+        />
+        <View style={styles.controlGap} />
+        <CircleNavButton
+          icon="chevron-forward"
+          label={
+            mode === 'week'
+              ? labels.calendar.nextWeek
+              : labels.calendar.nextMonth
+          }
+          onPress={() => (mode === 'week' ? changeWeek(1) : changeMonth(1))}
+        />
+      </View>
+    </View>
+  );
+
+  const addButton = mobileFab ? (
+    <MobileQuickAddButton
+      insideContentPane
+      label={`${labels.addTask}: ${selectedDateLabel}`}
+      onPress={() => onAddTask(selectedDate)}
+    />
+  ) : (
+    <Pressable
+      accessibilityLabel={`${labels.addTask}: ${selectedDateLabel}`}
+      accessibilityRole="button"
+      onPress={() => onAddTask(selectedDate)}
+      style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
+    >
+      <Ionicons color={color.textOnAccent} name="add" size={28} />
+    </Pressable>
+  );
 
   return (
     <View style={styles.screen}>
       <ExpoStatusBar style="dark" />
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            mobileFab && styles.contentNarrow,
-            compact && styles.contentCompact,
-          ]}
-          keyboardShouldPersistTaps="handled"
-          onLayout={(event) => {
-            const nextWidth = Math.round(event.nativeEvent.layout.width);
-            if (nextWidth !== viewportWidth) {
-              setViewportWidth(nextWidth);
-            }
-          }}
-          showsVerticalScrollIndicator={false}
-          style={styles.scroll}
-        >
-          <PageHeader
-            compact={compact}
-            style={{ paddingBottom: 16, paddingTop: compact ? 4 : 14 }}
-            title={labels.navigation.calendar}
-          />
-          <View style={styles.workspace}>
-            <View
-              nativeID="calendar-month-panel"
-              style={[
-                styles.calendarCard,
-                styles.calendarShadow,
-                styles.calendarBorder,
-              ]}
-            >
-              <View style={styles.calendarHeader}>
-                <View style={styles.monthTitleGroup}>
-                  <Text style={styles.monthTitleBig}>
-                    {visibleMonth.toLocaleDateString(
-                      language === 'zh' ? 'zh-CN' : 'en-US',
-                      { month: language === 'zh' ? 'numeric' : 'long' },
-                    )}
-                  </Text>
-                  <Text style={styles.monthYear}>
-                    {visibleMonth.getFullYear()}
-                  </Text>
-                </View>
-                <View style={styles.headerControls}>
-                  {!isAtToday ? (
-                    <Pressable
-                      accessibilityRole="button"
-                      onPress={goToday}
-                      style={({ pressed }) => [
-                        styles.todayPill,
-                        pressed && styles.todayPillPressed,
-                      ]}
-                    >
-                      <Text style={styles.todayPillText}>
-                        {labels.calendar.today}
-                      </Text>
-                    </Pressable>
-                  ) : null}
-                  <CircleNavButton
-                    icon="chevron-back"
-                    label={labels.calendar.previousMonth}
-                    onPress={() => changeMonth(-1)}
-                  />
-                  <View style={styles.controlGap} />
-                  <CircleNavButton
-                    icon="chevron-forward"
-                    label={labels.calendar.nextMonth}
-                    onPress={() => changeMonth(1)}
-                  />
-                </View>
-              </View>
-
-              <View style={styles.weekdayHeader}>
-                {labels.calendar.weekdays.map((weekday, index) => {
-                  const isWeekend = index === 0 || index === 6;
-                  return (
-                    <View
-                      key={weekday}
-                      style={[styles.weekColumn, styles.weekdayCell]}
-                    >
-                      <Text
-                        style={[
-                          styles.weekdayText,
-                          isWeekend && styles.weekdayTextWeekend,
-                        ]}
-                      >
-                        {weekday}
-                      </Text>
-                    </View>
-                  );
-                })}
-              </View>
-
-              <View style={styles.daysGrid}>
-                {weeks.map((week) => (
-                  <View key={toDateKey(week[0])} style={styles.weekRow}>
-                    {week.map((date) => {
-                      const dateKey = toDateKey(date);
-                      return (
-                        <CalendarDay
-                          currentMonth={visibleMonth.getMonth()}
-                          date={date}
-                          projectColors={projectColors}
-                          key={dateKey}
-                          language={language}
-                          onSelect={selectDate}
-                          selected={dateKey === selectedDate}
-                          showTaskTitles={showTaskTitles}
-                          taskCountLabel={labels.calendar.tasksForDate}
-                          tasks={tasksByDate.get(dateKey) ?? []}
-                          today={dateKey === today}
-                        />
-                      );
-                    })}
-                  </View>
-                ))}
-              </View>
-            </View>
-
-            {selectedTodos.length > 0 ? (
-              <View nativeID="calendar-agenda-panel" style={styles.agendaList}>
-                <View style={styles.agendaHeader}>
-                  <Text style={styles.agendaHeaderTitle}>
-                    {agendaDateTitle}
-                  </Text>
-                  <Text style={styles.agendaHeaderCount}>
-                    {labels.calendar.tasksForDate(selectedTodos.length)}
-                  </Text>
-                </View>
-                {selectedTodos.map((todo) => (
-                  <CalendarTask
-                    childCount={childCountByParent.get(todo.id) ?? 0}
-                    color={
-                      projectColors.get(todo.projectId ?? '') ??
-                      DEFAULT_PROJECT_COLOR
-                    }
-                    editLabel={labels.editor.title}
-                    hovered={hoveredTask === todo.id}
-                    key={todo.id}
-                    markActive={labels.markActive}
-                    markComplete={labels.markComplete}
-                    moreActionsLabel={labels.taskMenu.moreActions}
-                    onEdit={onEditTask}
-                    onHoverIn={setHoveredTask}
-                    onHoverOut={() => setHoveredTask(null)}
-                    onOpenMenu={onOpenTaskMenu}
-                    onToggle={toggleTodo}
-                    selected={selectedTaskId === todo.id}
-                    showProjectColor={!mobileFab}
-                    todo={todo}
-                  />
-                ))}
-              </View>
-            ) : null}
-          </View>
-        </ScrollView>
-        {mobileFab ? (
-          <MobileQuickAddButton
-            insideContentPane
-            label={`${labels.addTask}: ${selectedDateLabel}`}
-            onPress={() => onAddTask(selectedDate)}
-          />
-        ) : (
-          <Pressable
-            accessibilityLabel={`${labels.addTask}: ${selectedDateLabel}`}
-            accessibilityRole="button"
-            onPress={() => onAddTask(selectedDate)}
-            style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
+        {mode === 'week' ? (
+          <View
+            onLayout={(event) => {
+              const nextWidth = Math.round(event.nativeEvent.layout.width);
+              if (nextWidth !== viewportWidth) {
+                setViewportWidth(nextWidth);
+              }
+            }}
+            style={[styles.weekLayout, mobileFab && styles.weekLayoutNarrow]}
           >
-            <Ionicons color={color.textOnAccent} name="add" size={28} />
-          </Pressable>
+            <PageHeader
+              compact={compact}
+              style={{ paddingBottom: 6, paddingTop: compact ? 4 : 14 }}
+              title={labels.navigation.calendar}
+            />
+            {header}
+            <View style={styles.gridWrap}>
+              <WeekTimeGrid
+                addTaskLabel={labels.addTask}
+                days={weekDays}
+                labels={labels.calendar}
+                language={language}
+                onAddTask={onAddTask}
+                onOpenTask={onEditTask}
+                projects={projects}
+                selectedTaskId={selectedTaskId}
+                tasks={todos}
+                today={today}
+              />
+            </View>
+          </View>
+        ) : (
+          <ScrollView
+            contentContainerStyle={[
+              styles.content,
+              mobileFab && styles.contentNarrow,
+              compact && styles.contentCompact,
+            ]}
+            keyboardShouldPersistTaps="handled"
+            onLayout={(event) => {
+              const nextWidth = Math.round(event.nativeEvent.layout.width);
+              if (nextWidth !== viewportWidth) {
+                setViewportWidth(nextWidth);
+              }
+            }}
+            showsVerticalScrollIndicator={false}
+            style={styles.scroll}
+          >
+            <PageHeader
+              compact={compact}
+              style={{ paddingBottom: 16, paddingTop: compact ? 4 : 14 }}
+              title={labels.navigation.calendar}
+            />
+            {header}
+            <MonthCalendar
+              childCountByParent={childCountByParent}
+              language={language}
+              onEditTask={onEditTask}
+              onOpenTaskMenu={onOpenTaskMenu}
+              onSelectDate={selectDate}
+              projectColors={projectColors}
+              selectedDate={selectedDate}
+              selectedTaskId={selectedTaskId}
+              showProjectColor={!mobileFab}
+              tasksByDate={tasksByDate}
+              today={today}
+              toggleTodo={toggleTodo}
+              viewportWidth={viewportWidth}
+              visibleMonth={visibleMonth}
+            />
+          </ScrollView>
         )}
+        {addButton}
       </SafeAreaView>
     </View>
   );
@@ -327,8 +362,24 @@ const styles = StyleSheet.create({
   },
   scroll: {
     alignSelf: 'center',
-    maxWidth: 900,
+    maxWidth: 1000,
     width: '100%',
+  },
+  weekLayout: {
+    alignSelf: 'center',
+    flex: 1,
+    maxWidth: 1100,
+    paddingBottom: 16,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    width: '100%',
+  },
+  weekLayoutNarrow: {
+    paddingTop: 70,
+  },
+  gridWrap: {
+    flex: 1,
+    minHeight: 0,
   },
   content: {
     paddingBottom: 96,
@@ -342,31 +393,17 @@ const styles = StyleSheet.create({
     paddingBottom: 96,
     paddingHorizontal: 16,
   },
-  workspace: {
-    width: '100%',
-  },
-  calendarCard: {
-    minWidth: 0,
-    width: '100%',
-  },
-  calendarBorder: {
-    backgroundColor: color.surfaceCard,
-    borderColor: color.borderSubtle,
-    borderRadius: 22,
-    borderWidth: 1,
-    overflow: 'hidden',
-  },
-  calendarShadow: {
-    ...shadow.card,
-  },
-  calendarHeader: {
+  header: {
     alignItems: 'center',
-    borderBottomColor: color.borderDefault,
-    borderBottomWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingBottom: 12,
+    paddingHorizontal: 4,
+  },
+  headerCompact: {
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+    gap: 8,
   },
   monthTitleGroup: {
     alignItems: 'baseline',
@@ -387,11 +424,35 @@ const styles = StyleSheet.create({
   headerControls: {
     alignItems: 'center',
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  segments: {
+    backgroundColor: color.surfaceSunken,
+    borderRadius: 9,
+    flexDirection: 'row',
+    padding: 2,
+  },
+  segment: {
+    borderRadius: 7,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  segmentActive: {
+    backgroundColor: color.surfaceSolid,
+    ...shadow.card,
+  },
+  segmentText: {
+    color: color.textTertiary,
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  segmentTextActive: {
+    color: color.textPrimary,
   },
   todayPill: {
     backgroundColor: color.accentSoft,
     borderRadius: 9,
-    marginRight: 10,
     paddingHorizontal: 11,
     paddingVertical: 6,
   },
@@ -405,54 +466,6 @@ const styles = StyleSheet.create({
   },
   controlGap: {
     width: 4,
-  },
-  weekdayHeader: {
-    borderBottomColor: color.borderSubtle,
-    borderBottomWidth: 1,
-    flexDirection: 'row',
-  },
-  weekdayCell: {
-    alignItems: 'center',
-    paddingVertical: 9,
-  },
-  weekdayText: {
-    color: color.textTertiary,
-    fontSize: 10,
-    fontWeight: '600',
-  },
-  weekdayTextWeekend: {
-    color: color.textQuaternary,
-  },
-  daysGrid: {
-    flexDirection: 'column',
-  },
-  agendaList: {
-    marginTop: 10,
-  },
-  agendaHeader: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-    paddingHorizontal: 4,
-  },
-  agendaHeaderTitle: {
-    color: color.textPrimary,
-    fontSize: 13,
-    fontWeight: '600',
-    letterSpacing: 0.1,
-  },
-  agendaHeaderCount: {
-    color: color.textTertiary,
-    fontSize: 11,
-    fontWeight: '500',
-  },
-  weekRow: {
-    flexDirection: 'row',
-  },
-  weekColumn: {
-    flex: 1,
-    minWidth: 0,
   },
   fab: {
     alignItems: 'center',

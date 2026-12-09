@@ -7,4 +7,10 @@ export const calendar: Translation['calendar'] = {
   nextMonth: '下个月',
   today: '今天',
   tasksForDate: (count) => `${count} 项任务`,
+  allDay: '全天',
+  monthView: '月',
+  weekView: '周',
+  daysInView: (count) => `${count} 天`,
+  previousWeek: '上一周',
+  nextWeek: '下一周',
 };

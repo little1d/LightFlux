@@ -237,9 +237,6 @@ export const useProjectsController = (
   );
 
   useEffect(() => {
-    if (Platform.OS !== 'web') {
-      return undefined;
-    }
 
     const createAfterSelection = (event: KeyboardEvent) => {
       if (

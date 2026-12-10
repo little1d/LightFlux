@@ -1,5 +1,3 @@
-import { Platform } from 'react-native';
-
 import type { Language, Milestone, Todo } from '../types/todo';
 import { buildMilestoneReminderSchedules } from '../utils/milestoneReminder';
 import { buildTaskReminderSchedules } from '../utils/taskReminder';
@@ -14,9 +12,7 @@ import {
  * range and payload tag, so reconciling one never cancels the other.
  */
 
-const ANDROID_CHANNEL_ID = 'reminders';
 const MAX_SCHEDULES = 500;
-const MAX_IOS_SCHEDULES = 60;
 const MAX_WEB_TIMEOUT_MS = 2_147_000_000;
 const TAURI_ID_RANGE = 1_000_000_000;
 
@@ -57,9 +53,6 @@ let nativeHandlerConfigured = false;
 let reconciliationQueue = Promise.resolve();
 
 const loadTauriNotifications = async () => {
-  if (Platform.OS !== 'web') {
-    return null;
-  }
   try {
     const { isTauri } = await import('@tauri-apps/api/core');
     return isTauri()
@@ -70,112 +63,35 @@ const loadTauriNotifications = async () => {
   }
 };
 
-const configureExpoNotifications = async () => {
-  const notifications = await import('expo-notifications');
-  if (!nativeHandlerConfigured) {
-    notifications.setNotificationHandler({
-      handleNotification: async () => ({
-        shouldPlaySound: true,
-        shouldSetBadge: false,
-        shouldShowBanner: true,
-        shouldShowList: true,
-      }),
-    });
-    nativeHandlerConfigured = true;
-  }
-  if (Platform.OS === 'android') {
-    await notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
-      name: 'Reminders',
-      importance: notifications.AndroidImportance.DEFAULT,
-      sound: 'default',
-    });
-  }
-  return notifications;
-};
-
 export const requestNotificationPermission = async (): Promise<boolean> => {
   try {
-    if (Platform.OS === 'web') {
-      const tauriNotifications = await loadTauriNotifications();
-      if (tauriNotifications) {
-        if (await tauriNotifications.isPermissionGranted()) {
-          return true;
-        }
-        return (await tauriNotifications.requestPermission()) === 'granted';
-      }
-      if (typeof Notification === 'undefined') {
-        return false;
-      }
-      if (Notification.permission === 'granted') {
+    const tauriNotifications = await loadTauriNotifications();
+    if (tauriNotifications) {
+      if (await tauriNotifications.isPermissionGranted()) {
         return true;
       }
-      return (await Notification.requestPermission()) === 'granted';
+      return (await tauriNotifications.requestPermission()) === 'granted';
     }
-
-    const notifications = await configureExpoNotifications();
-    const existing = await notifications.getPermissionsAsync();
-    if (existing.granted) {
+    if (typeof Notification === 'undefined') {
+      return false;
+    }
+    if (Notification.permission === 'granted') {
       return true;
     }
-    return (await notifications.requestPermissionsAsync()).granted;
+    return (await Notification.requestPermission()) === 'granted';
   } catch {
     return false;
   }
 };
 
 const hasNotificationPermission = async (): Promise<boolean> => {
-  if (Platform.OS === 'web') {
-    const tauriNotifications = await loadTauriNotifications();
-    if (tauriNotifications) {
-      return tauriNotifications.isPermissionGranted();
-    }
-    return (
-      typeof Notification !== 'undefined' &&
-      Notification.permission === 'granted'
-    );
+  const tauriNotifications = await loadTauriNotifications();
+  if (tauriNotifications) {
+    return tauriNotifications.isPermissionGranted();
   }
-  const notifications = await configureExpoNotifications();
-  return (await notifications.getPermissionsAsync()).granted;
-};
-
-const reconcileExpoNotifications = async (
-  source: ReminderSource,
-  schedules: ReminderSchedule[],
-) => {
-  const notifications = await configureExpoNotifications();
-  const scheduled = await notifications.getAllScheduledNotificationsAsync();
-  await Promise.all(
-    scheduled
-      .filter((request) => request.content.data?.source === source.id)
-      .map((request) =>
-        notifications.cancelScheduledNotificationAsync(request.identifier),
-      ),
-  );
-  if (!(await hasNotificationPermission())) {
-    return;
-  }
-
-  const nativeSchedules =
-    Platform.OS === 'ios' ? schedules.slice(0, MAX_IOS_SCHEDULES) : schedules;
-  await Promise.all(
-    nativeSchedules.map((schedule) =>
-      notifications.scheduleNotificationAsync({
-        identifier: `${source.id}:${schedule.key}`,
-        content: {
-          title: schedule.title,
-          body: schedule.body,
-          sound: 'default',
-          data: { source: source.id, ...schedule.data },
-        },
-        trigger: {
-          type: notifications.SchedulableTriggerInputTypes.DATE,
-          date: schedule.fireDate,
-          ...(Platform.OS === 'android'
-            ? { channelId: ANDROID_CHANNEL_ID }
-            : {}),
-        },
-      }),
-    ),
+  return (
+    typeof Notification !== 'undefined' &&
+    Notification.permission === 'granted'
   );
 };
 
@@ -302,32 +218,17 @@ const showImminent = async (
   if (!(await hasNotificationPermission())) {
     return;
   }
-
-  if (Platform.OS === 'web') {
-    const tauriNotifications = await loadTauriNotifications();
-    if (tauriNotifications) {
-      tauriNotifications.sendNotification({
-        id: tauriNotificationId(source, schedule.key),
-        title: schedule.title,
-        body: schedule.body,
-        extra: { source: source.id, ...schedule.data },
-      });
-    } else {
-      showBrowserNotification(source, schedule);
-    }
-    return;
-  }
-  const notifications = await configureExpoNotifications();
-  await notifications.scheduleNotificationAsync({
-    identifier: `${source.id}:${schedule.key}`,
-    content: {
+  const tauriNotifications = await loadTauriNotifications();
+  if (tauriNotifications) {
+    tauriNotifications.sendNotification({
+      id: tauriNotificationId(source, schedule.key),
       title: schedule.title,
       body: schedule.body,
-      sound: 'default',
-      data: { source: source.id, ...schedule.data },
-    },
-    trigger: null,
-  });
+      extra: { source: source.id, ...schedule.data },
+    });
+    return;
+  }
+  showBrowserNotification(source, schedule);
 };
 
 const performReconciliation = async (
@@ -340,10 +241,6 @@ const performReconciliation = async (
     imminent.map((schedule) => showImminent(source, schedule)),
   );
 
-  if (Platform.OS !== 'web') {
-    await reconcileExpoNotifications(source, future);
-    return;
-  }
   const tauriNotifications = await loadTauriNotifications();
   if (tauriNotifications) {
     clearRuntimeReminders(source);

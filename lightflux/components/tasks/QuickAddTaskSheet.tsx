@@ -143,7 +143,6 @@ const QuickAddTaskSheet = ({
         ]}
       >
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.keyboardAvoider}
         >
           <SafeAreaView

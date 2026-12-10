@@ -1,14 +1,9 @@
-import { File, Paths } from 'expo-file-system';
-import { Platform } from 'react-native';
-
 import {
   DEFAULT_DESKTOP_PREFERENCES,
   DesktopPreferences,
 } from './desktopRuntime';
 
 const STORAGE_KEY = 'lightflux.desktop-preferences.v1';
-const preferencesFile = () =>
-  new File(Paths.document, 'lightflux-desktop-preferences.json');
 
 interface WebStorage {
   getItem(key: string): string | null;
@@ -72,21 +67,11 @@ const parse = (rawValue: string | null): DesktopPreferences => {
 };
 
 export const loadDesktopPreferences =
-  async (): Promise<DesktopPreferences> => {
-    if (Platform.OS === 'web') {
-      return parse(webStorage()?.getItem(STORAGE_KEY) ?? null);
-    }
-    const file = preferencesFile();
-    return file.exists ? parse(await file.text()) : DEFAULT_DESKTOP_PREFERENCES;
-  };
+  async (): Promise<DesktopPreferences> =>
+    parse(webStorage()?.getItem(STORAGE_KEY) ?? null);
 
 export const saveDesktopPreferences = async (
   preferences: DesktopPreferences,
 ): Promise<void> => {
-  const serialized = JSON.stringify(preferences);
-  if (Platform.OS === 'web') {
-    webStorage()?.setItem(STORAGE_KEY, serialized);
-    return;
-  }
-  preferencesFile().write(serialized);
+  webStorage()?.setItem(STORAGE_KEY, JSON.stringify(preferences));
 };

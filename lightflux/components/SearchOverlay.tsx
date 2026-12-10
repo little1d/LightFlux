@@ -227,7 +227,7 @@ const SearchOverlay = ({
       duration: 140,
       easing: Easing.out(Easing.cubic),
       toValue: 1,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: false,
     }).start();
     const focusTimer = setTimeout(() => inputRef.current?.focus(), 40);
     return () => clearTimeout(focusTimer);

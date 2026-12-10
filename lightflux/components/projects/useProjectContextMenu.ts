@@ -18,9 +18,6 @@ export const useProjectContextMenu = (
   const targetRef = useRef<View>(null);
 
   useEffect(() => {
-    if (Platform.OS !== 'web') {
-      return undefined;
-    }
 
     const element = targetRef.current as unknown as HTMLElement | null;
     if (!element) {

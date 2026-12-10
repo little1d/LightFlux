@@ -46,14 +46,11 @@ const ConfirmationDialog = ({
     Animated.timing(progress, {
       duration: 140,
       toValue: 1,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: false,
     }).start();
   }, [progress]);
 
   useEffect(() => {
-    if (Platform.OS !== 'web') {
-      return undefined;
-    }
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();

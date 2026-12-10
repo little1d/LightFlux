@@ -17,7 +17,7 @@ import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
 import {
   boardDragSuppressedClick,
   useBoardCardDrag,
-} from './useBoardCardDrag.web';
+} from './useBoardCardDrag';
 import type { ProjectSection } from './types';
 
 const COLUMN_WIDTH = 280;

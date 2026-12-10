@@ -72,7 +72,7 @@ const Toast = ({
   const theme = THEMES[variant];
 
   useEffect(() => {
-    const useNativeDriver = Platform.OS !== 'web';
+    const useNativeDriver = false;
     Animated.spring(progress, {
       damping: 19,
       mass: 0.72,

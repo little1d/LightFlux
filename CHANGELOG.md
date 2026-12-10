@@ -37,6 +37,9 @@ written for people using LightFlux rather than for repository maintainers.
 ### Removed
 
 - Settings no longer has a CLI & agents page; the CLI is set up outside the app.
+- Removed the native iOS/Android code paths and the Expo packages only they
+  used. The desktop app and the browser preview are unchanged; Expo Web remains
+  the desktop renderer, not a separately deployed product.
 
 ## [1.1.8] - 2026-12-06
 

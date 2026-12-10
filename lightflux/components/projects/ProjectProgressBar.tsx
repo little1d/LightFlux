@@ -48,7 +48,7 @@ const ProjectProgressBar = ({ color, ratio }: ProjectProgressBarProps) => {
     Animated.timing(progress, {
       duration: 480,
       toValue: ratio,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: false,
     }).start();
   }, [progress, ratio, reducedMotion]);
 
@@ -71,7 +71,7 @@ const ProjectProgressBar = ({ color, ratio }: ProjectProgressBarProps) => {
             ? 2 * value * value
             : 1 - Math.pow(-2 * value + 2, 2) / 2,
         toValue: 1,
-        useNativeDriver: Platform.OS !== 'web',
+        useNativeDriver: false,
       }),
     ]).start();
   }, [done, reducedMotion, shimmer]);

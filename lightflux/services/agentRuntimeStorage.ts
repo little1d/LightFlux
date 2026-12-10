@@ -1,6 +1,3 @@
-import { File, Paths } from 'expo-file-system';
-import { Platform } from 'react-native';
-
 import {
   AgentAuditRecord,
   AgentConversationTurn,
@@ -13,8 +10,6 @@ import { loadWebState, saveWebState } from './indexedDbStorage';
 const STORAGE_KEY = 'lightflux.agent-runtime.v1';
 const MAX_TURNS = 100;
 const MAX_AUDIT_RECORDS = 100;
-const runtimeFile = () =>
-  new File(Paths.document, 'lightflux-agent-runtime.json');
 
 const emptyRuntime = (): PersistedAgentRuntime => ({
   schemaVersion: 1,
@@ -104,21 +99,12 @@ export const parseAgentRuntime = (raw: string): PersistedAgentRuntime => {
 };
 
 export const loadAgentRuntime = async (): Promise<PersistedAgentRuntime> => {
-  if (Platform.OS === 'web') {
-    const raw = await loadWebState(STORAGE_KEY);
-    return raw ? parseAgentRuntime(raw) : emptyRuntime();
-  }
-  const file = runtimeFile();
-  return file.exists ? parseAgentRuntime(await file.text()) : emptyRuntime();
+  const raw = await loadWebState(STORAGE_KEY);
+  return raw ? parseAgentRuntime(raw) : emptyRuntime();
 };
 
 export const saveAgentRuntime = async (
   runtime: PersistedAgentRuntime,
 ): Promise<void> => {
-  const raw = JSON.stringify(runtime);
-  if (Platform.OS === 'web') {
-    await saveWebState(STORAGE_KEY, raw);
-    return;
-  }
-  runtimeFile().write(raw);
+  await saveWebState(STORAGE_KEY, JSON.stringify(runtime));
 };

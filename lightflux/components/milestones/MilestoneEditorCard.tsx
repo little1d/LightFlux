@@ -66,7 +66,7 @@ const MilestoneEditorCard = ({
       duration: 170,
       easing: Easing.out(Easing.cubic),
       toValue: 1,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: false,
     }).start();
   }, [entrance]);
 

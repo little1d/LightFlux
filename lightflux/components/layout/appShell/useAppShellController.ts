@@ -279,7 +279,7 @@ export const useAppShellController = () => {
     Animated.timing(settingsSlideAnim, {
       toValue: settingsPanelOpen ? 0 : -width,
       duration: 260,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: false,
     }).start();
   }, [settingsPanelOpen, settingsSlideAnim, width]);
   const openSearch = useCallback(() => {

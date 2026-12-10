@@ -83,10 +83,38 @@ export interface Translation {
     trashRetentionShrinkConfirm: string;
     /** Settings navigation: group headings, page names, and search. */
     groups: Record<'personal' | 'app' | 'desktop', string>;
-    pages: Record<'profile' | 'general' | 'data' | 'updates' | 'dock', string>;
+    pages: Record<
+      'profile' | 'general' | 'data' | 'feedback' | 'updates' | 'dock',
+      string
+    >;
     searchPlaceholder: string;
     searchEmpty: string;
     back: string;
+    feedbackTitle: string;
+    feedbackDescription: string;
+    feedbackKind: string;
+    feedbackKinds: Record<'bug' | 'idea' | 'question', string>;
+    feedbackSubject: string;
+    feedbackSubjectPlaceholder: string;
+    feedbackBody: string;
+    feedbackBodyPlaceholder: string;
+    feedbackDiagnostics: string;
+    feedbackDiagnosticsDescription: string;
+    feedbackPrivacyNote: string;
+    feedbackPreview: string;
+    feedbackEnvironment: string;
+    feedbackScreenshots: string;
+    feedbackScreenshotsHint: string;
+    feedbackOpenIssue: string;
+    feedbackCopy: string;
+    feedbackCopied: string;
+    feedbackCopyFailed: string;
+    feedbackSave: string;
+    feedbackSaved: string;
+    feedbackSaveFailed: string;
+    feedbackOpenFailed: string;
+    feedbackEmpty: string;
+    feedbackTooLong: string;
   };
   desktop: {
     newVersionAvailable: (version: string) => string;

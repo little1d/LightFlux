@@ -174,6 +174,19 @@ export const downloadDesktopUpdate = async (
 
 export const relaunchDesktop = async (): Promise<void> => relaunch();
 
+/**
+ * Hand a link to the system browser. On the desktop the webview cannot open
+ * external pages itself, so a narrow Rust command validates the URL first; the
+ * browser preview just opens a tab.
+ */
+export const openExternalUrl = async (url: string): Promise<void> => {
+  if (isDesktopRuntime()) {
+    await invoke('open_external_url', { url });
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+};
+
 export const exportDesktopBackup = async (
   content: string,
 ): Promise<string> => {
@@ -185,6 +198,28 @@ export const exportDesktopBackup = async (
     content,
     filename: `lightflux-backup-${timestamp}.json`,
   });
+};
+
+/**
+ * Write the feedback bundle to the Downloads folder on the desktop; the browser
+ * preview gets the same file through a download instead.
+ */
+export const saveFeedbackBundle = async (
+  content: string,
+  filename: string,
+): Promise<string | null> => {
+  if (isDesktopRuntime()) {
+    return invoke<string>('save_feedback_bundle', { content, filename });
+  }
+  const url = URL.createObjectURL(
+    new Blob([content], { type: 'text/markdown' }),
+  );
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+  return null;
 };
 
 export const importDesktopBackup = async (): Promise<string | null> => {

@@ -42,7 +42,9 @@ fn main() {
             desktop::desktop_environment,
             desktop::export_app_state_backup,
             desktop::load_desktop_auth_token,
+            desktop::open_external_url,
             desktop::quit_desktop,
+            desktop::save_feedback_bundle,
             desktop::store_desktop_auth_token,
             desktop::update_desktop_status,
         ]);

@@ -485,7 +485,6 @@ const TodoScreen = ({
       <ExpoStatusBar style="dark" />
       <SafeAreaView className="flex-1" style={styles.safeAreaInset}>
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           className="flex-1"
         >
           <FlatList
@@ -564,7 +563,7 @@ const TodoScreen = ({
 
 const styles = StyleSheet.create({
   safeAreaInset: {
-    paddingTop: Platform.OS === 'android' ? NativeStatusBar.currentHeight : 0,
+    paddingTop: 0,
   },
   list: {
     alignSelf: 'center',

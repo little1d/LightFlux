@@ -17,7 +17,7 @@ const Tooltip = ({
   position = 'top',
   visible,
 }: TooltipProps) => {
-  if (!visible || Platform.OS !== 'web') {
+  if (!visible) {
     return null;
   }
 

@@ -1,6 +1,4 @@
-import { File, Paths } from 'expo-file-system';
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import { Platform } from 'react-native';
 
 import {
   DEFAULT_HIDDEN_NAVIGATION_ITEM_IDS,
@@ -45,8 +43,6 @@ import {
 } from './indexedDbStorage';
 
 const STORAGE_KEY = 'lightflux.app-state.v12';
-const stateFile = () =>
-  new File(Paths.document, 'lightflux-state-v12.json');
 
 const normalizeNavigationOrder = (value: unknown): NavigationItemId[] => {
   const saved = Array.isArray(value)
@@ -535,31 +531,27 @@ const requireLocalState = (raw: string): PersistedAppState => {
 };
 
 export const loadAppState = async (): Promise<PersistedAppState | null> => {
-  if (Platform.OS === 'web') {
-    if (isTauri()) {
-      const saved = await invoke<string | null>('load_local_app_state');
-      if (saved !== null) return requireLocalState(saved);
-    }
-    // Fail closed: a silent fallback after an IndexedDB error makes an empty
-    // state authoritative, and the next save overwrites the real data.
-    const raw = await loadWebState(STORAGE_KEY, { strict: true });
-    if (raw !== null) {
-      const state = requireLocalState(raw);
-      if (isTauri()) {
-        // Keep the WebView copy untouched as the migration recovery source.
-        await invoke('save_local_app_state', { content: raw });
-      }
-      return state;
-    }
-    for (const key of ['current', 'lightflux.app-state.v1']) {
-      if (await loadWebState(key, { strict: true }) !== null) {
-        throw new Error('Legacy local data requires recovery; it has not been deleted.');
-      }
-    }
-    return null;
+  if (isTauri()) {
+    const saved = await invoke<string | null>('load_local_app_state');
+    if (saved !== null) return requireLocalState(saved);
   }
-  const file = stateFile();
-  return file.exists ? requireLocalState(await file.text()) : null;
+  // Fail closed: a silent fallback after an IndexedDB error makes an empty
+  // state authoritative, and the next save overwrites the real data.
+  const raw = await loadWebState(STORAGE_KEY, { strict: true });
+  if (raw !== null) {
+    const state = requireLocalState(raw);
+    if (isTauri()) {
+      // Keep the WebView copy untouched as the migration recovery source.
+      await invoke('save_local_app_state', { content: raw });
+    }
+    return state;
+  }
+  for (const key of ['current', 'lightflux.app-state.v1']) {
+    if (await loadWebState(key, { strict: true }) !== null) {
+      throw new Error('Legacy local data requires recovery; it has not been deleted.');
+    }
+  }
+  return null;
 };
 
 let writeQueue: Promise<unknown> = Promise.resolve();
@@ -570,14 +562,10 @@ export const saveAppState = (
 ): Promise<PersistedAppState> => {
   const content = JSON.stringify(state);
   const write = writeQueue.then(async () => {
-    if (Platform.OS === 'web') {
-      if (isTauri()) {
-        await invoke('save_local_app_state', { content, restore });
-      } else {
-        await saveWebState(STORAGE_KEY, content, { strict: true });
-      }
+    if (isTauri()) {
+      await invoke('save_local_app_state', { content, restore });
     } else {
-      stateFile().write(content);
+      await saveWebState(STORAGE_KEY, content, { strict: true });
     }
     return state;
   });

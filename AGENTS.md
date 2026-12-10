@@ -35,9 +35,9 @@ subdirectory overrides it for that subtree.
 - The desktop has no sign-in surface: `app/login.tsx` only redirects to Today.
   Do not reintroduce account screens, session markers, or an auth API client;
   the loopback API token is the only credential the app reads.
-- Desktop and CLI are the maintained product surfaces. Keep Expo Web as the
-  Tauri frontend foundation; iOS, Android, and WeChat are frozen and must not
-  receive new release or integration work.
+- Desktop and CLI are the only targets. Expo Web is the Tauri desktop renderer
+  and local preview, not a separately deployed product. Native iOS/Android code
+  paths and their dependencies were removed; do not reintroduce them.
 - Application source, CLI source, and desktop release assets live in the
   `little1d/LightFlux` repository. Desktop updater URLs and release automation
   must not target retired auxiliary repositories.

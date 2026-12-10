@@ -59,7 +59,7 @@ const MenuSurface = ({
   const isSheet = presentation === 'sheet';
 
   useEffect(() => {
-    const useNativeDriver = Platform.OS !== 'web';
+    const useNativeDriver = false;
     Animated.parallel([
       Animated.timing(opacity, {
         duration: 110,
@@ -77,9 +77,6 @@ const MenuSurface = ({
   }, [motion, opacity]);
 
   useEffect(() => {
-    if (Platform.OS !== 'web') {
-      return undefined;
-    }
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -170,7 +167,6 @@ const MenuSurface = ({
       />
       {isSheet ? (
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           pointerEvents="box-none"
           style={styles.sheetKeyboardAvoider}
         >

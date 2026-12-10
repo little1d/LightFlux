@@ -56,14 +56,14 @@ const CollapsibleProjectBody = ({
         Animated.timing(transition, {
           duration: 170,
           toValue: 1,
-          useNativeDriver: Platform.OS !== 'web',
+          useNativeDriver: false,
         }).start();
       });
     } else {
       Animated.timing(transition, {
         duration: 130,
         toValue: 0,
-        useNativeDriver: Platform.OS !== 'web',
+        useNativeDriver: false,
       }).start(({ finished }) => {
         if (finished) {
           setVisible(false);
@@ -135,7 +135,7 @@ const ProjectHeader = ({
     Animated.timing(expansion, {
       duration: 170,
       toValue: isExpanded ? 1 : 0,
-      useNativeDriver: Platform.OS !== 'web',
+      useNativeDriver: false,
     }).start();
   }, [expansion, isExpanded]);
 

@@ -19,7 +19,7 @@ import {
 } from '../../utils/calendarWeek';
 import { fromDateKey } from '../../utils/date';
 import { timeFromMinutes } from '../../utils/taskTime';
-import { useSlotSelection } from './useSlotSelection.web';
+import { useSlotSelection } from './useSlotSelection';
 
 const HOUR_HEIGHT = 52;
 const GUTTER_WIDTH = 56;

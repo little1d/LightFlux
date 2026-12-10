@@ -89,6 +89,7 @@ const Card = ({
   return (
     <Pressable
       accessibilityRole="button"
+      {...({ onPointerDown: drag.bind.onPointerDown } as object)}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
       onPress={() => {
@@ -115,10 +116,7 @@ const Card = ({
             <Ionicons color={color.textOnAccent} name="checkmark" size={11} />
           ) : null}
         </Pressable>
-        <View
-          {...({ onPointerDown: drag.bind.onPointerDown } as object)}
-          style={styles.cardDragHandle}
-        >
+        <View style={styles.cardDragHandle}>
           <Text
             numberOfLines={3}
             style={[styles.cardTitle, todo.completed && styles.cardTitleDone]}
@@ -295,7 +293,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   board: {
-    alignItems: 'flex-start',
+    // Columns stretch to the board's height so their whole area accepts a
+    // drop, not just the strip their cards happen to occupy.
+    alignItems: 'stretch',
+    flexGrow: 1,
     gap: 12,
     paddingBottom: 24,
   },
@@ -351,6 +352,8 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 10,
     ...shadow.card,
+    // The whole card is the drag surface; the CSS grab cursor says so.
+    ...({ cursor: 'grab' } as object),
   },
   cardHover: {
     borderColor: color.borderDefault,

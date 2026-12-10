@@ -610,9 +610,77 @@ pub fn export_app_state_backup(
     Ok(path.to_string_lossy().into_owned())
 }
 
+/// Links the app is allowed to hand to the system browser. The feedback issue
+/// is the only external destination, so the check is a fixed prefix rather than
+/// a general opener.
+const ALLOWED_EXTERNAL_PREFIX: &str = "https://github.com/little1d/LightFlux/";
+
+fn is_allowed_external_url(url: &str) -> bool {
+    url.starts_with(ALLOWED_EXTERNAL_PREFIX)
+}
+
+#[cfg(target_os = "macos")]
+fn open_in_browser(url: &str) -> std::io::Result<()> {
+    std::process::Command::new("open")
+        .arg(url)
+        .spawn()
+        .map(|_| ())
+}
+
+#[cfg(target_os = "windows")]
+fn open_in_browser(url: &str) -> std::io::Result<()> {
+    std::process::Command::new("cmd")
+        .args(["/C", "start", "", url])
+        .spawn()
+        .map(|_| ())
+}
+
+#[cfg(all(unix, not(target_os = "macos")))]
+fn open_in_browser(url: &str) -> std::io::Result<()> {
+    std::process::Command::new("xdg-open")
+        .arg(url)
+        .spawn()
+        .map(|_| ())
+}
+
+/// Open a LightFlux repository page in the system browser. The webview cannot
+/// navigate to external sites, and only this repository is accepted.
+#[tauri::command]
+pub fn open_external_url(url: String) -> Result<(), String> {
+    if !is_allowed_external_url(&url) {
+        return Err("Unsupported external URL.".into());
+    }
+    open_in_browser(&url).map_err(|error| error.to_string())
+}
+
+/// Write a feedback bundle next to the backups. The filename is fixed to a
+/// generated Markdown name so the command cannot write anywhere else.
+#[tauri::command]
+pub fn save_feedback_bundle(
+    app: AppHandle,
+    content: String,
+    filename: String,
+) -> Result<String, String> {
+    if !filename.starts_with("lightflux-feedback-")
+        || !filename.ends_with(".md")
+        || !filename
+            .chars()
+            .all(|character| character.is_ascii_alphanumeric() || ".-_".contains(character))
+    {
+        return Err("Invalid feedback filename.".into());
+    }
+    let mut path = app
+        .path()
+        .download_dir()
+        .map_err(|error| error.to_string())?;
+    path.push(filename);
+    fs::write(&path, content).map_err(|error| error.to_string())?;
+    Ok(path.to_string_lossy().into_owned())
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{tray_summary, update_menu_text, DesktopStatus};
+    use super::{is_allowed_external_url, tray_summary, update_menu_text, DesktopStatus};
 
     #[test]
     fn tray_summary_uses_the_selected_language() {
@@ -647,5 +715,17 @@ mod tests {
         assert_eq!(update_menu_text(&available), "Update to 1.2.0…");
         assert_eq!(update_menu_text(&ready), "Restart to finish 1.2.0…");
         assert_eq!(update_menu_text(&DesktopStatus::default()), "暂无可用更新");
+    }
+
+    #[test]
+    fn external_urls_stay_inside_the_repository() {
+        assert!(is_allowed_external_url(
+            "https://github.com/little1d/LightFlux/issues/new?title=Bug"
+        ));
+        assert!(!is_allowed_external_url("https://example.com/"));
+        assert!(!is_allowed_external_url("file:///etc/passwd"));
+        assert!(!is_allowed_external_url(
+            "https://github.com/other/project/issues/new"
+        ));
     }
 }

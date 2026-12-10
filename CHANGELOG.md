@@ -7,6 +7,12 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Settings → Feedback: pick Bug, Idea or Question, write a subject and details,
+  and open a prefilled GitHub issue in your browser. Version, platform and
+  language are attached only if you leave "Include app details" on — task
+  titles, notes and project names are never included. Paste screenshots into
+  the issue once it opens. "Copy issue text" and "Save as file" cover machines
+  without a GitHub session, and very long details are copied for you to paste.
 - Calendar: press and drag across a day's time grid to pick a span, then add a
   task for exactly those hours; a plain click picks a 30-minute slot. Tasks now
   carry an optional end time, shown as "14:00–15:30" in the calendar, the board

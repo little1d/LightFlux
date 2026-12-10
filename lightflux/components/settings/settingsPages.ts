@@ -8,6 +8,7 @@ export type SettingsPageId =
   | 'profile'
   | 'general'
   | 'data'
+  | 'feedback'
   | 'updates'
   | 'dock';
 
@@ -84,6 +85,23 @@ export const SETTINGS_PAGES: SettingsPageDefinition[] = [
       '保留',
       '统计',
       'statistics',
+    ],
+    available: () => true,
+  },
+  {
+    id: 'feedback',
+    group: 'app',
+    icon: 'chatbubble-ellipses-outline',
+    keywords: [
+      'feedback',
+      '反馈',
+      'bug',
+      '问题',
+      'issue',
+      'github',
+      '建议',
+      'idea',
+      'report',
     ],
     available: () => true,
   },

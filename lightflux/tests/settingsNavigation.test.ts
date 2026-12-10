@@ -18,11 +18,13 @@ describe('settings navigation', () => {
       'profile',
       'general',
       'data',
+      'feedback',
     ]);
     expect(visible({ isDesktop: true, isMacos: false })).toEqual([
       'profile',
       'general',
       'data',
+      'feedback',
       'updates',
     ]);
     expect(visible({ isDesktop: true, isMacos: true })).toContain('dock');

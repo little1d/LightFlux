@@ -21,6 +21,7 @@ import type { OptionalNavigationItemId } from '../types/todo';
 import { color } from '../theme';
 import IconButton from './ui/IconButton';
 import DataPage from './settings/pages/DataPage';
+import FeedbackPage from './settings/pages/FeedbackPage';
 import DockPage from './settings/pages/DockPage';
 import GeneralPage from './settings/pages/GeneralPage';
 import ProfilePage from './settings/pages/ProfilePage';
@@ -39,6 +40,7 @@ const PAGE_COMPONENTS: Record<SettingsPageId, ComponentType<SettingsPageProps>> 
   profile: ProfilePage,
   general: GeneralPage,
   data: DataPage,
+  feedback: FeedbackPage,
   updates: UpdatesPage,
   dock: DockPage,
 };

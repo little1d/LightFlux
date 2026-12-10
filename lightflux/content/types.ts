@@ -1,3 +1,4 @@
+import type { ShortcutId } from '../config/shortcuts';
 import type { AgentOperation, AgentPreviewField, AgentRisk } from '../agent/types';
 import type { TodoFilter, TodoPriority } from '../types/todo';
 export interface Translation {
@@ -84,7 +85,13 @@ export interface Translation {
     /** Settings navigation: group headings, page names, and search. */
     groups: Record<'personal' | 'app' | 'desktop', string>;
     pages: Record<
-      'profile' | 'general' | 'data' | 'feedback' | 'updates' | 'dock',
+      | 'profile'
+      | 'general'
+      | 'data'
+      | 'feedback'
+      | 'shortcuts'
+      | 'updates'
+      | 'dock',
       string
     >;
     searchPlaceholder: string;
@@ -115,6 +122,13 @@ export interface Translation {
     feedbackOpenFailed: string;
     feedbackEmpty: string;
     feedbackTooLong: string;
+    shortcutsTitle: string;
+    shortcutsDescription: string;
+    shortcutGroups: Record<
+      'navigation' | 'actions' | 'lists' | 'chat',
+      string
+    >;
+    shortcutLabels: Record<ShortcutId, string>;
   };
   desktop: {
     newVersionAvailable: (version: string) => string;

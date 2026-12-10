@@ -25,6 +25,7 @@ import FeedbackPage from './settings/pages/FeedbackPage';
 import DockPage from './settings/pages/DockPage';
 import GeneralPage from './settings/pages/GeneralPage';
 import ProfilePage from './settings/pages/ProfilePage';
+import ShortcutsPage from './settings/pages/ShortcutsPage';
 import UpdatesPage from './settings/pages/UpdatesPage';
 import { SettingsPageHeader } from './settings/SettingsSection';
 import {
@@ -41,6 +42,7 @@ const PAGE_COMPONENTS: Record<SettingsPageId, ComponentType<SettingsPageProps>> 
   general: GeneralPage,
   data: DataPage,
   feedback: FeedbackPage,
+  shortcuts: ShortcutsPage,
   updates: UpdatesPage,
   dock: DockPage,
 };

@@ -9,6 +9,7 @@ export type SettingsPageId =
   | 'general'
   | 'data'
   | 'feedback'
+  | 'shortcuts'
   | 'updates'
   | 'dock';
 
@@ -102,6 +103,22 @@ export const SETTINGS_PAGES: SettingsPageDefinition[] = [
       '建议',
       'idea',
       'report',
+    ],
+    available: () => true,
+  },
+  {
+    id: 'shortcuts',
+    group: 'app',
+    icon: 'keypad-outline',
+    keywords: [
+      'shortcut',
+      'shortcuts',
+      'keyboard',
+      '快捷键',
+      '键盘',
+      '按键',
+      '⌘',
+      'ctrl',
     ],
     available: () => true,
   },

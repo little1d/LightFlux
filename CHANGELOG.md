@@ -44,6 +44,13 @@ written for people using LightFlux rather than for repository maintainers.
 - The CLI is published on npm as `lightflux`, so `npx lightflux@latest` works
   without a checkout.
 
+### Fixed
+
+- Board: a card can be dragged by any part of it, not only the title, and a
+  column's whole height accepts a drop — previously dropping below a short
+  column's cards did nothing, which made the board look like it had no
+  drag-and-drop at all.
+
 ### Removed
 
 - Settings no longer has a CLI & agents page; the CLI is set up outside the app.

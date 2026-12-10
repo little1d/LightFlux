@@ -67,6 +67,55 @@ export const reorderList = <T>(
 export const byTodoOrder = (a: Todo, b: Todo) =>
   a.sortOrder - b.sortOrder || b.createdAt - a.createdAt;
 
+/**
+ * Puts `id` at `targetIndex` among its siblings (same parent and project),
+ * renumbering their sort order. Returns the same array when nothing moves, so
+ * callers can skip a redundant state update.
+ */
+export const reorderTodoWithinSiblings = (
+  todos: Todo[],
+  id: string,
+  targetIndex: number,
+  timestamp: number,
+): Todo[] => {
+  const dragged = todos.find((todo) => todo.id === id);
+  if (!dragged || dragged.trashedAt !== null) {
+    return todos;
+  }
+  const siblings = todos
+    .filter(
+      (todo) =>
+        todo.parentId === dragged.parentId &&
+        todo.projectId === dragged.projectId &&
+        todo.trashedAt === null,
+    )
+    .sort(byTodoOrder);
+  const sourceIndex = siblings.findIndex((todo) => todo.id === id);
+  const boundedTarget = Math.max(
+    0,
+    Math.min(targetIndex, siblings.length - 1),
+  );
+  if (sourceIndex < 0 || sourceIndex === boundedTarget) {
+    return todos;
+  }
+
+  const reordered = [...siblings];
+  const [moved] = reordered.splice(sourceIndex, 1);
+  reordered.splice(boundedTarget, 0, moved);
+  const orderById = new Map(
+    reordered.map((todo, index) => [todo.id, index]),
+  );
+  return todos.map((todo) =>
+    orderById.has(todo.id)
+      ? {
+          ...todo,
+          sortOrder: orderById.get(todo.id) ?? todo.sortOrder,
+          updatedAt: timestamp,
+        }
+      : todo,
+  );
+};
+
 export const collectTodoFamily = (
   todos: Todo[],
   rootIds: string[],

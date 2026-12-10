@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 // 与项目卡片拖拽相同：Tauri 的 WKWebView 里 HTML5 原生拖拽不稳定，改用
-// window 级指针事件。按在卡片标题上移动超过阈值后进入拖拽，落点用
-// elementFromPoint 找到带 data-lf-board-column 的列，松手时把任务移过去。
+// window 级指针事件。按在卡片上移动超过阈值后进入拖拽，落点用
+// elementFromPoint 找到带 data-lf-board-column 的列；松手时把任务放到
+// 指针所指的插入位置（同列重排或换列）。
 
 const DRAG_THRESHOLD = 5;
 const COLUMN_SELECTOR = '[data-lf-board-column]';
+const CARD_SELECTOR = '[data-lf-board-card]';
 const OVER_ATTRIBUTE = 'data-lf-board-over';
+const INDICATOR_ATTRIBUTE = 'data-lf-board-drop-line';
 
 let suppressClickUntil = 0;
 
@@ -21,12 +24,35 @@ interface BoardCardDragArgs {
   projectId: string;
   title: string;
   todoId: string;
-  onMove: (todoId: string, projectId: string) => void;
+  onMove: (todoId: string, projectId: string, targetIndex: number) => void;
 }
 
 export interface BoardCardDragBind {
   onPointerDown: (event: unknown) => void;
 }
+
+interface DropTarget {
+  index: number;
+  projectId: string;
+}
+
+const cardElements = (column: HTMLElement, draggedId: string): HTMLElement[] =>
+  [
+    ...column.querySelectorAll<HTMLElement>(CARD_SELECTOR),
+  ].filter((card) => card.getAttribute('data-lf-board-card') !== draggedId);
+
+/** Counts the cards whose midpoint sits above the pointer. */
+const insertionIndex = (cards: HTMLElement[], y: number): number => {
+  let index = 0;
+  for (const card of cards) {
+    const rect = card.getBoundingClientRect();
+    if (y <= rect.top + rect.height / 2) {
+      break;
+    }
+    index += 1;
+  }
+  return index;
+};
 
 const clearOver = () => {
   document
@@ -47,6 +73,37 @@ const createChip = (label: string): HTMLDivElement => {
     'box-shadow:var(--lf-shadow-float);opacity:0.96;';
   document.body.appendChild(chip);
   return chip;
+};
+
+const createDropLine = (): HTMLDivElement => {
+  const line = document.createElement('div');
+  line.setAttribute('aria-hidden', 'true');
+  line.setAttribute(INDICATOR_ATTRIBUTE, '');
+  line.style.cssText =
+    'position:fixed;z-index:9998;pointer-events:none;height:2px;' +
+    'border-radius:1px;background:var(--lf-accent);display:none;';
+  document.body.appendChild(line);
+  return line;
+};
+
+const placeDropLine = (
+  line: HTMLDivElement,
+  column: HTMLElement,
+  cards: HTMLElement[],
+  index: number,
+) => {
+  const columnRect = column.getBoundingClientRect();
+  const next = cards[index]?.getBoundingClientRect();
+  const previous = cards[index - 1]?.getBoundingClientRect();
+  const y = next
+    ? next.top - 5
+    : previous
+      ? previous.bottom + 4
+      : columnRect.top + 44;
+  line.style.left = `${columnRect.left + 8}px`;
+  line.style.top = `${y}px`;
+  line.style.width = `${columnRect.width - 16}px`;
+  line.style.display = 'block';
 };
 
 export const useBoardCardDrag = ({
@@ -78,7 +135,8 @@ export const useBoardCardDrag = ({
     const startY = nativeEvent.clientY;
     let activated = false;
     let chip: HTMLDivElement | null = null;
-    let targetProject: string | null = null;
+    let dropLine: HTMLDivElement | null = null;
+    let target: DropTarget | null = null;
     const previousUserSelect = document.body.style.userSelect;
 
     const handleMove = (moveEvent: PointerEvent) => {
@@ -91,6 +149,7 @@ export const useBoardCardDrag = ({
         activated = true;
         document.body.style.userSelect = 'none';
         chip = createChip(live.current.title);
+        dropLine = createDropLine();
       }
       if (chip) {
         chip.style.left = `${moveEvent.clientX + 12}px`;
@@ -98,12 +157,21 @@ export const useBoardCardDrag = ({
       }
 
       clearOver();
-      const element = document
+      const column = document
         .elementFromPoint(moveEvent.clientX, moveEvent.clientY)
         ?.closest<HTMLElement>(COLUMN_SELECTOR);
-      targetProject = element?.getAttribute('data-lf-board-column') ?? null;
-      if (element && targetProject !== live.current.projectId) {
-        element.setAttribute(OVER_ATTRIBUTE, '');
+      target = null;
+      if (column && dropLine) {
+        const cards = cardElements(column, live.current.todoId);
+        const index = insertionIndex(cards, moveEvent.clientY);
+        target = {
+          index,
+          projectId: column.getAttribute('data-lf-board-column') ?? '',
+        };
+        column.setAttribute(OVER_ATTRIBUTE, '');
+        placeDropLine(dropLine, column, cards, index);
+      } else if (dropLine) {
+        dropLine.style.display = 'none';
       }
     };
 
@@ -113,11 +181,19 @@ export const useBoardCardDrag = ({
       document.body.style.userSelect = previousUserSelect;
       clearOver();
       chip?.remove();
+      dropLine?.remove();
       if (activated) {
         // The click that follows pointerup must not open the task.
         suppressClickUntil = Date.now() + 350;
-        if (targetProject && targetProject !== live.current.projectId) {
-          live.current.onMove(live.current.todoId, targetProject);
+        const dropped = target as DropTarget | null;
+        if (dropped && dropped.projectId) {
+          // Same-column drops land too; the store no-ops when the slot is
+          // where the card already is.
+          live.current.onMove(
+            live.current.todoId,
+            dropped.projectId,
+            dropped.index,
+          );
         }
       }
     };

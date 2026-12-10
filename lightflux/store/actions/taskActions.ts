@@ -11,6 +11,7 @@ import {
   deleteTrashedTodoBranch,
   emptyTrashTodos,
   moveTodoBranchToProject,
+  reorderTodoWithinSiblings,
   restoreTodoBranch,
   selectExpiredTrashIds,
   trashRetentionMs,
@@ -259,60 +260,31 @@ export const createTaskActions = (
 
   reorderTask: (id, targetIndex) =>
     set((state) => {
-      const dragged = state.allTodos.find((todo) => todo.id === id);
-      if (!dragged || dragged.trashedAt !== null) {
-        return state;
-      }
-
-      const siblings = state.allTodos
-        .filter(
-          (todo) =>
-            todo.parentId === dragged.parentId &&
-            todo.projectId === dragged.projectId &&
-            todo.trashedAt === null,
-        )
-        .sort(byTodoOrder);
-      const sourceIndex = siblings.findIndex((todo) => todo.id === id);
-      const boundedTarget = Math.max(
-        0,
-        Math.min(targetIndex, siblings.length - 1),
+      const next = reorderTodoWithinSiblings(
+        state.allTodos,
+        id,
+        targetIndex,
+        Date.now(),
       );
-
-      if (sourceIndex < 0 || sourceIndex === boundedTarget) {
-        return state;
-      }
-
-      const reordered = [...siblings];
-      const [moved] = reordered.splice(sourceIndex, 1);
-      reordered.splice(boundedTarget, 0, moved);
-      const orderById = new Map(
-        reordered.map((todo, index) => [todo.id, index]),
-      );
-      const timestamp = Date.now();
-      return todoState(
-        state.allTodos.map((todo) =>
-          orderById.has(todo.id)
-            ? {
-                ...todo,
-                sortOrder: orderById.get(todo.id) ?? todo.sortOrder,
-                updatedAt: timestamp,
-              }
-            : todo,
-        ),
-      );
+      return next === state.allTodos ? state : todoState(next);
     }),
 
-  moveTodoToProject: (id, projectId) =>
-    set((state) =>
-      todoState(
-        moveTodoBranchToProject(
-          state.allTodos,
-          id,
-          projectId,
-          Date.now(),
-        ),
-      ),
-    ),
+  moveTodoToProject: (id, projectId, targetIndex) =>
+    set((state) => {
+      const timestamp = Date.now();
+      const moved = moveTodoBranchToProject(
+        state.allTodos,
+        id,
+        projectId,
+        timestamp,
+      );
+      // A board drop names the slot it landed in; other callers just move.
+      return todoState(
+        typeof targetIndex === 'number'
+          ? reorderTodoWithinSiblings(moved, id, targetIndex, timestamp)
+          : moved,
+      );
+    }),
 
   deleteTodoPermanently: (id) =>
     set((state) => {

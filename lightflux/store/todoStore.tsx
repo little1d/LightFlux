@@ -65,7 +65,12 @@ export interface TodoStore {
   trashTodos: (ids: string[]) => void;
   restoreTodo: (id: string) => void;
   reorderTask: (id: string, targetIndex: number) => void;
-  moveTodoToProject: (id: string, projectId: string) => void;
+  /** Moves a task's branch to a project; `targetIndex` places it among siblings. */
+  moveTodoToProject: (
+    id: string,
+    projectId: string,
+    targetIndex?: number,
+  ) => void;
   deleteTodoPermanently: (id: string) => void;
   emptyTrash: () => void;
   addProject: (name: string, placement?: ProjectPlacement) => string;

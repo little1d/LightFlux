@@ -7,6 +7,12 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Board: click a column's name to rename the project in place, open its menu
+  from the ellipsis next to the count, or right-click the column header. The
+  project menu now has icons, a divider before Delete, and a roomier rename
+  field; Escape in the field returns to the menu instead of closing it.
+- Menus open with a short ease-out rather than a bouncy spring, and the delete
+  confirmation dialog got tighter spacing and typography.
 - Settings → Keyboard shortcuts lists every key the app listens for — new task,
   search, settings, Cmd/Ctrl+1–6 for the main views, Escape, list reordering,
   subtask creation, sidebar resizing and the chat keys — with ⌘ or Ctrl shown

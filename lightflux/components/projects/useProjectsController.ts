@@ -430,6 +430,12 @@ export const useProjectsController = (
     openComposer,
     openProjectMenu,
     openInlineComposer,
+    renameProjectById: (id: string, name: string) => {
+      const trimmed = name.trim();
+      if (trimmed) {
+        renameProject(id, trimmed);
+      }
+    },
     renameActiveProject: (name: string) => {
       if (!activeMenuSection) {
         return;

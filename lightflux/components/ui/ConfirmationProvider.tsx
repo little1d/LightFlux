@@ -107,7 +107,6 @@ const ConfirmationDialog = ({
               onPress={onCancel}
               variant="ghost"
             />
-            <View style={styles.actionGap} />
             <Button
               label={options.confirmText}
               onPress={onConfirm}
@@ -170,30 +169,31 @@ const styles = StyleSheet.create({
   dialog: {
     ...glass.float,
     borderColor: color.borderDefault,
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
-    maxWidth: 380,
-    padding: 20,
+    maxWidth: 356,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
     ...shadow.float,
     width: '100%',
   },
   title: {
     color: color.textPrimary,
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: '600',
+    letterSpacing: -0.1,
   },
   message: {
     color: color.textSecondary,
-    fontSize: 13,
-    lineHeight: 20,
-    marginTop: 9,
+    fontSize: 12.5,
+    lineHeight: 19,
+    marginTop: 7,
   },
   actions: {
+    alignItems: 'center',
     flexDirection: 'row',
+    gap: 8,
     justifyContent: 'flex-end',
-    marginTop: 20,
-  },
-  actionGap: {
-    width: 8,
+    marginTop: 16,
   },
 });

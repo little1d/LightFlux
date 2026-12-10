@@ -19,6 +19,7 @@ import {
   useBoardCardDrag,
 } from './useBoardCardDrag';
 import type { ProjectSection } from './types';
+import { useProjectContextMenu } from './useProjectContextMenu';
 
 const COLUMN_WIDTH = 280;
 
@@ -163,6 +164,131 @@ const Card = ({
 };
 
 /**
+ * The column title doubles as the rename affordance: clicking the name edits
+ * it in place, the ellipsis opens the project menu, and a right-click anywhere
+ * on the header opens that menu at the cursor.
+ */
+const ColumnHeader = ({
+  count,
+  labels,
+  onOpenMenu,
+  onRename,
+  section,
+}: {
+  count: number;
+  labels: Translation['projects'];
+  onOpenMenu: (projectId: string, position?: { x: number; y: number }) => void;
+  onRename: (projectId: string, name: string) => void;
+  section: ProjectSection;
+}) => {
+  const { targetRef } = useProjectContextMenu(
+    section.id,
+    onOpenMenu,
+  );
+  const [renaming, setRenaming] = useState(false);
+  const [draft, setDraft] = useState(section.name);
+  const [hovered, setHovered] = useState(false);
+  const [menuHovered, setMenuHovered] = useState(false);
+
+  const startRename = () => {
+    setDraft(section.name);
+    setRenaming(true);
+  };
+  const commit = () => {
+    if (!renaming) {
+      return;
+    }
+    setRenaming(false);
+    const name = draft.trim();
+    if (name && name !== section.name) {
+      onRename(section.id, name);
+    }
+  };
+  const openMenuBelowHeader = () => {
+    targetRef.current?.measureInWindow((x, y, width, height) => {
+      onOpenMenu(section.id, {
+        x: Math.max(12, x + width - 228),
+        y: y + height + 6,
+      });
+    });
+  };
+
+  return (
+    <View ref={targetRef} style={styles.columnHeader}>
+      {renaming ? (
+        <TextInput
+          autoFocus
+          maxLength={80}
+          onBlur={commit}
+          onChangeText={setDraft}
+          onSubmitEditing={commit}
+          selectTextOnFocus
+          style={styles.columnNameInput}
+          value={draft}
+          {...({
+            onKeyDown: (event: KeyboardEvent) => {
+              if (event.key === 'Escape') {
+                event.stopPropagation();
+                setRenaming(false);
+              }
+            },
+          } as object)}
+        />
+      ) : (
+        <Pressable
+          accessibilityLabel={labels.renameProject}
+          accessibilityRole="button"
+          onHoverIn={() => setHovered(true)}
+          onHoverOut={() => setHovered(false)}
+          onPress={startRename}
+          style={[
+            styles.columnPill,
+            {
+              backgroundColor: tint(
+                section.color,
+                hovered ? 0.26 : 0.16,
+              ),
+            },
+          ]}
+        >
+          <View style={[styles.dot, { backgroundColor: section.color }]} />
+          <Text numberOfLines={1} style={styles.columnName}>
+            {section.name}
+          </Text>
+          {hovered ? (
+            <Ionicons
+              color={color.textTertiary}
+              name="pencil-outline"
+              size={11}
+            />
+          ) : null}
+        </Pressable>
+      )}
+      <View style={styles.columnHeaderRight}>
+        <Text style={styles.columnCount}>{count}</Text>
+        <Pressable
+          accessibilityLabel={labels.projectActions}
+          accessibilityRole="button"
+          onHoverIn={() => setMenuHovered(true)}
+          onHoverOut={() => setMenuHovered(false)}
+          onPress={openMenuBelowHeader}
+          style={[
+            styles.columnMenuButton,
+            menuHovered && styles.columnMenuButtonHovered,
+          ]}
+        >
+          <Ionicons
+            color={menuHovered ? color.textSecondary : color.textTertiary}
+            name="ellipsis-horizontal"
+            size={14}
+          />
+        </Pressable>
+      </View>
+    </View>
+  );
+};
+
+/**
  * One column per Project, cards for its top-level tasks. Subtasks stay inside
  * their parent (shown as a count) so a column reads as a list of outcomes.
  */
@@ -172,7 +298,9 @@ const ProjectBoard = ({
   language,
   onAddTask,
   onMoveTask,
+  onOpenProjectMenu,
   onOpenTask,
+  onRenameProject,
   onToggleTask,
   sections,
   selectedTaskId,
@@ -183,7 +311,12 @@ const ProjectBoard = ({
   language: Language;
   onAddTask: (title: string, projectId: string) => void;
   onMoveTask: (todoId: string, projectId: string, targetIndex: number) => void;
+  onOpenProjectMenu: (
+    projectId: string,
+    position?: { x: number; y: number },
+  ) => void;
   onOpenTask: (id: string) => void;
+  onRenameProject: (projectId: string, name: string) => void;
   onToggleTask: (id: string) => void;
   sections: ProjectSection[];
   selectedTaskId: string | null;
@@ -219,20 +352,13 @@ const ProjectBoard = ({
               { backgroundColor: tint(section.color, 0.07) },
             ]}
           >
-            <View style={styles.columnHeader}>
-              <View
-                style={[
-                  styles.columnPill,
-                  { backgroundColor: tint(section.color, 0.16) },
-                ]}
-              >
-                <View style={[styles.dot, { backgroundColor: section.color }]} />
-                <Text numberOfLines={1} style={styles.columnName}>
-                  {section.name}
-                </Text>
-              </View>
-              <Text style={styles.columnCount}>{cards.length}</Text>
-            </View>
+            <ColumnHeader
+              count={cards.length}
+              labels={labels}
+              onOpenMenu={onOpenProjectMenu}
+              onRename={onRenameProject}
+              section={section}
+            />
             <ScrollView
               nestedScrollEnabled
               contentContainerStyle={styles.cards}
@@ -308,6 +434,36 @@ const styles = StyleSheet.create({
     maxHeight: '100%',
     padding: 8,
     width: COLUMN_WIDTH,
+  },
+  columnHeaderRight: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 6,
+  },
+  columnMenuButton: {
+    alignItems: 'center',
+    borderRadius: 6,
+    height: 22,
+    justifyContent: 'center',
+    width: 22,
+    ...({ cursor: 'pointer' } as object),
+  },
+  columnMenuButtonHovered: {
+    backgroundColor: color.surfaceHover,
+  },
+  columnNameInput: {
+    backgroundColor: color.surfaceSolid,
+    borderColor: color.accentBorder,
+    borderRadius: 8,
+    borderWidth: 1,
+    color: color.textPrimary,
+    flex: 1,
+    fontSize: 12,
+    fontWeight: '600',
+    height: 26,
+    marginRight: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 0,
   },
   columnHeader: {
     alignItems: 'center',

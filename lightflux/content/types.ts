@@ -377,6 +377,7 @@ export interface Translation {
     reorderTask: string;
     addProjectAbove: string;
     addProjectBelow: string;
+    projectActions: string;
     renameProject: string;
     deleteProject: string;
     confirmAdd: string;

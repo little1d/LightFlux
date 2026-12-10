@@ -8,6 +8,7 @@ export const projects: Translation['projects'] = {
   reorderTask: '拖拽排序任务',
   addProjectAbove: '在上方添加项目',
   addProjectBelow: '在下方添加项目',
+  projectActions: '项目操作',
   renameProject: '重命名',
   deleteProject: '删除项目',
   confirmAdd: '添加',

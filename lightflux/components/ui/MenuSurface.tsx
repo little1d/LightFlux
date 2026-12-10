@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
+  Easing,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -37,6 +38,8 @@ interface MenuSurfaceProps {
   closeLabel?: string;
   estimatedHeight?: number;
   onClose: () => void;
+  /** Return true to consume Escape (e.g. leave a sub-panel) without closing. */
+  onEscape?: () => boolean;
   position?: MenuSurfacePosition;
   presentation?: 'menu' | 'sheet';
   width?: number;
@@ -49,6 +52,7 @@ const MenuSurface = ({
   closeLabel = 'Close menu',
   estimatedHeight = 220,
   onClose,
+  onEscape,
   position,
   presentation = 'menu',
   width = 220,
@@ -60,16 +64,17 @@ const MenuSurface = ({
 
   useEffect(() => {
     const useNativeDriver = false;
+    // Short and ease-out: a context menu should appear, not bounce.
     Animated.parallel([
       Animated.timing(opacity, {
-        duration: 110,
+        duration: 90,
+        easing: Easing.out(Easing.quad),
         toValue: 1,
         useNativeDriver,
       }),
-      Animated.spring(motion, {
-        damping: 18,
-        mass: 0.7,
-        stiffness: 230,
+      Animated.timing(motion, {
+        duration: 120,
+        easing: Easing.out(Easing.cubic),
         toValue: 1,
         useNativeDriver,
       }),
@@ -83,12 +88,15 @@ const MenuSurface = ({
         // Claim the key so the shell handler does not also close task details.
         event.preventDefault();
         event.stopPropagation();
+        if (onEscape?.()) {
+          return;
+        }
         onClose();
       }
     };
     document.addEventListener('keydown', closeOnEscape, true);
     return () => document.removeEventListener('keydown', closeOnEscape, true);
-  }, [onClose]);
+  }, [onClose, onEscape]);
 
   const resolvedWebWidth = Math.min(
     width,
@@ -140,13 +148,13 @@ const MenuSurface = ({
               {
                 translateY: motion.interpolate({
                   inputRange: [0, 1],
-                  outputRange: [isSheet ? 22 : -8, 0],
+                  outputRange: [isSheet ? 18 : -4, 0],
                 }),
               },
               {
                 scale: motion.interpolate({
                   inputRange: [0, 1],
-                  outputRange: [0.975, 1],
+                  outputRange: [0.96, 1],
                 }),
               },
             ],

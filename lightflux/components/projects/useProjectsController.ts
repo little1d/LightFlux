@@ -179,15 +179,27 @@ export const useProjectsController = (
     [closeActiveTask, sections],
   );
   const moveTaskToProject = useCallback(
-    (todoId: string, projectId: string) => {
+    (todoId: string, projectId: string, targetIndex: number) => {
       const target = sections.find((section) => section.id === projectId);
       if (!target) {
         return;
       }
-      moveTodoToProject(todoId, projectId);
-      notify(labels.projects.movedTo(target.name), 'success');
+      const changedProject =
+        activeTodos.find((todo) => todo.id === todoId)?.projectId !==
+        projectId;
+      moveTodoToProject(todoId, projectId, targetIndex);
+      // Reordering inside a column is silent; changing columns says where it went.
+      if (changedProject) {
+        notify(labels.projects.movedTo(target.name), 'success');
+      }
     },
-    [labels.projects, moveTodoToProject, notify, sections],
+    [
+      activeTodos,
+      labels.projects,
+      moveTodoToProject,
+      notify,
+      sections,
+    ],
   );
   const moveTask = useCallback(
     (id: string, targetIndex: number) => {

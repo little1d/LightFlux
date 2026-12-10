@@ -44,6 +44,12 @@ written for people using LightFlux rather than for repository maintainers.
 - The CLI is published on npm as `lightflux`, so `npx lightflux@latest` works
   without a checkout.
 
+### Added
+
+- Board: drag a card inside its own column to reorder it, with a drop line
+  showing where it will land; moving a card to another column now also drops it
+  at the position you chose instead of always appending it to the bottom.
+
 ### Fixed
 
 - Board: a card can be dragged by any part of it, not only the title, and a

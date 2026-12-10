@@ -145,6 +145,91 @@ describe('task creation order', () => {
   });
 });
 
+const titlesIn = (projectId: string) =>
+  useTodoStore
+    .getState()
+    .allTodos.filter((todo) => todo.projectId === projectId)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((todo) => todo.title);
+
+describe('board reordering', () => {
+  it('moves a task to a new slot inside its own project', () => {
+    reset();
+    const first = add({ title: 'first', projectId: 'inbox' });
+    add({ title: 'second', projectId: 'inbox' });
+    add({ title: 'third', projectId: 'inbox' });
+
+    useTodoStore.getState().reorderTask(first, 2);
+
+    expect(titlesIn('inbox')).toEqual(['second', 'third', 'first']);
+  });
+
+  it('leaves the state untouched when a task drops on its own slot', () => {
+    reset();
+    const first = add({ title: 'first', projectId: 'inbox' });
+    add({ title: 'second', projectId: 'inbox' });
+    const before = useTodoStore.getState().allTodos;
+
+    useTodoStore.getState().reorderTask(first, 0);
+
+    expect(useTodoStore.getState().allTodos).toBe(before);
+  });
+
+  it('clamps a drop below the last card to the end', () => {
+    reset();
+    const first = add({ title: 'first', projectId: 'inbox' });
+    add({ title: 'second', projectId: 'inbox' });
+
+    useTodoStore.getState().reorderTask(first, 99);
+
+    expect(titlesIn('inbox')).toEqual(['second', 'first']);
+  });
+
+  it('moves a task into another project at the requested slot', () => {
+    reset();
+    const work = useTodoStore.getState().addProject('Work');
+    add({ title: 'existing', projectId: work });
+    const moved = add({ title: 'moved', projectId: 'inbox' });
+
+    useTodoStore.getState().moveTodoToProject(moved, work, 0);
+
+    expect(titlesIn(work)).toEqual(['moved', 'existing']);
+    expect(
+      useTodoStore.getState().allTodos.find((todo) => todo.id === moved)
+        ?.projectId,
+    ).toBe(work);
+  });
+
+  it('appends to the end when a move carries no slot', () => {
+    reset();
+    const work = useTodoStore.getState().addProject('Work');
+    add({ title: 'existing', projectId: work });
+    const moved = add({ title: 'moved', projectId: 'inbox' });
+
+    useTodoStore.getState().moveTodoToProject(moved, work);
+
+    expect(titlesIn(work)).toEqual(['existing', 'moved']);
+  });
+
+  it('only reorders top-level tasks, leaving subtasks in place', () => {
+    reset();
+    const parent = add({ title: 'parent', projectId: 'inbox' });
+    const child = add({ title: 'child', projectId: 'inbox', parentId: parent });
+    const other = add({ title: 'other', projectId: 'inbox' });
+
+    useTodoStore.getState().reorderTask(other, 0);
+
+    // Order is per scope: compare only the top-level tasks.
+    expect(
+      titlesIn('inbox').filter((title) => title !== 'child'),
+    ).toEqual(['other', 'parent']);
+    expect(
+      useTodoStore.getState().allTodos.find((todo) => todo.id === child)
+        ?.parentId,
+    ).toBe(parent);
+  });
+});
+
 describe('avatar actions', () => {
   it('reshuffles the seed and only accepts valid photos', () => {
     const before = useTodoStore.getState().profile.avatarSeed;

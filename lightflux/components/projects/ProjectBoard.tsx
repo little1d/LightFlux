@@ -70,7 +70,7 @@ const Card = ({
 }: {
   childCount: number;
   language: Language;
-  onMove: (todoId: string, projectId: string) => void;
+  onMove: (todoId: string, projectId: string, targetIndex: number) => void;
   onOpen: (id: string) => void;
   onToggle: (id: string) => void;
   projectId: string;
@@ -89,7 +89,10 @@ const Card = ({
   return (
     <Pressable
       accessibilityRole="button"
-      {...({ onPointerDown: drag.bind.onPointerDown } as object)}
+      {...({
+        dataSet: { lfBoardCard: todo.id },
+        onPointerDown: drag.bind.onPointerDown,
+      } as object)}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
       onPress={() => {
@@ -179,7 +182,7 @@ const ProjectBoard = ({
   labels: Translation['projects'];
   language: Language;
   onAddTask: (title: string, projectId: string) => void;
-  onMoveTask: (todoId: string, projectId: string) => void;
+  onMoveTask: (todoId: string, projectId: string, targetIndex: number) => void;
   onOpenTask: (id: string) => void;
   onToggleTask: (id: string) => void;
   sections: ProjectSection[];

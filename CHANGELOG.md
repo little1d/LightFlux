@@ -7,6 +7,10 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Settings → Keyboard shortcuts lists every key the app listens for — new task,
+  search, settings, Cmd/Ctrl+1–6 for the main views, Escape, list reordering,
+  subtask creation, sidebar resizing and the chat keys — with ⌘ or Ctrl shown
+  for your platform.
 - Settings → Feedback: pick Bug, Idea or Question, write a subject and details,
   and open a prefilled GitHub issue in your browser. Version, platform and
   language are attached only if you leave "Include app details" on — task

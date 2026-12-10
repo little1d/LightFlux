@@ -7,6 +7,8 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Added
 
+- Board: the whole column title area starts a rename, not just the small name
+  pill, so clicking the header blank space no longer does nothing.
 - Board: click a column's name to rename the project in place, open its menu
   from the ellipsis next to the count, or right-click the column header. The
   project menu now has icons, a divider before Delete, and a roomier rename

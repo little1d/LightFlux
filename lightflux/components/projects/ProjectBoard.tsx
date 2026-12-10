@@ -241,27 +241,31 @@ const ColumnHeader = ({
           onHoverIn={() => setHovered(true)}
           onHoverOut={() => setHovered(false)}
           onPress={startRename}
-          style={[
-            styles.columnPill,
-            {
-              backgroundColor: tint(
-                section.color,
-                hovered ? 0.26 : 0.16,
-              ),
-            },
-          ]}
+          style={styles.columnTitleArea}
         >
-          <View style={[styles.dot, { backgroundColor: section.color }]} />
-          <Text numberOfLines={1} style={styles.columnName}>
-            {section.name}
-          </Text>
-          {hovered ? (
-            <Ionicons
-              color={color.textTertiary}
-              name="pencil-outline"
-              size={11}
-            />
-          ) : null}
+          <View
+            style={[
+              styles.columnPill,
+              {
+                backgroundColor: tint(
+                  section.color,
+                  hovered ? 0.26 : 0.16,
+                ),
+              },
+            ]}
+          >
+            <View style={[styles.dot, { backgroundColor: section.color }]} />
+            <Text numberOfLines={1} style={styles.columnName}>
+              {section.name}
+            </Text>
+            {hovered ? (
+              <Ionicons
+                color={color.textTertiary}
+                name="pencil-outline"
+                size={11}
+              />
+            ) : null}
+          </View>
         </Pressable>
       )}
       <View style={styles.columnHeaderRight}>
@@ -434,6 +438,14 @@ const styles = StyleSheet.create({
     maxHeight: '100%',
     padding: 8,
     width: COLUMN_WIDTH,
+  },
+  columnTitleArea: {
+    alignItems: 'center',
+    flex: 1,
+    flexDirection: 'row',
+    height: '100%',
+    minWidth: 0,
+    ...({ cursor: 'pointer' } as object),
   },
   columnHeaderRight: {
     alignItems: 'center',

@@ -5,16 +5,20 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-11
+
 ### Added
 
-- Board: the whole column title area starts a rename, not just the small name
-  pill, so clicking the header blank space no longer does nothing.
+- Projects can be shown as a board: one column per project with a card for each
+  task, its due date (overdue in red, today in amber), priority and subtask
+  count. Click a card to open it, tick it to complete it, drag it to another
+  column to move the task there, and add a card at the bottom of any column.
+  Switch between List and Board at the top right; the list is still the default.
+- Board: drag a card inside its own column to reorder it, with a drop line
+  showing where it will land; moving a card to another column now also drops it
+  at the position you chose instead of always appending it to the bottom.
 - Board: click a column's name to rename the project in place, open its menu
-  from the ellipsis next to the count, or right-click the column header. The
-  project menu now has icons, a divider before Delete, and a roomier rename
-  field; Escape in the field returns to the menu instead of closing it.
-- Menus open with a short ease-out rather than a bouncy spring, and the delete
-  confirmation dialog got tighter spacing and typography.
+  from the ellipsis next to the count, or right-click the column header.
 - Settings → Keyboard shortcuts lists every key the app listens for — new task,
   search, settings, Cmd/Ctrl+1–6 for the main views, Escape, list reordering,
   subtask creation, sidebar resizing and the chat keys — with ⌘ or Ctrl shown
@@ -30,11 +34,6 @@ written for people using LightFlux rather than for repository maintainers.
   carry an optional end time, shown as "14:00–15:30" in the calendar, the board
   and the task details, and a block is as tall as its span. The details pane
   gained an end-time chip for adjusting a span after creating it.
-- Projects can be shown as a board: one column per project with a card for each
-  task, its due date (overdue in red, today in amber), priority and subtask
-  count. Click a card to open it, tick it to complete it, drag it to another
-  column to move the task there, and add a card at the bottom of any column.
-  Switch between List and Board at the top right; the list is still the default.
 - Due reminders: turn on "Task reminders" in Settings → General and LightFlux
   notifies you before a task is due — choose 5, 10, 15, 30 or 60 minutes ahead
   — and at 9:00 for all-day tasks. Tasks that are already inside that window
@@ -52,14 +51,17 @@ written for people using LightFlux rather than for repository maintainers.
 - The CLI is published on npm as `lightflux`, so `npx lightflux@latest` works
   without a checkout.
 
-### Added
+### Changed
 
-- Board: drag a card inside its own column to reorder it, with a drop line
-  showing where it will land; moving a card to another column now also drops it
-  at the position you chose instead of always appending it to the bottom.
+- Menus open with a short ease-out rather than a bouncy spring. The project
+  menu has icons, a divider before Delete, and a roomier rename field; Escape
+  in the field returns to the menu instead of closing it. The delete
+  confirmation dialog has tighter spacing and typography.
 
 ### Fixed
 
+- Board: the whole column title area starts a rename, not just the small name
+  pill, so clicking the header blank space no longer does nothing.
 - Board: a card can be dragged by any part of it, not only the title, and a
   column's whole height accepts a drop — previously dropping below a short
   column's cards did nothing, which made the board look like it had no

@@ -19,6 +19,11 @@ written for people using LightFlux rather than for repository maintainers.
 
 - Board: cards lift under the pointer and show a quieter expand affordance, so
   hovering a task reads as interactive instead of dead.
+- Quick add: the sheet now sits on an opaque surface with a scrim instead of a
+  4% tint, so the tab bar and the floating add button no longer showed through
+  it. The floating button hides while the sheet is open, tapping the scrim
+  dismisses an empty sheet, and the date picker caps its height so the sheet
+  still fits a short window.
 
 ## [1.1.9] - 2026-12-11
 

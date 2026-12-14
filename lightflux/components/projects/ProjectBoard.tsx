@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -12,8 +12,12 @@ import {
 import type { Translation } from '../../content/types';
 import { color, shadow } from '../../theme';
 import type { Language, Todo } from '../../types/todo';
-import { dueCardLabel, type DueStatus } from '../../utils/dueStatus';
+import { dueCardLabel } from '../../utils/dueStatus';
 import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
+import BoardTaskPreview from './BoardTaskPreview';
+import { boardColumns } from './boardLayout';
+import { tint } from './colorTint';
+import { dueColor } from './dueTone';
 import {
   boardDragSuppressedClick,
   useBoardCardDrag,
@@ -21,20 +25,10 @@ import {
 import type { ProjectSection } from './types';
 import { useProjectContextMenu } from './useProjectContextMenu';
 
-const COLUMN_WIDTH = 280;
-
-const dueColor = (status: DueStatus): string =>
-  status === 'overdue'
-    ? color.dangerText
-    : status === 'today'
-      ? color.warningText
-      : color.textTertiary;
-
-/** Project colors are user data (6-digit hex); tint them for column fills. */
-const tint = (hex: string, alpha: number): string =>
-  `${hex}${Math.round(Math.max(0, Math.min(1, alpha)) * 255)
-    .toString(16)
-    .padStart(2, '0')}`;
+export interface BoardAnchor {
+  x: number;
+  y: number;
+}
 
 const AddCardButton = ({
   label,
@@ -59,27 +53,28 @@ const AddCardButton = ({
 };
 
 const Card = ({
+  active,
   childCount,
   language,
   onMove,
   onOpen,
   onToggle,
   projectId,
-  selected,
   today,
   todo,
 }: {
+  active: boolean;
   childCount: number;
   language: Language;
   onMove: (todoId: string, projectId: string, targetIndex: number) => void;
-  onOpen: (id: string) => void;
+  onOpen: (todoId: string, anchor?: BoardAnchor) => void;
   onToggle: (id: string) => void;
   projectId: string;
-  selected: boolean;
   today: string;
   todo: Todo;
 }) => {
   const [hovered, setHovered] = useState(false);
+  const surface = useRef<View | null>(null);
   const due = dueCardLabel(todo.scheduledDate, today, language);
   const drag = useBoardCardDrag({
     onMove,
@@ -87,25 +82,33 @@ const Card = ({
     title: todo.title,
     todoId: todo.id,
   });
+
+  // Anchor the preview to the card's own box. Reading the DOM rect here keeps
+  // keyboard activation and mouse clicks in the same place.
+  const open = () => {
+    if (boardDragSuppressedClick()) {
+      return;
+    }
+    const node = surface.current as unknown as HTMLElement | null;
+    const rect = node?.getBoundingClientRect?.();
+    onOpen(todo.id, rect ? { x: rect.right, y: rect.top + 8 } : undefined);
+  };
+
   return (
     <Pressable
       accessibilityRole="button"
+      ref={surface}
       {...({
         dataSet: { lfBoardCard: todo.id },
         onPointerDown: drag.bind.onPointerDown,
       } as object)}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
-      onPress={() => {
-        if (boardDragSuppressedClick()) {
-          return;
-        }
-        onOpen(todo.id);
-      }}
+      onPress={open}
       style={[
         styles.card,
-        hovered && styles.cardHover,
-        selected && styles.cardSelected,
+        (hovered || active) && styles.cardHover,
+        active && styles.cardActive,
       ]}
     >
       <View style={styles.cardTop}>
@@ -128,6 +131,14 @@ const Card = ({
             {todo.title}
           </Text>
         </View>
+        {hovered || active ? (
+          <Ionicons
+            color={color.textQuaternary}
+            name="expand-outline"
+            size={12}
+            style={styles.cardExpand}
+          />
+        ) : null}
       </View>
       <View style={styles.cardMeta}>
         <View style={styles.metaItem}>
@@ -295,6 +306,10 @@ const ColumnHeader = ({
 /**
  * One column per Project, cards for its top-level tasks. Subtasks stay inside
  * their parent (shown as a count) so a column reads as a list of outcomes.
+ *
+ * Columns share the window's width and wrap onto further rows; the board never
+ * asks to be swiped sideways, which a mouse wheel cannot do. Clicking a card
+ * opens a preview beside it instead of pushing the right-hand editor in.
  */
 const ProjectBoard = ({
   childCountByParent,
@@ -328,6 +343,12 @@ const ProjectBoard = ({
 }) => {
   const [composerProject, setComposerProject] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [boardWidth, setBoardWidth] = useState(0);
+  const [preview, setPreview] = useState<{
+    todoId: string;
+    anchor?: BoardAnchor;
+  } | null>(null);
+  const columnLayout = boardColumns(boardWidth, sections.length);
   const submit = (projectId: string) => {
     if (!draft.trim()) {
       return;
@@ -338,106 +359,124 @@ const ProjectBoard = ({
   };
 
   return (
-    <ScrollView
-      horizontal
-      contentContainerStyle={styles.board}
-      showsHorizontalScrollIndicator={false}
-      style={styles.boardScroll}
+    <View
+      onLayout={(event) => setBoardWidth(event.nativeEvent.layout.width)}
+      style={styles.viewport}
     >
-      {sections.map((section) => {
-        const cards = section.todos.filter((todo) => todo.parentId === null);
-        const composing = composerProject === section.id;
-        return (
-          <View
-            key={section.id}
-            {...({ dataSet: { lfBoardColumn: section.id } } as object)}
-            style={[
-              styles.column,
-              { backgroundColor: tint(section.color, 0.07) },
-            ]}
-          >
-            <ColumnHeader
-              count={cards.length}
-              labels={labels}
-              onOpenMenu={onOpenProjectMenu}
-              onRename={onRenameProject}
-              section={section}
-            />
-            <ScrollView
-              nestedScrollEnabled
-              contentContainerStyle={styles.cards}
-              showsVerticalScrollIndicator={false}
-              style={styles.cardsScroll}
+      <ScrollView
+        contentContainerStyle={styles.board}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        {sections.map((section) => {
+          const cards = section.todos.filter((todo) => todo.parentId === null);
+          const composing = composerProject === section.id;
+          return (
+            <View
+              key={section.id}
+              {...({ dataSet: { lfBoardColumn: section.id } } as object)}
+              style={[
+                styles.column,
+                {
+                  backgroundColor: tint(section.color, 0.07),
+                  width: columnLayout.width,
+                },
+              ]}
             >
-              {cards.length === 0 && !composing ? (
-                <Text style={styles.empty}>{labels.boardEmpty}</Text>
-              ) : (
-                cards.map((todo) => (
-                  <Card
-                    childCount={childCountByParent.get(todo.id) ?? 0}
-                    key={todo.id}
-                    language={language}
-                    onMove={onMoveTask}
-                    onOpen={onOpenTask}
-                    projectId={section.id}
-                    onToggle={onToggleTask}
-                    selected={selectedTaskId === todo.id}
-                    today={today}
-                    todo={todo}
+              <ColumnHeader
+                count={cards.length}
+                labels={labels}
+                onOpenMenu={onOpenProjectMenu}
+                onRename={onRenameProject}
+                section={section}
+              />
+              <View style={styles.cards}>
+                {cards.length === 0 && !composing ? (
+                  <Text style={styles.empty}>{labels.boardEmpty}</Text>
+                ) : (
+                  cards.map((todo) => (
+                    <Card
+                      active={
+                        preview?.todoId === todo.id ||
+                        selectedTaskId === todo.id
+                      }
+                      childCount={childCountByParent.get(todo.id) ?? 0}
+                      key={todo.id}
+                      language={language}
+                      onMove={onMoveTask}
+                      onOpen={(todoId, anchor) =>
+                        setPreview({ todoId, anchor })
+                      }
+                      onToggle={onToggleTask}
+                      projectId={section.id}
+                      today={today}
+                      todo={todo}
+                    />
+                  ))
+                )}
+                {composing ? (
+                  <TextInput
+                    autoFocus
+                    blurOnSubmit={false}
+                    onChangeText={setDraft}
+                    onBlur={() => {
+                      if (!draft.trim()) {
+                        setComposerProject(null);
+                      }
+                    }}
+                    onSubmitEditing={() => submit(section.id)}
+                    placeholder={labels.addCard}
+                    placeholderTextColor={color.textQuaternary}
+                    returnKeyType="done"
+                    style={styles.addInput}
+                    value={draft}
                   />
-                ))
-              )}
-              {composing ? (
-                <TextInput
-                  autoFocus
-                  blurOnSubmit={false}
-                  onChangeText={setDraft}
-                  onBlur={() => {
-                    if (!draft.trim()) {
-                      setComposerProject(null);
-                    }
-                  }}
-                  onSubmitEditing={() => submit(section.id)}
-                  placeholder={labels.addCard}
-                  placeholderTextColor={color.textQuaternary}
-                  returnKeyType="done"
-                  style={styles.addInput}
-                  value={draft}
-                />
-              ) : (
-                <AddCardButton
-                  label={labels.addCard}
-                  onPress={() => {
-                    setDraft('');
-                    setComposerProject(section.id);
-                  }}
-                />
-              )}
-            </ScrollView>
-          </View>
-        );
-      })}
-    </ScrollView>
+                ) : (
+                  <AddCardButton
+                    label={labels.addCard}
+                    onPress={() => {
+                      setDraft('');
+                      setComposerProject(section.id);
+                    }}
+                  />
+                )}
+              </View>
+            </View>
+          );
+        })}
+      </ScrollView>
+      {preview ? (
+        <BoardTaskPreview
+          anchor={preview.anchor}
+          language={language}
+          onClose={() => setPreview(null)}
+          onOpenDetails={onOpenTask}
+          onToggle={onToggleTask}
+          todoId={preview.todoId}
+          today={today}
+        />
+      ) : null}
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  boardScroll: {
+  viewport: {
     flex: 1,
+    minHeight: 0,
   },
   board: {
-    // Columns stretch to the board's height so their whole area accepts a
-    // drop, not just the strip their cards happen to occupy.
-    alignItems: 'stretch',
-    flexGrow: 1,
+    // Wrap, never scroll sideways: each row holds as many columns as the window
+    // fits at a readable width. Rows keep their tallest column's height.
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 12,
     paddingBottom: 24,
+    paddingTop: 2,
   },
   column: {
     borderRadius: 14,
-    maxHeight: '100%',
     padding: 8,
-    width: COLUMN_WIDTH,
   },
   columnTitleArea: {
     alignItems: 'center',
@@ -489,7 +528,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     flexDirection: 'row',
     gap: 6,
-    maxWidth: COLUMN_WIDTH - 60,
+    maxWidth: '100%',
     paddingHorizontal: 9,
     paddingVertical: 3,
   },
@@ -509,9 +548,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
   },
-  cardsScroll: {
-    flexGrow: 0,
-  },
   cards: {
     gap: 8,
   },
@@ -527,15 +563,21 @@ const styles = StyleSheet.create({
     ...({ cursor: 'grab' } as object),
   },
   cardHover: {
+    backgroundColor: color.surfaceRaised,
     borderColor: color.borderDefault,
+    transform: [{ translateY: -1 }],
+    ...shadow.float,
   },
-  cardSelected: {
+  cardActive: {
     borderColor: color.accentBorder,
   },
   cardTop: {
     alignItems: 'flex-start',
     flexDirection: 'row',
     gap: 8,
+  },
+  cardExpand: {
+    marginTop: 2,
   },
   check: {
     alignItems: 'center',

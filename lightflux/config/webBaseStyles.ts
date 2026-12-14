@@ -135,6 +135,18 @@ html, body { overscroll-behavior: none; }
   [data-lf-board-column] { transition: none; }
 }
 /*
+ * Board cards lift under the pointer. The styles themselves come from React
+ * state; the transition keeps the lift smooth and the drag cursor honest.
+ */
+[data-lf-board-card] {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+[data-lf-board-card]:active { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) {
+  [data-lf-board-card] { transition: none; }
+}
+/*
  * Task rows: the "more" button fades out at rest so a list of rows reads as
  * titles, and comes back when the pointer or keyboard is on that row. The
  * button keeps its space, so nothing shifts.

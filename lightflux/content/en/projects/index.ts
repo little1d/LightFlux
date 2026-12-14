@@ -26,4 +26,7 @@ export const projects: Translation['projects'] = {
   dueOverdue: 'Overdue',
   dueToday: 'Today',
   dueTomorrow: 'Tomorrow',
+  openTask: 'Open task',
+  subtaskProgress: (done, total) =>
+    `${done}/${total} ${total === 1 ? 'subtask' : 'subtasks'}`,
 };

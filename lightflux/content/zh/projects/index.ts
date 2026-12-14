@@ -26,4 +26,6 @@ export const projects: Translation['projects'] = {
   dueOverdue: '已逾期',
   dueToday: '今天',
   dueTomorrow: '明天',
+  openTask: '打开详情',
+  subtaskProgress: (done, total) => `子任务 ${done}/${total}`,
 };

@@ -395,6 +395,9 @@ export interface Translation {
     dueOverdue: string;
     dueToday: string;
     dueTomorrow: string;
+    /** Opens the full editor from the board's card preview. */
+    openTask: string;
+    subtaskProgress: (done: number, total: number) => string;
   };
   reminders: {
     dueAt: (date: string, time: string) => string;

@@ -5,6 +5,21 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+### Changed
+
+- Board: columns now share the window's width and wrap onto further rows
+  instead of living in one long horizontal strip. Projects are all visible at
+  once, and a plain mouse wheel scrolls the board normally.
+- Board: clicking a card opens a preview beside it — date, priority, notes and
+  subtasks — with Complete and "Open task" actions. The full editor only opens
+  when asked for, so the columns no longer shift every time you glance at a
+  task.
+
+### Fixed
+
+- Board: cards lift under the pointer and show a quieter expand affordance, so
+  hovering a task reads as interactive instead of dead.
+
 ## [1.1.9] - 2026-12-11
 
 ### Added

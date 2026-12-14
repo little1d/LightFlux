@@ -27,7 +27,7 @@ import Button from '../ui/Button';
 import DatePicker from '../ui/DatePicker';
 import IconButton from '../ui/IconButton';
 import { TASK_PRIORITY_THEME, TaskPriorityIcon } from './TaskPriorityIndicator';
-import { color } from '../../theme';
+import { color, shadow } from '../../theme';
 
 type Picker = 'date' | 'project' | 'priority' | null;
 
@@ -126,6 +126,12 @@ const QuickAddTaskSheet = ({
         top: webViewportFrame.offsetTop,
       }
     : undefined;
+  // A short window (the preview at 480px tall) would push the title and input
+  // off the top once the date picker opens. Cap the panel against the space the
+  // sheet actually has instead of a fixed 320px.
+  const pickerMaxHeight = webViewportFrame
+    ? Math.max(140, Math.min(320, Math.round(webViewportFrame.height * 0.4)))
+    : 320;
 
   return (
     <Modal
@@ -135,14 +141,22 @@ const QuickAddTaskSheet = ({
       transparent
       visible
     >
-      <View
-        style={[
-          styles.overlay,
-          webViewportStyle,
-          wide && styles.overlayWide,
-        ]}
-      >
+      <View style={[styles.overlay, webViewportStyle]}>
+        <Pressable
+          accessibilityLabel={labels.cancel}
+          // Tapping the scrim dismisses an empty sheet. Once something is
+          // typed it stays open, so a stray tap never throws a title away.
+          onPress={() => {
+            if (title.trim()) {
+              inputRef.current?.focus();
+              return;
+            }
+            resetAndClose();
+          }}
+          style={StyleSheet.absoluteFill}
+        />
         <KeyboardAvoidingView
+          pointerEvents="box-none"
           style={styles.keyboardAvoider}
         >
           <SafeAreaView
@@ -233,7 +247,7 @@ const QuickAddTaskSheet = ({
                 // on a short viewport with the keyboard open.
                 <ScrollView
                   contentContainerStyle={styles.pickerPanelContent}
-                  style={styles.pickerPanel}
+                  style={[styles.pickerPanel, { maxHeight: pickerMaxHeight }]}
                 >
                   <DatePicker
                     language={language}
@@ -356,12 +370,12 @@ const OptionRow = ({
 
 const styles = StyleSheet.create({
   overlay: {
-    backgroundColor: 'transparent',
+    // The sheet is opaque; the scrim is what makes it read as a layer above
+    // the page. Without it the floating add button and tab bar stay visible
+    // beside the sheet and look like they are on top of it.
+    backgroundColor: color.bgScrim,
     flex: 1,
     justifyContent: 'flex-end',
-  },
-  overlayWide: {
-    backgroundColor: color.surfacePressed,
   },
   keyboardAvoider: {
     justifyContent: 'flex-end',
@@ -373,13 +387,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sheet: {
-    backgroundColor: color.surfaceSunken,
+    // Opaque on purpose: surfaceSunken is a 4% tint meant for wells inside a
+    // card, and as a sheet fill it let the tab bar and the add button show
+    // through, which read as a stacking bug.
+    backgroundColor: color.surfaceSolid,
     borderColor: color.borderDefault,
     borderTopLeftRadius: 18,
     borderTopRightRadius: 18,
     borderWidth: 1,
     paddingHorizontal: 16,
     paddingTop: 10,
+    ...shadow.float,
   },
   sheetWide: {
     borderBottomLeftRadius: 18,

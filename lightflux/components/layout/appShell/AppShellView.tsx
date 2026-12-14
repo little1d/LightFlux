@@ -235,6 +235,7 @@ export const AppShellView = ({ model }: { model: AppShellModel }) => {
       !usesDesktopLayout &&
       !selectedTask &&
       !settingsPanelOpen &&
+      !quickAddOpen &&
       (activeView === 'today' || activeView === 'projects') ? (
         <MobileQuickAddButton
           label={labels.addTask}

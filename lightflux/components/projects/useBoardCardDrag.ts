@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef } from 'react';
 
+import { columnUnderPointer } from './boardLayout';
+
 // 与项目卡片拖拽相同：Tauri 的 WKWebView 里 HTML5 原生拖拽不稳定，改用
 // window 级指针事件。按在卡片上移动超过阈值后进入拖拽，落点用
 // elementFromPoint 找到带 data-lf-board-column 的列；松手时把任务放到
-// 指针所指的插入位置（同列重排或换列）。
+// 指针所指的插入位置（同列重排或换列）。列高随内容收缩，所以指针落在短列
+// 下方的空白处时，按列的水平范围归到那一列。
 
 const DRAG_THRESHOLD = 5;
 const COLUMN_SELECTOR = '[data-lf-board-column]';
@@ -40,6 +43,22 @@ const cardElements = (column: HTMLElement, draggedId: string): HTMLElement[] =>
   [
     ...column.querySelectorAll<HTMLElement>(CARD_SELECTOR),
   ].filter((card) => card.getAttribute('data-lf-board-card') !== draggedId);
+
+const findColumn = (x: number, y: number): HTMLElement | null => {
+  const hit = document
+    .elementFromPoint(x, y)
+    ?.closest<HTMLElement>(COLUMN_SELECTOR);
+  if (hit) {
+    return hit;
+  }
+  const columns = [...document.querySelectorAll<HTMLElement>(COLUMN_SELECTOR)];
+  const index = columnUnderPointer(
+    columns.map((column) => column.getBoundingClientRect()),
+    x,
+    y,
+  );
+  return index >= 0 ? columns[index] : null;
+};
 
 /** Counts the cards whose midpoint sits above the pointer. */
 const insertionIndex = (cards: HTMLElement[], y: number): number => {
@@ -157,9 +176,7 @@ export const useBoardCardDrag = ({
       }
 
       clearOver();
-      const column = document
-        .elementFromPoint(moveEvent.clientX, moveEvent.clientY)
-        ?.closest<HTMLElement>(COLUMN_SELECTOR);
+      const column = findColumn(moveEvent.clientX, moveEvent.clientY);
       target = null;
       if (column && dropLine) {
         const cards = cardElements(column, live.current.todoId);

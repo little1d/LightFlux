@@ -18,4 +18,5 @@ export const trash: Translation['trash'] = {
   retentionOff: 'Automatic cleanup is off. Items stay in the trash until you delete them',
   daysLeft: (days) => (days === 1 ? 'Deleted in 1 day' : `Deleted in ${days} days`),
   deletingSoon: 'Deleting soon',
+  trashedOn: (date) => `Trashed ${date}`,
 };

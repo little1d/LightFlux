@@ -595,5 +595,7 @@ export interface Translation {
     retentionOff: string;
     daysLeft: (days: number) => string;
     deletingSoon: string;
+    /** "Trashed Dec 13" — when the item went in, beside its countdown. */
+    trashedOn: (date: string) => string;
   };
 }

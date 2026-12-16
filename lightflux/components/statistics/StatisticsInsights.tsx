@@ -6,6 +6,7 @@ import {
   AnalyticsInsight,
   TaskAnalytics,
 } from '../../utils/taskAnalytics';
+import { SectionHeader } from './StatisticsPrimitives';
 import styles from './styles';
 import { color } from '../../theme';
 
@@ -57,6 +58,11 @@ const insightContent = (
   }
 };
 
+/**
+ * Insights as a plain list: an icon, a sentence and, where it helps, a link.
+ * No eyebrow, no nested tinted boxes and no colored edge; a warning is told by
+ * its icon color alone.
+ */
 const StatisticsInsights = ({
   analytics,
   labels,
@@ -68,59 +74,47 @@ const StatisticsInsights = ({
   language: 'zh' | 'en';
   onOpenProjects: () => void;
 }) => (
-  <View style={[styles.card, styles.insightsCard]}>
-    <View style={styles.insightsHeading}>
-      <Text style={styles.insightsEyebrow}>{labels.insightsEyebrow}</Text>
-      <Text style={styles.sectionTitle}>{labels.insightsTitle}</Text>
-    </View>
+  <View style={styles.section}>
+    <SectionHeader title={labels.insightsEyebrow} />
     <View style={styles.insightList}>
       {analytics.insights.map((insight, index) => {
         const content = insightContent(insight, labels, language);
         return (
           <View
             key={`${insight.type}-${index}`}
-            style={[
-              styles.insight,
-              content.warning && styles.insightWarning,
-            ]}
+            style={[styles.insight, index > 0 && styles.insightDivided]}
           >
-            <View
-              style={[
-                styles.insightIcon,
-                content.warning && styles.insightIconWarning,
-              ]}
-            >
-              <Ionicons
-                color={content.warning ? color.warningText : color.accentText}
-                name={content.icon}
-                size={16}
-              />
-            </View>
+            <Ionicons
+              color={content.warning ? color.warningText : color.textSecondary}
+              name={content.icon}
+              size={16}
+              style={styles.insightIcon}
+            />
             <View style={styles.insightBody}>
               <Text style={styles.insightTitle}>{content.title}</Text>
               <Text style={styles.insightDescription}>
                 {content.description}
               </Text>
-              {insight.type === 'project-pressure' ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={onOpenProjects}
-                  style={({ pressed }) => [
-                    styles.insightAction,
-                    pressed && styles.pressed,
-                  ]}
-                >
-                  <Text style={styles.insightActionText}>
-                    {labels.viewTasks}
-                  </Text>
-                  <Ionicons
-                    color={color.accentText}
-                    name="arrow-forward"
-                    size={13}
-                  />
-                </Pressable>
-              ) : null}
             </View>
+            {insight.type === 'project-pressure' ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={onOpenProjects}
+                style={({ pressed }) => [
+                  styles.insightAction,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text style={styles.insightActionText}>
+                  {labels.viewTasks}
+                </Text>
+                <Ionicons
+                  color={color.accentText}
+                  name="arrow-forward"
+                  size={13}
+                />
+              </Pressable>
+            ) : null}
           </View>
         );
       })}

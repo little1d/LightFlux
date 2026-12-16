@@ -18,4 +18,5 @@ export const trash: Translation['trash'] = {
   retentionOff: '自动清理已关闭，垃圾桶里的内容会一直保留',
   daysLeft: (days) => `${days} 天后删除`,
   deletingSoon: '即将删除',
+  trashedOn: (date) => `${date}移入`,
 };

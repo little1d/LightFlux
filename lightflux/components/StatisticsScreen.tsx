@@ -28,7 +28,7 @@ import {
 import { formatStatisticsPeriod } from './statistics/formatters';
 import StatisticsInsights from './statistics/StatisticsInsights';
 import {
-  MetricCard,
+  MetricOverview,
   SectionHeader,
 } from './statistics/StatisticsPrimitives';
 import styles from './statistics/styles';
@@ -66,9 +66,7 @@ const StatisticsScreen = ({
   const compact = width < 520;
   const usesDesktopLayout = width >= DESKTOP_LAYOUT_BREAKPOINT;
   const labels = translations[language].statistics;
-  const metricWidth = (width >= 1040 ? '25%' : '50%') as
-    | '25%'
-    | '50%';
+  const metricColumns: 2 | 4 = width >= 1040 ? 4 : 2;
   const analytics = useMemo(
     () =>
       buildTaskAnalytics({
@@ -100,8 +98,8 @@ const StatisticsScreen = ({
     analytics.completionRateDelta === null
       ? labels.rateNoComparison
       : labels.rateDelta(analytics.completionRateDelta);
-  // The chart grows with the window but stays between readable and compact.
-  const chartHeight = Math.max(150, Math.min(230, Math.round(width * 0.2)));
+  // The chart is the page's focus: it grows with the window within bounds.
+  const chartHeight = Math.max(180, Math.min(260, Math.round(width * 0.2)));
   const topPressure = [...analytics.pressure].sort(
     (left, right) => right.pending - left.pending,
   )[0];
@@ -157,88 +155,80 @@ const StatisticsScreen = ({
             title={labels.title}
           />
 
-          <View style={styles.rangeSelector}>
-            {RANGES.map((item) => {
-              const selected = item === range;
-              return (
-                <Pressable
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected }}
-                  key={item}
-                  onPress={() => setRange(item)}
-                  style={({ pressed }) => [
-                    styles.rangeButton,
-                    selected && styles.rangeButtonSelected,
-                    pressed && styles.pressed,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.rangeText,
-                      selected && styles.rangeTextSelected,
+          <View style={styles.rangeRow}>
+            <View accessibilityRole="tablist" style={styles.rangeSelector}>
+              {RANGES.map((item) => {
+                const selected = item === range;
+                return (
+                  <Pressable
+                    {...({ 'aria-selected': selected } as object)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected }}
+                    key={item}
+                    onPress={() => setRange(item)}
+                    style={({ pressed }) => [
+                      styles.rangeButton,
+                      selected && styles.rangeButtonSelected,
+                      pressed && styles.pressed,
                     ]}
                   >
-                    {labels.ranges[item]}
+                    <Text
+                      style={[
+                        styles.rangeText,
+                        selected && styles.rangeTextSelected,
+                      ]}
+                    >
+                      {labels.ranges[item]}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <View style={styles.periodRow}>
+              <Text style={styles.periodText}>
+                {formatStatisticsPeriod(analytics, language)}
+              </Text>
+              {analytics.estimated ? (
+                <View style={styles.estimatedPill}>
+                  <Text style={styles.estimatedText}>
+                    {labels.estimated}
                   </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
-          <View style={styles.periodRow}>
-            <Text style={styles.periodText}>
-              {formatStatisticsPeriod(analytics, language)}
-            </Text>
-            {analytics.estimated ? (
-              <View style={styles.estimatedPill}>
-                <Text style={styles.estimatedText}>
-                  {labels.estimated}
-                </Text>
-              </View>
-            ) : null}
+                </View>
+              ) : null}
+            </View>
           </View>
 
           <Text style={styles.summary}>{summary}</Text>
 
-          <View style={styles.metricGrid}>
-            <MetricCard
-              accent={color.accentText}
-              detail={labels.completedDetail(analytics.completedCount)}
-              label={labels.completedTasks}
-              value={`${analytics.completedCount}`}
-              valueColor={color.textPrimary}
-              width={metricWidth}
-            />
-            <MetricCard
-              accent={color.successText}
-              detail={rateDetail}
-              label={labels.completionRate}
-              value={rateValue}
-              valueColor={color.textPrimary}
-              width={metricWidth}
-            />
-            <MetricCard
-              accent={color.borderStrong}
-              detail={labels.pendingDetail(
-                analytics.createdCount,
-                analytics.completedCount,
-              )}
-              label={labels.pendingChange}
-              value={pendingValue}
-              valueColor={color.textPrimary}
-              width={metricWidth}
-            />
-            <MetricCard
-              accent={overdueActive ? color.dangerText : color.borderStrong}
-              detail={labels.overdueDetail(
-                analytics.highPriorityOverdue,
-              )}
-              label={labels.currentOverdue}
-              value={`${analytics.currentOverdue}`}
-              valueColor={overdueActive ? color.dangerText : color.textPrimary}
-              width={metricWidth}
-            />
-          </View>
+          <MetricOverview
+            columns={metricColumns}
+            metrics={[
+              {
+                detail: labels.completedDetail(analytics.completedCount),
+                label: labels.completedTasks,
+                value: `${analytics.completedCount}`,
+              },
+              {
+                detail: rateDetail,
+                label: labels.completionRate,
+                value: rateValue,
+              },
+              {
+                detail: labels.pendingDetail(
+                  analytics.createdCount,
+                  analytics.completedCount,
+                ),
+                label: labels.pendingChange,
+                value: pendingValue,
+              },
+              {
+                detail: labels.overdueDetail(analytics.highPriorityOverdue),
+                label: labels.currentOverdue,
+                tone: overdueActive ? 'danger' : undefined,
+                value: `${analytics.currentOverdue}`,
+              },
+            ]}
+          />
 
           <View style={styles.card}>
             <View style={styles.trendHeader}>
@@ -269,14 +259,7 @@ const StatisticsScreen = ({
           </View>
 
           {lowData ? (
-            <View style={styles.lowDataCard}>
-              <View style={styles.lowDataIcon}>
-                <Ionicons
-                  color={color.accentText}
-                  name="sparkles-outline"
-                  size={16}
-                />
-              </View>
+            <View style={styles.lowData}>
               <View style={styles.lowDataBody}>
                 <Text style={styles.lowDataTitle}>{labels.lowDataTitle}</Text>
                 <Text style={styles.lowDataText}>{labels.lowDataBody}</Text>
@@ -312,21 +295,12 @@ const StatisticsScreen = ({
           </View>
 
           {!compact ? (
-            <View style={styles.definition}>
-              <View style={styles.definitionIcon}>
-                <Ionicons
-                  color={color.accentText}
-                  name="information"
-                  size={14}
-                />
-              </View>
-              <Text style={styles.definitionText}>
-                {labels.definition}
-                {analytics.estimated
-                  ? ` ${labels.estimatedDefinition}`
-                  : ''}
-              </Text>
-            </View>
+            <Text style={styles.definitionText}>
+              {labels.definition}
+              {analytics.estimated
+                ? ` ${labels.estimatedDefinition}`
+                : ''}
+            </Text>
           ) : null}
         </ScrollView>
       </SafeAreaView>

@@ -1,5 +1,5 @@
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Pressable,
   SectionList,
@@ -12,7 +12,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useCurrentDateKey } from '../hooks/useCurrentDateKey';
-import { DESKTOP_LAYOUT_BREAKPOINT } from '../config/layout';
+import {
+  DESKTOP_LAYOUT_BREAKPOINT,
+  readingListMaxWidth,
+} from '../config/layout';
 import { translations } from '../content';
 import { buildChildCountByParent } from '../store/todoDomain';
 import { useTodoStore } from '../store/todoStore';
@@ -68,7 +71,7 @@ const CompletedTaskRow = ({
 
   return (
     <View
-      className={`${nested ? 'ml-6 min-h-[38px]' : 'min-h-[44px]'} flex-row items-center border-b px-2`}
+      className={`${nested ? 'ml-6 min-h-[44px]' : 'min-h-[52px]'} flex-row items-center border-b px-3`}
       ref={targetRef}
       style={
         selected
@@ -88,13 +91,17 @@ const CompletedTaskRow = ({
       <Pressable
         accessibilityLabel={`${labels.editor.title}: ${todo.title}`}
         accessibilityRole="button"
-        className="ml-2.5 flex-1 py-2"
+        className="ml-3 flex-1 py-2.5"
         delayLongPress={350}
         onLongPress={openFromLongPress}
         onPress={() => onEdit(todo.id)}
       >
+        {/* Secondary, not tertiary: a finished task is still something you
+            read back, so it stays above 7:1 rather than fading into the rule
+            lines. The muted check carries the "done" signal. */}
         <Text
-          className="text-[13px] font-medium leading-[18px]" style={{ color: color.textTertiary }}
+          className="text-[14px] leading-[20px]"
+          style={{ color: color.textSecondary }}
           numberOfLines={1}
         >
           {todo.title}
@@ -164,6 +171,7 @@ const CompletedScreen = ({
   const today = useCurrentDateKey();
   const todayDate = fromDateKey(today);
   const { width } = useWindowDimensions();
+  const [paneWidth, setPaneWidth] = useState(width);
   const compact = width < DESKTOP_LAYOUT_BREAKPOINT;
   const yesterdayDate = new Date(todayDate);
   yesterdayDate.setDate(yesterdayDate.getDate() - 1);
@@ -199,7 +207,10 @@ const CompletedScreen = ({
   };
 
   return (
-    <View style={styles.screen}>
+    <View
+      onLayout={(event) => setPaneWidth(event.nativeEvent.layout.width)}
+      style={styles.screen}
+    >
       <ExpoStatusBar style="dark" />
       <SafeAreaView style={styles.safeArea}>
         <SectionList
@@ -254,11 +265,11 @@ const CompletedScreen = ({
             />
           )}
           renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center px-1 pb-1.5 pt-4" style={{ backgroundColor: color.bgCanvas }}>
-              <Text className="text-[14px] font-semibold" style={{ color: color.textPrimary }}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>
                 {dateLabel(section.dateKey)}
               </Text>
-              <Text className="ml-2 text-[11px] font-semibold" style={{ color: color.textTertiary }}>
+              <Text style={styles.sectionCount}>
                 {labels.completed.count(section.data.length)}
               </Text>
             </View>
@@ -266,7 +277,7 @@ const CompletedScreen = ({
           sections={sections}
           showsVerticalScrollIndicator={false}
           stickySectionHeadersEnabled={false}
-          style={styles.list}
+          style={[styles.list, { maxWidth: readingListMaxWidth(paneWidth) }]}
         />
       </SafeAreaView>
     </View>
@@ -283,16 +294,37 @@ const styles = StyleSheet.create({
   },
   list: {
     alignSelf: 'center',
-    maxWidth: 860,
     width: '100%',
   },
   content: {
     flexGrow: 1,
-    paddingBottom: 30,
-    paddingHorizontal: 20,
+    paddingBottom: 32,
+    paddingHorizontal: 24,
   },
   contentCompact: {
+    paddingHorizontal: 16,
     paddingTop: 70,
+  },
+  // A date reads as a heading over its group: larger, primary, with breathing
+  // room above so groups separate without boxes around them.
+  sectionHeader: {
+    alignItems: 'baseline',
+    flexDirection: 'row',
+    gap: 8,
+    paddingBottom: 6,
+    paddingHorizontal: 4,
+    paddingTop: 22,
+  },
+  sectionTitle: {
+    color: color.textPrimary,
+    fontSize: 15,
+    fontWeight: '600',
+    lineHeight: 21,
+  },
+  sectionCount: {
+    color: color.textTertiary,
+    fontSize: 12,
+    fontWeight: '500',
   },
 });
 

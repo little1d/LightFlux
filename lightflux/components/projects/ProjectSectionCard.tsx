@@ -194,8 +194,8 @@ const ProjectHeader = ({
           </Text>
           {progress.total > 0 ? (
             <Text
-              className="ml-2 text-xs font-semibold tabular-nums"
-              style={{ color: complete ? PROJECT_COMPLETE_COLOR : color.textTertiary }}
+              className="ml-2 text-[13px] font-semibold tabular-nums"
+              style={{ color: complete ? PROJECT_COMPLETE_COLOR : color.textSecondary }}
             >
               {progressPercent(progress.ratio)}%
             </Text>

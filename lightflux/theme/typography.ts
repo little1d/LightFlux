@@ -13,16 +13,20 @@ type Style = Pick<
 >;
 
 export const type = {
-  /** The title at the top of a page ("项目", "已完成"). */
-  pageTitle: { fontSize: 22, fontWeight: '600', letterSpacing: -0.4 },
+  /**
+   * The title at the top of a page ("项目", "已完成"). Medium rather than
+   * semibold: PingFang SC's 600 cut reads heavy beside glass surfaces, and the
+   * title should anchor the page rather than outweigh its content.
+   */
+  pageTitle: { fontSize: 20, fontWeight: '500', letterSpacing: 0, lineHeight: 26 },
   /** The same title in a narrow window or the slide-over panel. */
-  pageTitleCompact: { fontSize: 19, fontWeight: '600', letterSpacing: -0.2 },
-  /** One line under a page title. */
-  pageSubtitle: { fontSize: 12, lineHeight: 18 },
+  pageTitleCompact: { fontSize: 18, fontWeight: '500', letterSpacing: 0, lineHeight: 24 },
+  /** One line under a page title, and secondary headings like "2026年12月". */
+  pageSubtitle: { fontSize: 13, lineHeight: 19 },
   /** A heading inside a card or a section. */
-  sectionTitle: { fontSize: 14, fontWeight: '600' },
+  sectionTitle: { fontSize: 15, fontWeight: '600', lineHeight: 21 },
   /** A group label above a card, e.g. "显示页面". */
   groupLabel: { fontSize: 11, fontWeight: '600', letterSpacing: 0.4 },
-  /** Metadata: dates, counts, hints. */
-  caption: { fontSize: 11, lineHeight: 16 },
+  /** Metadata: dates, counts, hints. 12px is the floor for text people read. */
+  caption: { fontSize: 12, lineHeight: 17 },
 } as const satisfies Record<string, Style>;

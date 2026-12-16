@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import type { Translation } from '../../content/types';
+import { useNativeTooltip } from '../../hooks/useNativeTooltip';
 import { color } from '../../theme';
 import type { Language, Project, Todo } from '../../types/todo';
 import {
@@ -38,6 +39,101 @@ const tint = (hex: string, alpha: number): string => {
 const currentMinutes = (): number => {
   const now = new Date();
   return now.getHours() * 60 + now.getMinutes();
+};
+
+type Percent = `${number}%`;
+
+/**
+ * A timed task on the grid. Titles clamp to two lines; the full title and time
+ * show on hover through the native tooltip and are read by screen readers.
+ */
+const EventBlock = ({
+  height,
+  left,
+  onPress,
+  projectColor,
+  selected,
+  timeLabel,
+  todo,
+  top,
+  width,
+}: {
+  height: number;
+  left: Percent;
+  onPress: () => void;
+  projectColor: string;
+  selected: boolean;
+  timeLabel: string;
+  todo: Todo;
+  top: number;
+  width: Percent;
+}) => {
+  const tooltipRef = useNativeTooltip<View>(`${todo.title}\n${timeLabel}`);
+  return (
+    <Pressable
+      {...({ dataSet: { lfEventBlock: '' } } as object)}
+      accessibilityLabel={`${todo.title}, ${timeLabel}`}
+      accessibilityRole="button"
+      onPress={onPress}
+      ref={tooltipRef}
+      style={[styles.blockSlot, { height, left, top, width }]}
+    >
+      <View
+        style={[
+          styles.block,
+          { backgroundColor: tint(projectColor, 0.15) },
+          selected && styles.blockSelected,
+          todo.completed && styles.taskCompleted,
+        ]}
+      >
+        <View style={[styles.blockBar, { backgroundColor: projectColor }]} />
+        <View style={styles.blockBody}>
+          {/* A one-hour block fits one title line plus the time; longer
+              blocks get two. The tooltip carries the full title either way. */}
+          <Text
+            numberOfLines={height >= 2 * HOUR_HEIGHT - 4 ? 3 : height >= 60 ? 2 : 1}
+            style={styles.blockTitle}
+          >
+            {todo.title}
+          </Text>
+          <Text numberOfLines={1} style={styles.blockTime}>
+            {timeLabel}
+          </Text>
+        </View>
+      </View>
+    </Pressable>
+  );
+};
+
+/** An all-day task: one line, full title on hover. */
+const AllDayPill = ({
+  onPress,
+  projectColor,
+  todo,
+}: {
+  onPress: () => void;
+  projectColor: string;
+  todo: Todo;
+}) => {
+  const tooltipRef = useNativeTooltip<View>(todo.title);
+  return (
+    <Pressable
+      accessibilityLabel={todo.title}
+      accessibilityRole="button"
+      onPress={onPress}
+      ref={tooltipRef}
+      style={[
+        styles.allDayPill,
+        { backgroundColor: tint(projectColor, 0.16) },
+        todo.completed && styles.taskCompleted,
+      ]}
+    >
+      <View style={[styles.allDayBar, { backgroundColor: projectColor }]} />
+      <Text numberOfLines={1} style={styles.allDayText}>
+        {todo.title}
+      </Text>
+    </Pressable>
+  );
 };
 
 /**
@@ -134,42 +230,18 @@ const DayColumn = ({
           ? `${todo.scheduledTime}–${todo.scheduledEndTime}`
           : todo.scheduledTime ?? '';
         return (
-          <Pressable
-            {...({ dataSet: { lfEventBlock: '' } } as object)}
-            accessibilityRole="button"
+          <EventBlock
+            height={height}
             key={todo.id}
+            left={`${placement.lane * width}%`}
             onPress={() => onOpenTask(todo.id)}
-            style={[
-              styles.blockSlot,
-              {
-                height,
-                left: `${placement.lane * width}%`,
-                top: (start / 60) * HOUR_HEIGHT,
-                width: `${width}%`,
-              },
-            ]}
-          >
-            <View
-              style={[
-                styles.block,
-                { backgroundColor: tint(projectColor, 0.15) },
-                selectedTaskId === todo.id && styles.blockSelected,
-                todo.completed && styles.taskCompleted,
-              ]}
-            >
-              <View
-                style={[styles.blockBar, { backgroundColor: projectColor }]}
-              />
-              <View style={styles.blockBody}>
-                <Text numberOfLines={2} style={styles.blockTitle}>
-                  {todo.title}
-                </Text>
-                <Text numberOfLines={1} style={styles.blockTime}>
-                  {timeLabel}
-                </Text>
-              </View>
-            </View>
-          </Pressable>
+            projectColor={projectColor}
+            selected={selectedTaskId === todo.id}
+            timeLabel={timeLabel}
+            todo={todo}
+            top={(start / 60) * HOUR_HEIGHT}
+            width={`${width}%`}
+          />
         );
       })}
 
@@ -297,32 +369,16 @@ const WeekTimeGrid = ({
           );
           return (
             <View key={dateKey} style={styles.allDayColumn}>
-              {allDayTasks.map((todo) => {
-                const projectColor =
-                  projectColors.get(todo.projectId) ?? color.accent;
-                return (
-                  <Pressable
-                    accessibilityRole="button"
-                    key={todo.id}
-                    onPress={() => onOpenTask(todo.id)}
-                    style={[
-                      styles.allDayPill,
-                      { backgroundColor: tint(projectColor, 0.16) },
-                      todo.completed && styles.taskCompleted,
-                    ]}
-                  >
-                    <View
-                      style={[
-                        styles.allDayBar,
-                        { backgroundColor: projectColor },
-                      ]}
-                    />
-                    <Text numberOfLines={1} style={styles.allDayText}>
-                      {todo.title}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+              {allDayTasks.map((todo) => (
+                <AllDayPill
+                  key={todo.id}
+                  onPress={() => onOpenTask(todo.id)}
+                  projectColor={
+                    projectColors.get(todo.projectId) ?? color.accent
+                  }
+                  todo={todo}
+                />
+              ))}
             </View>
           );
         })}
@@ -415,8 +471,8 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   weekday: {
-    color: color.textTertiary,
-    fontSize: 11,
+    color: color.textSecondary,
+    fontSize: 12,
     fontWeight: '600',
   },
   weekdayToday: {
@@ -424,10 +480,10 @@ const styles = StyleSheet.create({
   },
   dayNumberPill: {
     alignItems: 'center',
-    borderRadius: 11,
-    height: 22,
+    borderRadius: 12,
+    height: 24,
     justifyContent: 'center',
-    minWidth: 22,
+    minWidth: 24,
     paddingHorizontal: 4,
   },
   dayNumberToday: {
@@ -435,7 +491,7 @@ const styles = StyleSheet.create({
   },
   dayNumber: {
     color: color.textPrimary,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
   },
   dayNumberTodayText: {
@@ -448,8 +504,8 @@ const styles = StyleSheet.create({
     minHeight: 34,
   },
   allDayLabel: {
-    color: color.textQuaternary,
-    fontSize: 10,
+    color: color.textTertiary,
+    fontSize: 11,
     fontWeight: '500',
     left: 0,
     paddingTop: 9,
@@ -483,7 +539,7 @@ const styles = StyleSheet.create({
   allDayText: {
     color: color.textPrimary,
     flex: 1,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
   },
   scroll: {
@@ -496,9 +552,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: GRID_HEIGHT,
   },
+  // The time axis is read constantly; tertiary at 11px clears 4.5:1 where the
+  // old quaternary 10px did not.
   hourLabel: {
-    color: color.textQuaternary,
-    fontSize: 10,
+    color: color.textTertiary,
+    fontSize: 11,
+    fontVariant: ['tabular-nums'],
     position: 'absolute',
     right: 8,
     textAlign: 'right',
@@ -575,14 +634,15 @@ const styles = StyleSheet.create({
   },
   blockTitle: {
     color: color.textPrimary,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
-    lineHeight: 14,
+    lineHeight: 16,
   },
   blockTime: {
     color: color.textSecondary,
-    fontSize: 10,
-    lineHeight: 13,
+    fontSize: 11,
+    fontVariant: ['tabular-nums'],
+    lineHeight: 14,
   },
   taskCompleted: {
     opacity: 0.55,

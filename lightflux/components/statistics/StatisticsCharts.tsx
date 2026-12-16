@@ -11,6 +11,9 @@ import { formatTrendBucket } from './formatters';
 import { SectionHeader } from './StatisticsPrimitives';
 import styles from './styles';
 
+/** Space reserved above the tallest bar for its value label. */
+const VALUE_LABEL_SPACE = 16;
+
 export const TrendChart = ({
   analytics,
   height,
@@ -37,16 +40,22 @@ export const TrendChart = ({
   const step = Math.max(1, Math.ceil(maximum / 4));
   const chartMaximum = step * 4;
   const labelSpace = 32;
-  const plotHeight = Math.max(90, height - labelSpace);
+  const plotHeight = Math.max(90, height - labelSpace - VALUE_LABEL_SPACE);
   const ticks = [4, 3, 2, 1, 0].map((index) => index * step);
+  // With few buckets, label each bar directly; dense ranges keep the axis only.
+  const labelBars = analytics.trend.length <= 14;
 
   return (
-    <View accessibilityLabel={labels.trendTitle} style={[styles.chart, { height }]}>
+    <View
+      accessibilityLabel={labels.trendTitle}
+      style={[styles.chart, { height }]}
+    >
       {ticks.map((tick) => (
         <View
           key={tick}
           style={[
             styles.chartGridLine,
+            tick === 0 && styles.chartBaseline,
             { bottom: labelSpace + (tick / chartMaximum) * plotHeight },
           ]}
         >
@@ -57,26 +66,40 @@ export const TrendChart = ({
         {analytics.trend.map((bucket) => {
           const barHeight = (value: number) =>
             value === 0 ? 2 : Math.max(6, (value / chartMaximum) * plotHeight);
+          const bar = (value: number, kind: 'planned' | 'completed') => (
+            <View style={styles.barStack}>
+              {labelBars && value > 0 ? (
+                <Text
+                  style={[
+                    styles.barValue,
+                    kind === 'completed' && styles.barValueStrong,
+                  ]}
+                >
+                  {value}
+                </Text>
+              ) : null}
+              <View
+                style={[
+                  kind === 'planned' ? styles.plannedBar : styles.completedBar,
+                  { height: barHeight(value) },
+                  value === 0 && styles.barEmpty,
+                ]}
+              />
+            </View>
+          );
           return (
             <View
               key={`${bucket.start.getTime()}-${bucket.end.getTime()}`}
               style={styles.chartBucket}
             >
-              <View style={[styles.chartBars, { height: plotHeight }]}>
-                <View
-                  style={[
-                    styles.plannedBar,
-                    { height: barHeight(bucket.planned) },
-                    bucket.planned === 0 && styles.barEmpty,
-                  ]}
-                />
-                <View
-                  style={[
-                    styles.completedBar,
-                    { height: barHeight(bucket.completed) },
-                    bucket.completed === 0 && styles.barEmpty,
-                  ]}
-                />
+              <View
+                style={[
+                  styles.chartBars,
+                  { height: plotHeight + VALUE_LABEL_SPACE },
+                ]}
+              >
+                {bar(bucket.planned, 'planned')}
+                {bar(bucket.completed, 'completed')}
               </View>
               <Text numberOfLines={1} style={styles.chartBucketLabel}>
                 {formatTrendBucket(bucket, language, range)}
@@ -135,10 +158,22 @@ export const PressureChart = ({
 
   return (
     <View style={styles.card}>
-      <SectionHeader
-        description={labels.pressureDescription}
-        title={labels.pressureTitle}
-      />
+      <View style={styles.trendHeader}>
+        <SectionHeader
+          description={labels.pressureDescription}
+          title={labels.pressureTitle}
+        />
+        <View style={styles.legend}>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendDot, styles.legendCompleted]} />
+            <Text style={styles.legendText}>{labels.completed}</Text>
+          </View>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendDot, styles.legendPending]} />
+            <Text style={styles.legendText}>{labels.pending}</Text>
+          </View>
+        </View>
+      </View>
       {analytics.pressure.length > 0 ? (
         <View style={styles.pressureList}>
           {analytics.pressure.map((row) => (
@@ -152,16 +187,6 @@ export const PressureChart = ({
       ) : (
         <Text style={styles.emptyText}>{labels.noPlannedTasks}</Text>
       )}
-      <View style={styles.legend}>
-        <View style={styles.legendItem}>
-          <View style={[styles.legendDot, styles.legendCompleted]} />
-          <Text style={styles.legendText}>{labels.completed}</Text>
-        </View>
-        <View style={styles.legendItem}>
-          <View style={[styles.legendDot, styles.legendPending]} />
-          <Text style={styles.legendText}>{labels.pending}</Text>
-        </View>
-      </View>
     </View>
   );
 };
@@ -185,9 +210,7 @@ const WeekdayColumn = ({
         <View
           style={[
             styles.weekdayBar,
-            value.rate !== null &&
-              value.rate >= 75 &&
-              styles.weekdayBarStrong,
+            value.rate === null && styles.barEmpty,
             { height },
           ]}
         />

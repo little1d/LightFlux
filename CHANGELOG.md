@@ -7,6 +7,28 @@ written for people using LightFlux rather than for repository maintainers.
 
 ### Changed
 
+- Page titles use a lighter medium weight at 20px, so "项目", "已完成" and the
+  rest anchor the page without outweighing its content. Small secondary text
+  across the app — project percentages, calendar times, board metadata — is a
+  step larger and darker.
+- Board: columns are at least 264px wide before wrapping, hug their cards
+  instead of stretching into tall empty lanes, and still accept a drop in the
+  space below a short column. A long card title opens to its full length while
+  the card is hovered or focused.
+- Completed: the list grows with the window up to a comfortable line length,
+  rows are taller, task titles are easier to read, and each date reads as a
+  heading over its group.
+- Trash: a wider list on one card per section, with each row's title, dates,
+  countdown and actions aligned. Items due to be deleted within three days are
+  called out in amber. Restore is a quiet text button and Delete forever is an
+  icon that only turns red under the pointer; both still ask for confirmation
+  where they did before.
+- Calendar: the month reads as one clear heading ("2026年12月") under the page
+  title, the week grid uses more of a wide window, the time axis and day
+  headers are easier to read, and a clipped event title shows in full on hover.
+- Statistics: the four numbers sit on one overview strip instead of four
+  cards with colored side bars, insights are a plain list, the trend chart
+  labels its bars with their values, and axis and legend text is darker.
 - Board: columns now share the window's width and wrap onto further rows
   instead of living in one long horizontal strip. Projects are all visible at
   once, and a plain mouse wheel scrolls the board normally.

@@ -162,17 +162,22 @@ const CalendarScreen = ({
   );
 
   const displayMonth = mode === 'week' ? weekStart : visibleMonth;
-  const monthLabel = displayMonth.toLocaleDateString(
-    language === 'zh' ? 'zh-CN' : 'en-US',
-    { month: language === 'zh' ? 'numeric' : 'long' },
+  // One readable secondary heading ("2026年12月" / "December 2026") instead of
+  // a large month number with a small, faint year beside it.
+  const monthLabel = labels.calendar.monthTitle(
+    displayMonth.getFullYear(),
+    displayMonth.getMonth() + 1,
   );
 
   const header = (
     <View style={[styles.header, compact && styles.headerCompact]}>
-      <View style={styles.monthTitleGroup}>
-        <Text style={styles.monthTitleBig}>{monthLabel}</Text>
-        <Text style={styles.monthYear}>{displayMonth.getFullYear()}</Text>
-      </View>
+      <Text
+        accessibilityRole="header"
+        {...({ 'aria-level': 2 } as object)}
+        style={styles.monthTitle}
+      >
+        {monthLabel}
+      </Text>
       <View style={styles.headerControls}>
         <SegmentedControl
           onChange={switchMode}
@@ -342,7 +347,9 @@ const styles = StyleSheet.create({
   weekLayout: {
     alignSelf: 'center',
     flex: 1,
-    maxWidth: 1100,
+    // Wider than the old 1100 so five or seven day columns get real room on a
+    // large display; still capped so a single day never stretches absurdly.
+    maxWidth: 1440,
     paddingBottom: 16,
     paddingHorizontal: 20,
     paddingTop: 16,
@@ -372,28 +379,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingBottom: 12,
-    paddingHorizontal: 4,
   },
   headerCompact: {
     alignItems: 'flex-start',
     flexDirection: 'column',
     gap: 8,
   },
-  monthTitleGroup: {
-    alignItems: 'baseline',
-    flexDirection: 'row',
-  },
-  monthTitleBig: {
-    color: color.textPrimary,
-    fontSize: 23,
-    fontWeight: '600',
-    letterSpacing: -0.3,
-  },
-  monthYear: {
-    color: color.textQuaternary,
-    fontSize: 12,
+  // Secondary to the page title: same weight family, smaller, one step
+  // lighter in color, but never faint.
+  monthTitle: {
+    color: color.textSecondary,
+    fontSize: 15,
+    fontVariant: ['tabular-nums'],
     fontWeight: '500',
-    marginLeft: 8,
+    lineHeight: 21,
   },
   headerControls: {
     alignItems: 'center',
@@ -412,7 +411,7 @@ const styles = StyleSheet.create({
   },
   todayPillText: {
     color: color.accentText,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   controlGap: {

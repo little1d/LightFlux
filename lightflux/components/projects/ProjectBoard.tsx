@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -10,12 +10,16 @@ import {
 } from 'react-native';
 
 import type { Translation } from '../../content/types';
+import { useNativeTooltip } from '../../hooks/useNativeTooltip';
 import { color, shadow } from '../../theme';
 import type { Language, Todo } from '../../types/todo';
 import { dueCardLabel } from '../../utils/dueStatus';
 import { TaskPriorityIcon } from '../tasks/TaskPriorityIndicator';
 import BoardTaskPreview from './BoardTaskPreview';
-import { boardColumns } from './boardLayout';
+import {
+  BOARD_COLUMN_MIN_HEIGHT,
+  boardColumns,
+} from './boardLayout';
 import { tint } from './colorTint';
 import { dueColor } from './dueTone';
 import {
@@ -74,8 +78,13 @@ const Card = ({
   todo: Todo;
 }) => {
   const [hovered, setHovered] = useState(false);
-  const surface = useRef<View | null>(null);
+  const [focused, setFocused] = useState(false);
+  // One ref serves both the preview anchor and the native hover tooltip.
+  const surface = useNativeTooltip<View>(todo.title);
   const due = dueCardLabel(todo.scheduledDate, today, language);
+  // Long titles clamp to three lines at rest and open to their full length
+  // while the pointer or keyboard is on the card, so nothing stays hidden.
+  const expanded = hovered || focused || active;
   const drag = useBoardCardDrag({
     onMove,
     projectId,
@@ -96,18 +105,21 @@ const Card = ({
 
   return (
     <Pressable
+      accessibilityLabel={todo.title}
       accessibilityRole="button"
       ref={surface}
       {...({
         dataSet: { lfBoardCard: todo.id },
         onPointerDown: drag.bind.onPointerDown,
       } as object)}
+      onBlur={() => setFocused(false)}
+      onFocus={() => setFocused(true)}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
       onPress={open}
       style={[
         styles.card,
-        (hovered || active) && styles.cardHover,
+        expanded && styles.cardHover,
         active && styles.cardActive,
       ]}
     >
@@ -125,13 +137,13 @@ const Card = ({
         </Pressable>
         <View style={styles.cardDragHandle}>
           <Text
-            numberOfLines={3}
+            numberOfLines={expanded ? undefined : 3}
             style={[styles.cardTitle, todo.completed && styles.cardTitleDone]}
           >
             {todo.title}
           </Text>
         </View>
-        {hovered || active ? (
+        {expanded ? (
           <Ionicons
             color={color.textQuaternary}
             name="expand-outline"
@@ -378,7 +390,10 @@ const ProjectBoard = ({
               style={[
                 styles.column,
                 {
-                  backgroundColor: tint(section.color, 0.07),
+                  // A faint wash of the project color plus a slightly firmer
+                  // edge: the column reads as a lane without a heavy block.
+                  backgroundColor: tint(section.color, 0.06),
+                  borderColor: tint(section.color, 0.14),
                   width: columnLayout.width,
                 },
               ]}
@@ -467,7 +482,10 @@ const styles = StyleSheet.create({
   },
   board: {
     // Wrap, never scroll sideways: each row holds as many columns as the window
-    // fits at a readable width. Rows keep their tallest column's height.
+    // fits at a readable width. Columns hug their own cards instead of
+    // stretching to the tallest one; the drag hook still treats the empty
+    // space under a short column as that column (see columnUnderPointer).
+    alignItems: 'flex-start',
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 12,
@@ -476,6 +494,8 @@ const styles = StyleSheet.create({
   },
   column: {
     borderRadius: 14,
+    borderWidth: 1,
+    minHeight: BOARD_COLUMN_MIN_HEIGHT,
     padding: 8,
   },
   columnTitleArea: {
@@ -540,11 +560,11 @@ const styles = StyleSheet.create({
   columnName: {
     color: color.textPrimary,
     flexShrink: 1,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
   },
   columnCount: {
-    color: color.textTertiary,
+    color: color.textSecondary,
     fontSize: 12,
     fontWeight: '500',
   },
@@ -623,11 +643,11 @@ const styles = StyleSheet.create({
   },
   metaText: {
     color: color.textTertiary,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
   },
   empty: {
-    color: color.textQuaternary,
+    color: color.textTertiary,
     fontSize: 12,
     paddingVertical: 6,
     textAlign: 'center',

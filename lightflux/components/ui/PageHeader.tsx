@@ -71,8 +71,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     ...type.pageSubtitle,
-    color: color.textTertiary,
-    marginTop: 3,
+    color: color.textSecondary,
+    marginTop: 2,
   },
   actions: {
     alignItems: 'center',

@@ -5,16 +5,24 @@ written for people using LightFlux rather than for repository maintainers.
 
 ## [Unreleased]
 
+## [1.1.10] - 2026-12-17
+
 ### Changed
 
+- Board: columns now share the window's width and wrap onto further rows
+  instead of living in one long horizontal strip. They are at least 264px wide
+  before wrapping, hug their cards instead of stretching into tall empty lanes,
+  and still accept a drop in the space below a short column. Projects are all
+  visible at once, and a plain mouse wheel scrolls the board normally.
+- Board: clicking a card opens a preview beside it — date, priority, notes and
+  subtasks — with Complete and "Open task" actions. The full editor only opens
+  when asked for, so the columns no longer shift every time you glance at a
+  task. A long title opens to its full length while the card is hovered or
+  focused.
 - Page titles use a lighter medium weight at 20px, so "项目", "已完成" and the
   rest anchor the page without outweighing its content. Small secondary text
   across the app — project percentages, calendar times, board metadata — is a
   step larger and darker.
-- Board: columns are at least 264px wide before wrapping, hug their cards
-  instead of stretching into tall empty lanes, and still accept a drop in the
-  space below a short column. A long card title opens to its full length while
-  the card is hovered or focused.
 - Completed: the list grows with the window up to a comfortable line length,
   rows are taller, task titles are easier to read, and each date reads as a
   heading over its group.
@@ -29,13 +37,6 @@ written for people using LightFlux rather than for repository maintainers.
 - Statistics: the four numbers sit on one overview strip instead of four
   cards with colored side bars, insights are a plain list, the trend chart
   labels its bars with their values, and axis and legend text is darker.
-- Board: columns now share the window's width and wrap onto further rows
-  instead of living in one long horizontal strip. Projects are all visible at
-  once, and a plain mouse wheel scrolls the board normally.
-- Board: clicking a card opens a preview beside it — date, priority, notes and
-  subtasks — with Complete and "Open task" actions. The full editor only opens
-  when asked for, so the columns no longer shift every time you glance at a
-  task.
 
 ### Fixed
 
